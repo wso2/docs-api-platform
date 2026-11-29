@@ -9,7 +9,7 @@ tags:
   - post-quantum-cryptography
 author: WSO2 API Platform Documentation Team
 last_updated: 2026-11-29
-content_type: "overview"
+content_type: "concept"
 ---
 
 # Post-quantum cryptography
@@ -39,8 +39,8 @@ Every component encrypts the secrets and credentials it stores with AES-256-GCM.
 
 Learn more:
 
-- [API Gateway](../../api-gateway/1.2.0/deployment/production-deployment/security-hardening.md#encryption-keys)
-- [AI Gateway](../../ai-gateway/2026.09.24/setup-and-deployment/production-deployment/security-hardening.md#encryption-keys)
+- [API Gateway](../../api-gateway/2026.10.0/deployment/production-deployment/security-hardening.md#encryption-keys)
+- [AI Gateway](../../ai-gateway/2026.10.0/setup-and-deployment/production-deployment/security-hardening.md#encryption-keys)
 - [Platform API and AI Workspace](../../ai-workspace/1.0.0/secrets-management.md#encryption-key)
 - [API Portal](../../api-portal/1.0.0/deployment/security-hardening.md#secrets)
 
@@ -54,11 +54,13 @@ User passwords are stored as bcrypt or Argon2id hashes. These algorithms protect
 
 From release 2026.09.24, the gateway supports hybrid post-quantum key exchange. A hybrid key exchange combines a classical algorithm (X25519) with ML-KEM-768, the post-quantum key-encapsulation mechanism standardized in FIPS 203. The connection stays secure as long as either algorithm holds.
 
-The gateway uses hybrid key exchange on the connections it makes with external parties:
+By default, the gateway offers hybrid key exchange on these connections:
 
-- Clients calling APIs through the gateway
-- The gateway calling backend services and other external services
+- Tools calling the gateway management API
+- The gateway calling identity providers and other external services
 - The gateway sending analytics and traffic logs to your collectors
+
+Two connections default to classical key exchange: clients calling APIs through the gateway, and the gateway calling your backend services. Both support hybrid key exchange, which you turn on explicitly; see [Enabling it on the router](../../api-gateway/2026.10.0/setup/ports-and-tls-configuration.md#enabling-it-on-the-router).
 
 A connection uses hybrid key exchange only when both ends support it, and only over TLS 1.3. A client or backend that doesn't support it falls back to classical key exchange, so older peers keep working.
 
@@ -80,5 +82,5 @@ Until post-quantum signatures are available, these practices limit the risk:
 
 - **Signatures are classical.** Tokens, published keys, and certificates use RSA or ECDSA.
 - **Hybrid key exchange is gateway-only for now.** Current releases of the Platform API, AI Workspace, and API Portal use classical key exchange.
-- **TLS 1.2 connections are classical.** Only TLS 1.3 connections can use hybrid key exchange.
+- **API traffic is classical by default.** Hybrid key exchange on client-facing and backend connections must be turned on explicitly.
 - **Older peers fall back silently.** A peer that doesn't support hybrid key exchange connects with classical key exchange.
