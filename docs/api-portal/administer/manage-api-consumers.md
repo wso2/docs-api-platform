@@ -33,9 +33,9 @@ The admin is created in Identity & Access Management, assigned the **admin** rol
 
 2. In the left navigation menu, under **IDENTITY SETUP**, click **Users**.
 
-3. Click **Add user**.
+3. Click **Add promotable user**.
 
-    ![Users page of the API Portal project with Add user](/img/cloud/api-portal/admin-users.png)
+    ![Users page of the API Portal project with the Add promotable user button](/img/cloud/api-portal/admin-users.png)
 
 4. Set **User type** to **Person**, and enter the user details.
 
