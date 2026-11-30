@@ -14,7 +14,7 @@ content_type: "concept"
 
 # Post-quantum cryptography
 
-This page explains how WSO2 API Platform protects data against quantum-capable attackers. It covers the API Gateway, AI Gateway, Platform API, AI Workspace, and API Portal.
+This page explains how WSO2 API Platform protects data against quantum-capable attackers. It covers the API Gateway, AI Gateway, AI Workspace, and API Portal.
 
 ## Why it matters now
 
@@ -41,7 +41,7 @@ Learn more:
 
 - [API Gateway](../../api-gateway/2026.10.0/deployment/production-deployment/security-hardening.md#encryption-keys)
 - [AI Gateway](../../ai-gateway/2026.10.0/setup-and-deployment/production-deployment/security-hardening.md#encryption-keys)
-- [Platform API and AI Workspace](../../ai-workspace/1.0.0/secrets-management.md#encryption-key)
+- [AI Workspace](../../ai-workspace/1.0.0/secrets-management.md#encryption-key)
 - [API Portal](../../api-portal/1.0.0/deployment/security-hardening.md#secrets)
 
 ## Hashing
@@ -64,11 +64,11 @@ Two connections default to classical key exchange: clients calling APIs through 
 
 A connection uses hybrid key exchange only when both ends support it, and only over TLS 1.3. A client or backend that doesn't support it falls back to classical key exchange, so older peers keep working.
 
-Current releases of the Platform API, AI Workspace, and API Portal use classical key exchange.
+Current releases of AI Workspace and API Portal use classical key exchange.
 
 ## Signatures
 
-The platform uses RSA, ECDSA, or HMAC for every token and signature it issues or accepts. That includes access tokens from your identity provider, tokens the Platform API issues, tokens the gateway sends to your backends, and webhook signatures.
+The platform uses RSA, ECDSA, or HMAC for every token and signature it issues or accepts. That includes access tokens from your identity provider, sign-in tokens for AI Workspace and API Portal, tokens the gateway sends to your backends, and webhook signatures.
 
 Post-quantum signatures (ML-DSA, FIPS 204) aren't supported yet, and identity providers don't widely issue them either. HMAC relies on a shared secret rather than public-key cryptography, so quantum attacks don't weaken it the way they weaken RSA and ECDSA.
 
@@ -81,6 +81,6 @@ Until post-quantum signatures are available, these practices limit the risk:
 ## Current limitations
 
 - **Signatures are classical.** Tokens, published keys, and certificates use RSA or ECDSA.
-- **Hybrid key exchange is gateway-only for now.** Current releases of the Platform API, AI Workspace, and API Portal use classical key exchange.
+- **Hybrid key exchange is gateway-only for now.** Current releases of AI Workspace and API Portal use classical key exchange.
 - **API traffic is classical by default.** Hybrid key exchange on client-facing and backend connections must be turned on explicitly.
 - **Older peers fall back silently.** A peer that doesn't support hybrid key exchange connects with classical key exchange.
