@@ -36,12 +36,12 @@ The page lists the organization's active plans in a table:
 | Column | What it shows |
 |---|---|
 | (checkbox) | Selected when the API offers the plan. The checkbox is unavailable for a plan that an API Portal selects for this API; see [Detach plans](#detach-plans). |
-| **Plan** | The plan name. A long name is cut short; hover over it to read all of it. A plan made inactive after it was attached is marked **Inactive**, so that you can detach it. |
+| **Plan** | The plan's current name. A long name is cut short; hover over it to read all of it. A plan made inactive after it was attached is marked **Inactive**, and a deprecated plan **Deprecated**, so that you can detach it. A deprecated plan keeps serving the API's subscribers until you detach it, and can't be attached again. |
 | **Description** | The plan's description on one line. A long description is cut short; hover over it to read all of it. |
 | **Conditions** | One chip per limit, for example **Requests** `100 / min`. Hover over **+N** for the rest. A plan with no conditions shows **Unlimited**. |
 | **Pricing** | Free, or the plan's price. |
 
-Plans deleted since they were attached are not shown.
+Deprecated and inactive plans aren't offered for attaching. Plans deleted before plans were deprecated instead are not shown.
 
 If no active plans exist, the page shows **No subscription plans**, with a pointer to **Manage** > **Subscription Plans**.
 

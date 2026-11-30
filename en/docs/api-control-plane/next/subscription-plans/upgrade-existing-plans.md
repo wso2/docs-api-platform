@@ -22,14 +22,14 @@ The control plane (Platform API), the API Portal and the gateway each store plan
 
 | Component | SQLite | PostgreSQL and SQL Server |
 |---|---|---|
-| Platform API | Upgraded at startup. | Re-run `schema.postgres.sql` or `schema.sqlserver.sql`. It adds the `subscription_plan_conditions` table and the `subscription_plans.description` column. |
+| Platform API | Upgraded at startup. | Re-run `schema.postgres.sql` or `schema.sqlserver.sql`. It adds the `subscription_plan_conditions` table and the `subscription_plans.description`, `origin`, `source_changed_at` and `deprecated_at` columns. |
 | API Portal | Upgraded at startup. | Re-run `schema.postgres.sql` or `schema.sqlserver.sql`. It adds the `subscription_plan_conditions` table. |
 | Gateway | Upgraded at startup, to schema version 7. | Re-run `gateway-controller-db.postgres.sql` or `gateway-controller-db.sqlserver.sql`. It adds the `subscription_plans.conditions` column. |
 
 The scripts are safe to run again on a database that already has these objects. Don't drop `subscription_plan_limits`: plans that haven't been saved since the upgrade are still read from it.
 
 !!! warning "If you start the new release before running the script"
-    Plans keep working, and request limits can still be saved. Until the script has run, the Platform API refuses any other condition with `409` and the code `SUBSCRIPTION_PLAN_CONDITIONS_UNSUPPORTED`, and refuses a plan description. The API Portal refuses with `503` any condition its earlier storage can't hold: tool-call and custom conditions, prompt or completion token counts, and limits that let requests through. Nothing is lost; run the script and save the plan again.
+    Plans keep working, and request limits can still be saved. Until the script has run, the Platform API refuses any other condition with `409` and the code `SUBSCRIPTION_PLAN_CONDITIONS_UNSUPPORTED`, and refuses a plan description and deprecating a plan. The API Portal refuses with `503` any condition its earlier storage can't hold: tool-call and custom conditions, prompt or completion token counts, and limits that let requests through. Nothing is lost; run the script and save the plan again.
 
 ## How existing plans are read
 
@@ -58,7 +58,7 @@ In the Platform API, the first save of an existing plan after the upgrade moves 
 
 In the API Portal, saving a plan's conditions or limits moves its request and total token limits to conditions. Its event and bandwidth limits stay in the database.
 
-A plan that is in use still can't change its name or conditions, as before. See [Plans that are in use](overview.md#plans-that-are-in-use).
+A plan that an API Portal offers, or that has subscribers, still can't change its name or conditions. See [Plans that are in use](overview.md#plans-that-are-in-use).
 
 ## Mixed versions during the upgrade
 

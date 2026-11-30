@@ -1,6 +1,6 @@
 ---
 title: "Create and manage subscription plans"
-description: "Create subscription plans with request, tool-call, token and custom conditions in the API Control Plane, and edit, deactivate or delete them."
+description: "Create subscription plans with request, tool-call, token and custom conditions in the API Control Plane, and edit, deactivate or deprecate them."
 canonical_url: https://wso2.com/api-platform/docs/api-control-plane/next/subscription-plans/create-subscription-plans/
 md_url: https://wso2.com/api-platform/docs/api-control-plane/next/subscription-plans/create-subscription-plans.md
 tags:
@@ -28,8 +28,8 @@ Select **Manage** > **Subscription Plans**. The list shows each plan's:
 | **Name** | The plan name that subscribers see. |
 | **Conditions** | One chip for each limit, for example **Requests** `100 / min` or **Tokens** `50,000 / day`. Up to three chips are shown; hover over **+N** to see the rest. A plan with no conditions shows **Unlimited**. |
 | **Pricing** | Free, or the plan's price. |
-| **Status** | Whether the plan is active. Only active plans can be attached to APIs. |
-| **Actions** | Edit or delete the plan. |
+| **Status** | Whether the plan is active. Only active plans can be attached to APIs. A deprecated plan shows **Deprecated** and is listed after the current plans. |
+| **Actions** | Edit or deprecate the plan. A deprecated plan can only be viewed. |
 
 Use **Search plans** to filter the list by name.
 
@@ -40,7 +40,7 @@ Use **Search plans** to filter the list by name.
 
     | Field | Description |
     |---|---|
-    | **Plan name** | Required. Unique in the organization, for example `Gold`. It can't be changed while the plan is in use. |
+    | **Plan name** | Required. Unique in the organization, for example `Gold`, including the names of deprecated plans. It can't be changed once an API Portal offers the plan or it has subscribers. |
     | **Description** | Optional. What subscribers get on this plan, up to 1,023 characters. API Portals show it on the plan card. |
 
 3. Under **Conditions**, select **Add condition**, and then choose a condition type:
@@ -86,20 +86,37 @@ Leave **Conditions** empty for an unlimited plan.
 1. In **Manage** > **Subscription Plans**, select the plan's **Edit** action.
 2. Change the fields, and then select **Save changes**.
 
-Changes reach the connected gateways at once. API Portals get the updated plan the next time an API that offers it is published to them.
+What you can change depends on where the plan is offered. Attaching a plan to an API locks nothing: the API shows the plan's current name.
 
-When a plan is in use (an API offers it, or a subscriber is on it), the dialog shows **This plan is in use. To change its name or conditions, create a new plan.** The description, pricing, status and expiry can still be changed.
+| The plan is | Name | Conditions and expiry | Description and status | Pricing |
+|---|---|---|---|---|
+| Not offered, or attached to APIs only | Can change | Can change | Can change | Can't change |
+| In an API Portal publication draft | Locked | Can change | Can change | Can't change |
+| Published to an API Portal, or has subscribers | Locked | Locked | Can change | Can't change |
+
+A locked field is read-only in the dialog, with the reason under it, for example **Offered in a portal draft or publication, or has subscriptions, so the name can't change.** To change a locked value, create a new plan, attach it, and move subscribers to it.
+
+A changed plan is sent only to the gateways that serve an API with active subscribers on the plan. Other gateways get a plan with its first subscription. API Portals get the updated plan the next time an API that offers it is published to them.
 
 ## Activate or deactivate a plan
 
 Use the switch in the **Status** column. An inactive plan can't be attached to more APIs or chosen by new subscribers. APIs that already offer it keep it listed on **Usage Plans** as **Inactive**, so you can detach it once no API Portal selects it for that API.
 
-## Delete a plan
+## Deprecate a plan
 
-1. Select the plan's **Delete** action.
-2. Type the plan name to confirm, and then select **Delete**.
+Plans aren't deleted. You deprecate a plan you no longer want to offer, and its current subscribers keep it.
 
-A plan that is in use can't be deleted: clear it on each API Portal that selects it, detach it from every API on **Usage Plans**, and move its subscribers to another plan first. Deleting a plan can't be undone.
+1. Select the plan's **Deprecate** action.
+2. Type the plan name to confirm, and then select **Deprecate**.
+
+A deprecated plan:
+
+- keeps working for its current subscribers, on every gateway;
+- can't be changed, attached to more APIs, offered in a new publication or subscribed to;
+- stays on the APIs and API Portal listings that already offer it, marked **Deprecated**, until you remove it there. Once removed, it can't be added again;
+- keeps its name, so no other plan in the organization can take it.
+
+Deprecating a plan can't be undone. To replace it, create a plan with a new name, attach it, and publish it.
 
 ## Next steps
 

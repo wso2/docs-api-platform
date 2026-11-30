@@ -81,11 +81,18 @@ A paid plan is priced at a **Flat rate** or **Usage based**, in the currency you
 
 Pricing can't be changed once the plan is created. To create a paid plan, set up billing first.
 
-## Edit or delete a plan
+## Edit or deprecate a plan
 
 Click a plan's name or the pencil icon to edit it, and then click **Save changes**. Saving with conditions replaces all of the plan's conditions.
 
-Click the trash icon to delete a plan. A plan that an API offers, or that has subscriptions, is in use and can't be deleted. Deleting can't be undone.
+Plans aren't deleted. Click a plan's **Deprecate** icon, and then **Deprecate plan**, to stop offering it. A deprecated plan:
+
+- keeps working for its current subscribers, who can still use and regenerate their keys;
+- is marked **Deprecated** in the list, after the current plans, and can't be edited;
+- isn't shown on API pages, and can't be subscribed to, chosen in a plan change or checked out;
+- stays on the APIs that already offer it, but can't be added to another API.
+
+Deprecating can't be undone. When the portal is connected to the API Control Plane, it reports the deprecation there, and the control plane deprecates its copy of the plan too.
 
 ## Attach plans to an API
 
