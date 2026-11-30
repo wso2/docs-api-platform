@@ -1807,6 +1807,8 @@ nav:
         - Expose Real-Time APIs:
             - Build a WebSocket-Based Real-Time Notification System: guides/websocket/build-a-websocket-notification-system.md
             - Build an AI Agent that Reacts to WebSocket Notifications: guides/websocket/build-an-ai-agent-for-websocket-notifications.md
+        - Secure the Platform:
+            - Post-Quantum Cryptography: guides/security/post-quantum-cryptography.md
     - By Service Provider:
         - AWS: guides/service-providers/aws.md
         - Azure: guides/service-providers/azure.md

@@ -605,6 +605,7 @@
 - [Monetize MCP Tools with the Self-Hosted Gateway](https://wso2.com/api-platform/docs/guides/monetization/mcp-tool-monetization.md): Front an MCP server with the WSO2 self-hosted AI gateway, publish per-tool-call usage to Moesif, and connect Stripe to bill AI agents for the MCP tools they call.
 - [Discover APIs from AWS API Gateway](https://wso2.com/api-platform/docs/guides/gateway-federation/discover-apis-from-aws-api-gateway.md): Register AWS API Gateway with WSO2 API Platform, discover the REST APIs deployed on it, and bring them under centralized governance through a single Control Plane.
 - [Build a WebSocket-based real-time notification system](https://wso2.com/api-platform/docs/guides/websocket/build-a-websocket-notification-system.md): Create, deploy, and test a WebSocket API proxy on WSO2 API Platform Cloud that streams real-time stock price notifications to every connected client.
+- [Post-Quantum Cryptography](https://wso2.com/api-platform/docs/guides/security/post-quantum-cryptography.md): How WSO2 API Platform protects data against quantum-capable attackers across encryption at rest, hashing, TLS key exchange, and signatures.
 
 ## Tools
 
