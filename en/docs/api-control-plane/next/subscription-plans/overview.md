@@ -93,12 +93,13 @@ Plans aren't deleted: a plan you no longer offer is deprecated, and its subscrib
 
 ## How plans reach the gateway
 
-A gateway gets a plan with its subscriptions, not when the plan is created:
+A gateway gets a plan with its subscriptions. Creating, changing or deprecating a plan sends nothing to gateways:
 
 - each subscription is sent to the gateways of its API together with its plan;
 - deploying an API sends its existing subscriptions and their plans to that gateway;
-- a changed plan is sent to the gateways that serve an API with active subscribers on it;
 - a gateway that reconnects pulls the plans its subscriptions are on, deprecated plans included.
+
+Once a plan has subscriptions, its name, conditions and expiry are locked, so what a gateway enforces for those subscriptions doesn't change.
 
 A gateway keeps one plan of each name, which is why plan names are unique in the organization, deprecated plans included.
 
