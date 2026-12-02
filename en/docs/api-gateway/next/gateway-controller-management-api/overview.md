@@ -7,7 +7,7 @@ tags:
   - api-gateway
   - management-api
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-08-07
+last_updated: 2026-12-02
 content_type: "overview"
 ---
 

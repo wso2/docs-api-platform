@@ -8,7 +8,7 @@ tags:
   - management-api
   - mcp
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-09-30
+last_updated: 2026-12-02
 content_type: "reference"
 ---
 
@@ -258,7 +258,7 @@ Status Code **200**
 |---|---|---|---|---|
 |*anonymous*|[Upstream](schemas.md#schemaupstream)|false|none|Upstream backend configuration (single target or reference)|
 |url|string(uri)|false|none|Direct backend URL to route traffic to|
-|ref|string|false|none|Reference to a predefined upstreamDefinition|
+|ref|string|false|none|Reference to a predefined upstreamDefinition. In a RestApi, a name that is not one of the API's upstreamDefinitions refers to the gateway-wide Backend of that name: requests go to the Backend's current endpoints, and get 503 while it does not exist. A Backend an API's upstream refers to cannot be deleted (409).|
 |hostRewrite|string|false|none|Controls how the Host header is handled when routing to the upstream. `auto` delegates host rewriting to Envoy, which rewrites the Host header using the upstream cluster host. `manual` disables automatic rewriting and expects explicit configuration.|
 
 *oneOf*
