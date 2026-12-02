@@ -9,15 +9,15 @@ tags:
   - routing
   - dynamic-endpoint
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-11-18
+last_updated: 2026-12-02
 content_type: "how-to"
 ---
 
 # Global Backends
 
-A *Backend* is a backend service that you define once for the whole gateway, instead of inside one API. Each Backend has a name, optional labels, and one or more endpoint URLs. Any API on the gateway can route requests to a Backend with the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy.
+A *Backend* is a backend service that you define once for the whole gateway, instead of inside one API. Each Backend has a name, optional labels, and one or more endpoint URLs. Any API on the gateway can name a Backend as its upstream, or route requests to Backends with the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy.
 
-APIs refer to Backends by name. You can add or change a Backend without editing or redeploying the APIs that route to it. To remove a Backend that a deployed API names in `targetUpstream`, first change and redeploy that API. Backends suit services that many APIs share, or that grow over time:
+APIs refer to Backends by name. You can add or change a Backend without editing or redeploying the APIs that route to it. To remove a Backend that a deployed API names as its upstream or in `targetUpstream`, first change and redeploy that API. Backends suit services that many APIs share, or that grow over time:
 
 - One backend per tenant, chosen from a header or from a claim in the caller's token.
 - Regional deployments of the same service.
@@ -28,18 +28,18 @@ This guide is for platform teams and API developers who run API Platform Gateway
 
 ## How Backends work
 
-- **Each Backend is its own upstream.** The gateway keeps a separate connection pool for each Backend. It spreads requests across the Backend's endpoints by weight, and applies the Backend's timeout and TLS settings.
-- **APIs choose a Backend with the Dynamic Endpoint policy.** The `targetUpstream` parameter names a fixed target. The `backendExpression` parameter names the Backend for each request. A `backendSelector` limits, by label, the Backends that the expression can choose.
-- **The API's own upstream definitions come first.** If an API has an upstream definition with the same name as a Backend, `targetUpstream` refers to the upstream definition. Creating a Backend never changes where that API sends its requests.
+- **Each Backend is its own upstream.** The gateway keeps a separate connection pool for each Backend. It spreads requests across the Backend's endpoints by weight, and applies the Backend's timeout and Transport Layer Security (TLS) settings.
+- **APIs name a Backend as their upstream, or choose one with the Dynamic Endpoint policy.** An API's `upstream.main.ref` field can name a Backend. In the policy, the `targetUpstream` parameter names a fixed target, and the `backendExpression` parameter names the Backend for each request. The `availableBackends` parameter lists the Backends that the expression can choose, by name or by a name pattern such as `tenant-*`.
+- **The API's own upstream definitions come first.** If an API has an upstream definition with the same name as a Backend, the `upstream.main.ref` field and the `targetUpstream` parameter refer to the upstream definition. Creating a Backend never changes where that API sends its requests.
 - **The Backend's base path replaces the API's.** The gateway removes the API context from the request path and puts the Backend's `basePath` in front of the rest. For example, with the context `/orders/v1.0` and the base path `/v1`, a request to `/orders/v1.0/items` reaches the Backend at `/v1/items`.
-- **Requests fail closed.** The gateway never sends a request to a backend other than the one the policy chose. If the chosen Backend doesn't exist, the request fails with an error. It doesn't fall back to the API's own upstream.
-- **Each gateway has its own Backends.** Create a Backend on every gateway whose APIs route to it. The gateway doesn't send Backends to the API Control Plane.
+- **A request that can't reach its chosen Backend fails.** The gateway never sends a request to a backend other than the one the policy chose. If the chosen Backend doesn't exist, the request fails with an error. The request doesn't fall back to the API's own upstream.
+- **Each gateway has its own Backends.** Create a Backend on every gateway whose APIs route to it. The gateway doesn't send Backends to the [API Control Plane](../../../glossary.md#api-control-plane).
 
 ## Before you begin
 
 - Start the gateway and export the admin credentials, as described in the [Quick Start Guide](../quick-start-guide.md). The examples in this guide use `$ADMIN_USERNAME` and `$ADMIN_PASSWORD`.
 - To use the CLI, install `ap` and point it at the gateway with `ap gateway add` and `ap gateway use`. For more information, see the [CLI reference](../../../tools/cli/reference.md).
-- Routing to Backends needs version 1.1 or later of the Dynamic Endpoint policy. APIs keep `version: v1` in their policy configuration.
+- Routing to Backends with the Dynamic Endpoint policy needs version 1.1 or later of the policy. APIs keep `version: v1` in their policy configuration.
 
 ## Step 1: Define a Backend
 
@@ -74,10 +74,10 @@ A Backend supports the following fields:
 | Field | Required | Description |
 | :--- | :--- | :--- |
 | `metadata.name` | Yes | The name that APIs use to refer to the Backend. Use 3 to 40 lowercase letters and digits, with single hyphens between them. You can't rename a Backend. |
-| `metadata.labels` | No | Labels that a `backendSelector` matches, for example `team: orders`. |
+| `metadata.labels` | No | Labels for organizing Backends, for example `team: orders`. Routing doesn't read them. On Kubernetes, the labels of a `Backend` resource also choose the gateways that the operator deploys it to. |
 | `spec.displayName` | No | A human-readable name of up to 253 characters. |
 | `spec.description` | No | A description of up to 1023 characters. |
-| `spec.basePath` | No | The path that the gateway puts in front of each request it routes to the Backend. It must start with `/` and can't end with `/`. Omit it to forward the path below the API context unchanged. |
+| `spec.basePath` | No | The path that the gateway puts in front of each request it routes to the Backend. It must start with `/` and can't end with `/`. It's optional: omit it to forward the API-relative path, the part of the request path below the API context, as it is. |
 | `spec.endpoints` | Yes | One or more endpoints. Each `url` has a scheme, a host, and an optional port, with no path, query string, or fragment. Put a path prefix in `basePath`. All endpoints of a Backend must use the same scheme, either `http` or `https`. |
 | `spec.endpoints[].weight` | No | A relative weight from 0 to 100 for spreading requests across the endpoints. An endpoint without a weight, or with a weight of `0`, counts as `1`. |
 | `spec.timeout.connect` | No | The connection timeout, for example `2s` or `500ms`. |
@@ -91,7 +91,7 @@ A Backend supports the following fields:
     ap gateway apply -f tenant-b.yaml
     ```
 
-    `ap gateway apply` creates the Backend, or updates it if a Backend with the same `metadata.name` exists.
+    If a Backend with the same `metadata.name` exists, the `ap gateway apply` command updates it. Otherwise, the command creates the Backend.
 
 === "Management API"
 
@@ -112,28 +112,66 @@ A Backend supports the following fields:
     kubectl apply -f tenant-b.yaml
     ```
 
-    The operator selects the gateway for a Backend in the same way as for a `RestApi`, through the `apiSelector` of the `APIGateway`. The Backend's labels also serve as the labels a `backendSelector` matches. A label change that makes a different gateway select the Backend doesn't move it, and the previous gateway keeps its copy. To move a Backend to another gateway, first delete it while it still has its old labels, and then create it with the labels that the other gateway selects. While the Backend is missing, requests that select it through `backendExpression` get `400 Bad Request`, so plan the move for a time when that's acceptable. If a deployed API names the Backend in `targetUpstream`, the gateway refuses the delete until that API stops naming it.
+    The operator selects the gateway for a Backend in the same way as for a `RestApi`, through the `apiSelector` of the `APIGateway`. A label change that makes a different gateway select the Backend doesn't move it, and the previous gateway keeps its copy.
+
+    To move a Backend to another gateway, follow these steps:
+
+    1. Delete the Backend while it still has its previous labels.
+    2. Create the Backend with the labels that the other gateway selects.
+
+    While the Backend is missing, the `onNoMatch` parameter decides what happens to requests that name it through `backendExpression`. By default, they get `503 Service Unavailable`. Plan the move for a time when these errors are acceptable. If a deployed API names the Backend as its upstream or in `targetUpstream`, the gateway refuses the delete until that API stops naming it.
 
 If the definition is invalid, the gateway returns `400 Bad Request` with an `errors` array. Each error names the field at fault, for example `spec.endpoints[0].url` or `spec.basePath`. If a Backend with the same `metadata.name` exists, the gateway returns `409 Conflict`.
 
-If the gateway restricts the destinations that artifacts can reach, it checks each endpoint URL in the same way as an API's upstream URLs. An endpoint that the gateway doesn't permit gets `400 Bad Request` naming the field, and the gateway doesn't serve a stored Backend that it doesn't permit.
+If the gateway restricts the destinations that artifacts can reach, it checks each endpoint URL in the same way as an API's upstream URLs. An endpoint that the gateway doesn't permit gets `400 Bad Request` naming the field. The gateway doesn't serve a stored Backend that it doesn't permit.
 
-Users with the `admin` role can create, update, and delete Backends. Users with the `developer` role can read them.
+To create, update, or delete Backends, you need the `admin` role. With the `developer` role, you can read them.
 
 ## Step 3: Route an API to Backends
 
-Attach the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy to the API, or to individual operations. Then choose how the policy picks the Backend.
+An API routes to Backends in two ways. The API's own upstream can name a Backend, so that every request goes there. Or the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy, attached to the API or to individual operations, chooses the Backend.
+
+### Use a Backend as the API's upstream
+
+To send every request of an API to one Backend without a policy, name the Backend in `upstream.main.ref`, or in `upstream.sandbox.ref` for the sandbox upstream:
+
+```yaml
+apiVersion: gateway.api-platform.wso2.com/v1
+kind: RestApi
+metadata:
+  name: catalog-api-v1.0
+spec:
+  displayName: Catalog API
+  version: v1.0
+  context: /catalog/$version
+  upstream:
+    main:
+      ref: catalog
+  operations:
+    - method: GET
+      path: /items
+```
+
+A request to `/catalog/v1.0/items` goes to an endpoint of the `catalog` Backend, with the Backend's base path in front of `/items`. When you update the Backend, the API uses the updated Backend without a redeploy.
+
+- **The API's own upstream definitions come first.** The `ref` field names a Backend only when the API has no upstream definition of that name.
+- **You can deploy the API before the Backend.** The API deploys, and the response carries a `BACKEND_NOT_FOUND` warning for the field `spec.upstream.main.ref` in `status.warnings`. Requests get `503 Service Unavailable` until you create the Backend.
+- **A templated Backend can't be the upstream.** Its host needs a key that only the Dynamic Endpoint policy supplies. The API deploys with a `BACKEND_TEMPLATED` warning, and its requests get `503 Service Unavailable`. To route to a templated Backend, use the policy, as described in [Route to a host chosen per request](#route-to-a-host-chosen-per-request).
+- **The API blocks deletion of the Backend.** While the API is deployed, the gateway refuses to delete the Backend with `409 Conflict`, and the response names the API and `spec.upstream.main.ref`.
+- **A policy can still route elsewhere.** If the API also has the Dynamic Endpoint policy, the target that the policy chooses takes precedence. The Backend receives the requests that the policy leaves on the API's own upstream.
+
+Only a `RestApi` can name a Backend in its upstream. In other kinds of API, the `ref` field names one of the API's own upstream definitions.
 
 ### Route each request by the request context
 
-`backendExpression` is a Common Expression Language ([CEL](https://cel.dev)) expression. The gateway evaluates it for each request, and the string that it returns names the Backend. The expression can read the following values:
+The `backendExpression` parameter is a Common Expression Language ([CEL](https://cel.dev)) expression. The gateway evaluates it for each request, and the string that it returns names the Backend. The expression can read the following values:
 
 - The request headers, path, query string, and method.
 - Metadata that earlier policies set.
 - The API and the route.
 - The authenticated subject and its claims.
 
-The following API routes each request to the Backend that its `x-tenant` header names. The API routes only to Backends with the label `team: orders`. A request without an `x-tenant` header goes to the `tenant-default` Backend, which you create in the same way as `tenant-b`. The `remove-headers` policy keeps the `x-tenant` header from reaching the backend.
+The following API routes each request to the Backend that its `x-tenant` header names. The API routes only to Backends whose names start with `tenant-`. With `onNoMatch: fallback`, some requests go to the `tenant-default` Backend: requests without an `x-tenant` header, and requests whose header names no Backend that matches `tenant-*`. Create `tenant-default` in the same way as `tenant-b`. The `remove-headers` policy keeps the `x-tenant` header from reaching the backend.
 
 ```yaml
 apiVersion: gateway.api-platform.wso2.com/v1
@@ -152,10 +190,10 @@ spec:
       version: v1
       params:
         backendExpression: request.Headers["x-tenant"][0]
-        backendSelector:
-          matchLabels:
-            team: orders
+        availableBackends:
+          - tenant-*
         targetUpstream: tenant-default
+        onNoMatch: fallback
     - name: remove-headers
       version: v1
       params:
@@ -175,24 +213,50 @@ curl http://localhost:8080/orders/v1.0/items -H "x-tenant: tenant-b"
 
 The gateway sends the request to an endpoint of `tenant-b`, at `/v1/items`.
 
+The expression can choose only the Backends that the `availableBackends` parameter allows. The `availableBackends` parameter is required when you set `backendExpression`. Each entry is one of the following:
+
+- An exact Backend name, for example `orders-eu`. The Backend doesn't need to exist yet.
+- A name pattern, in which `*` stands for any sequence of lowercase letters, digits, and hyphens, including none, as in `tenant-*`, `*-eu`, or `tenant-*-prod`. If you later create a Backend whose name matches the pattern, the API can reach it immediately, without a change to the API.
+
+A list can mix both, for example `[orders-eu, tenant-*]`. A pattern follows these rules:
+
+- It uses lowercase letters, digits, single hyphens, and `*`.
+- It has at most 40 characters.
+- It contains at least one letter or digit. The gateway rejects `*` and `*-*`, which would allow every Backend on the gateway.
+- It doesn't contain `**`.
+
+List exact names when the API owner controls a small, fixed set of Backends. Then only a change to the API can add a Backend that the API reaches. Use a pattern when you add Backends without editing the API, such as one Backend per tenant. Anyone who creates a Backend whose name matches the pattern adds that Backend to the ones the API reaches.
+
 !!! warning
-    The caller sets the `x-tenant` header, so any caller can reach any Backend labelled `team: orders` through this API. The `backendSelector` limits the Backends that the API can route to. It doesn't decide which caller can reach which of those Backends. When each tenant must reach only its own Backend, read the tenant from a value that the gateway has authenticated, such as a claim in the caller's token. For example, put the `jwt-auth` policy before `dynamic-endpoint` and use `backendExpression: auth.Properties["tenant_id"]`. Set `onMissingValue: reject` as well, so that a token without the claim gets `400 Bad Request` instead of the `targetUpstream` Backend. The token issuer must set the claim to the tenant that the caller is allowed to reach.
+    The caller sets the `x-tenant` header, so any caller can reach any Backend whose name matches `tenant-*` through this API. The `availableBackends` parameter limits the Backends that the API can route to, but it doesn't decide which caller can reach which of those Backends.
 
-The gateway answers `400 Bad Request` in the following cases:
+    To limit each tenant to its own Backend, read the tenant from a value that the gateway has authenticated, such as a claim in the caller's token. Follow these steps:
 
-- The expression returns a value that isn't a valid Backend name.
-- The expression returns a name that matches no Backend.
-- The expression returns the name of a Backend that the `backendSelector` doesn't match.
+    1. Add the `jwt-auth` policy before `dynamic-endpoint`.
+    2. Set `backendExpression: auth.Properties["tenant_id"]`.
+    3. Keep `onNoMatch` at its default, `reject`. A token without the claim then gets `503 Service Unavailable` instead of the `targetUpstream` Backend.
+
+    The token issuer must set the claim to the tenant that the caller may reach.
+
+The `onNoMatch` parameter decides what happens when the expression has no value, or returns a value that names no Backend that the API allows. The expression has no value when the request lacks what it reads, for example the `x-tenant` header, or when it returns an empty string. A value names no allowed Backend when it isn't a valid Backend name, matches no Backend, or names a Backend that the `availableBackends` parameter doesn't allow.
+
+- `reject`: the default. The gateway returns `503 Service Unavailable`.
+- `fallback`: if `targetUpstream` is set, the request goes there. Otherwise, the request goes to the API's own upstream.
+
+The gateway returns `503 Service Unavailable` in the following cases, whatever the `onNoMatch` value:
+
+- The expression returns something other than a string.
 - The expression fails on a value that the request carries, for example when it converts a header that isn't a number.
 
-Each of these requests gets the same message, `The requested backend is not available for this API.`, so callers can't find out which Backends exist.
+A broken expression never sends requests to the fallback.
 
-The expression has no value when the request lacks what it reads, for example the `x-tenant` header. In that case, the `onMissingValue` parameter decides what happens:
+Every request that the gateway can't route gets the same body, so callers can't find out which Backends exist:
 
-- `fallback`, the default, routes the request to `targetUpstream` if it's set, or to the API's own upstream otherwise.
-- `reject` answers `400 Bad Request`.
+```json
+{"error":"Service Unavailable","message":"The request could not be processed."}
+```
 
-For the full list of parameters and expression variables, see the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy. The policy reference also has more examples, such as routing by a JWT claim or by a query parameter.
+For the full list of parameters and expression variables, see the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy. The policy reference also has more examples, such as routing by a JSON Web Token (JWT) claim or by a query parameter.
 
 ### Route to a fixed Backend
 
@@ -206,13 +270,13 @@ policies:
       targetUpstream: tenant-b
 ```
 
-If the API has an upstream definition named `tenant-b`, the request goes to that upstream definition instead. Otherwise, the request goes to the Backend. Until you create the Backend, the gateway answers `503 Service Unavailable`, so you can deploy the API first.
+If the API has an upstream definition named `tenant-b`, the request goes to that upstream definition instead. Otherwise, the request goes to the Backend. Until you create the Backend, the gateway returns `503 Service Unavailable`, so you can deploy the API first.
 
 ### Route to a host chosen per request
 
-When the target hosts follow one naming pattern, define a single *templated Backend* instead of one Backend per host. Its endpoint host contains `{key}`, and the Dynamic Endpoint policy computes the key for each request with `backendKeyExpression`.
+When the target hosts follow one naming pattern, define a single *templated Backend* instead of one Backend per host. Its endpoint host contains a placeholder, such as `{env}`, and the Dynamic Endpoint policy computes the key that fills it for each request with the `backendKeyExpression` parameter.
 
-The following Backend serves every environment. The request's key fills `{key}` in the host. The host template and the `client-cert` and `backend-ca` certificate names are examples: replace them with your own hosts and certificates, and add the certificates to the gateway before you create the Backend, as described in [Secure the connection with TLS](#secure-the-connection-with-tls).
+The following Backend serves every environment. The request's key fills `{env}` in the host. The host template and the `client-cert` and `backend-ca` certificate names are examples. Replace them with your own hosts and certificates. Add the certificates to the gateway before you create the Backend, as described in [Secure the connection with TLS](#secure-the-connection-with-tls).
 
 ```yaml
 apiVersion: gateway.choreolabs.com/v1
@@ -221,7 +285,7 @@ metadata:
   name: env-router
 spec:
   endpoints:
-    - url: https://url-{key}.url.fr
+    - url: https://url-{env}.url.fr
   tls:
     identity: client-cert
     trustedCAs:
@@ -242,30 +306,31 @@ policies:
 A request with `env: dev` goes to `https://url-dev.url.fr`, and `env: prod` goes to `https://url-prod.url.fr`. To route by the caller's subscription plan, put the `subscription-validation` policy first and read `request.Metadata["x-wso2-subscription-plan-name"]` instead.
 
 !!! warning
-    The caller sets the `env` header, so any caller can reach any host that the template allows, including production. Destination checks and a key allowlist limit the hosts. They don't decide which caller can reach which host. When each environment must be kept apart, read the key from a value that the gateway has authenticated, such as a claim in the caller's token or the caller's subscription plan. Authentication alone isn't enough: the token issuer or the plan must set that value to an environment that the caller is authorized to use.
+    The caller sets the `env` header, so any caller can reach any host that the template allows, including production. Destination checks and a key allowlist limit the hosts, but they don't decide which caller can reach which host. When you must keep each environment apart, read the key from a value that the gateway has authenticated. For example, use a claim in the caller's token or the caller's subscription plan. Authentication alone isn't enough: the token issuer or the plan must set that value to an environment that the caller may use.
 
 A templated Backend follows these rules:
 
-- It has exactly one endpoint, with `{key}` in the first label of the host and at least one fixed label after it. The gateway rejects any other template with `400 Bad Request`.
-- The key must be one lowercase DNS label: letters, digits and inner hyphens. The fixed text around `{key}` and the key together must fit in 63 characters, the limit of a DNS label. With `url-{key}`, a key can have at most 59 characters. Every host the Backend reaches therefore ends in the fixed domain of the template.
-- A request without a valid key gets `400 Bad Request`. To limit the keys a caller can use, test the value in the expression, for example with `matches("^(dev|qa|prod)$")`.
+- You name the placeholder: a lowercase letter, then up to 31 lowercase letters, digits, or underscores, in braces, such as `{env}`, `{tenant}`, or `{region}`. The `backendKeyExpression` parameter fills it whatever its name.
+- A templated Backend has exactly one endpoint, with exactly one placeholder in the first label of the host and at least one fixed label after it. The gateway rejects any other template with `400 Bad Request`.
+- The key must be one lowercase DNS label: letters, digits, and inner hyphens. The fixed text around the placeholder and the key together must fit in 63 characters, the limit of a DNS label. With `url-{env}`, a key can have at most 59 characters. Every host the Backend reaches therefore ends in the fixed domain of the template.
+- A request without a valid key gets `503 Service Unavailable`, with the same body as any request that the gateway can't route. The `onNoMatch` parameter doesn't apply, because the gateway found the Backend and the API allows it. To limit the keys that a caller can use, test the value in the expression, for example with `matches("^(dev|qa|prod)$")`. Return an empty string for any other value.
 - The gateway resolves the expanded host for each request. A host that doesn't resolve gets `503 Service Unavailable`.
-- The Backend's `tls` settings apply to every host. The gateway checks each server certificate against the expanded host name.
+- The Backend's `tls` settings apply to every host. The gateway checks each server certificate against the expanded hostname.
 - The request reaches the backend with the expanded host in its `Host` header, which can include the port.
 
-If the gateway restricts the destinations that artifacts can reach, it checks the template's scheme and fixed domain when you save the Backend. At request time, it refuses every resolved address that the access control denies, and the request gets `503 Service Unavailable`.
+If the gateway restricts the destinations that artifacts can reach, it checks the template's scheme and fixed domain when you save the Backend. At request time, it checks the host that each key expands to against the same hostname rules, and it refuses every resolved address that the access control denies. A refused request gets `503 Service Unavailable` and never reaches the host.
 
 The gateway keeps the resolved hosts of all templated Backends in one DNS cache. The `max_hosts` and `host_ttl_ms` settings under `[router.upstream.backend_dns_cache]` in the gateway configuration size it. A request for a host beyond `max_hosts` gets `503 Service Unavailable` until an entry expires.
 
 ### Add a Backend without changing the API
 
-To onboard another tenant, create its Backend with the same label:
+To onboard another tenant, create its Backend with a name that matches the API's pattern:
 
 ```bash
 ap gateway apply -f tenant-c.yaml
 ```
 
-Within a few seconds, requests with `x-tenant: tenant-c` reach `tenant-c`. You don't edit or redeploy the API.
+Within a few seconds, requests with `x-tenant: tenant-c` reach `tenant-c`. You don't edit or redeploy the API, because `tenant-c` matches `tenant-*`. If the `availableBackends` parameter lists exact names only, also add the Backend's name to the list and redeploy the API.
 
 ## Secure the connection with TLS
 
@@ -303,13 +368,13 @@ The create and update responses list non-fatal findings in `status.warnings`:
 
 You can't delete a certificate while a Backend's `tls` block names it.
 
-## Update or delete a Backend
+## Manage a Backend
 
 ### Update a Backend
 
 Edit the definition file and apply it again with `ap gateway apply -f`, or send it with `PUT /backends/{id}`. The `metadata.name` in the file must match the Backend ID. The gateway applies the change within a few seconds. You don't redeploy the APIs that route to the Backend.
 
-A request that the gateway has already sent to an endpoint isn't affected by an update. A request that the gateway is still matching or routing when the update takes effect can get `503 Service Unavailable`. For the causes, see [Errors](#errors). The gateway keeps the previous endpoints in service only until the policy engine routes by the updated Backend, and then removes them. A request never combines one version's base path with another version's endpoints.
+An update doesn't affect a request that the gateway has already sent to an endpoint. A request that the gateway is still matching or routing when the update takes effect can get `503 Service Unavailable`. For the causes, see [Errors](#errors). The gateway keeps the previous endpoints in service only until the policy engine routes by the updated Backend, and then removes them. A request never combines one version's base path with another version's endpoints.
 
 ### Delete a Backend
 
@@ -320,9 +385,16 @@ curl -X DELETE http://localhost:9090/api/management/v1/backends/tenant-b \
   -u "$ADMIN_USERNAME:$ADMIN_PASSWORD"
 ```
 
-While a deployed API names the Backend in `targetUpstream`, the gateway refuses the delete with `409 Conflict`. The response lists each API and the parameter that names the Backend. Remove the reference or delete the API, and then delete the Backend. An API with its own upstream definition of the same name doesn't block the delete, because that API never uses the Backend. On Kubernetes, a deleted `Backend` resource stays in the `Terminating` state until no API names it, and then the operator removes it.
+While a deployed API names the Backend in `targetUpstream`, `upstream.main.ref`, or `upstream.sandbox.ref`, the gateway refuses the delete with `409 Conflict`. The response lists each API and the field that names the Backend.
 
-If APIs select the Backend through `backendExpression`, requests that name it get `400 Bad Request` after you delete it. The gateway never sends them to another backend.
+To delete a Backend that a deployed API names, follow these steps:
+
+1. Remove the reference from the API, or delete the API.
+2. Delete the Backend.
+
+An API with its own upstream definition of the same name doesn't block the delete, because that API never uses the Backend. On Kubernetes, a deleted `Backend` resource stays in the `Terminating` state until no API names it, and then the operator removes it.
+
+If APIs choose the Backend through `backendExpression`, the `onNoMatch` parameter decides what happens to requests that name the Backend after you delete it. By default, these requests get `503 Service Unavailable`, as for any name that matches no Backend.
 
 ### Find a Backend
 
@@ -345,17 +417,26 @@ The following responses come from routing to Backends or from managing them:
 
 | Response | Cause |
 | :--- | :--- |
-| `400 Bad Request` with `The requested backend is not available for this API.` | The value that `backendExpression` returned can't be routed, the expression failed on a value that the request carries, or the expression had no value and `onMissingValue` is `reject`. For a templated Backend, the request has no valid key. |
-| `503 Service Unavailable` with the error code `905008` | `targetUpstream` names neither an upstream definition of the API nor a Backend on the gateway, someone deleted the Backend during the request, or someone changed the Backend's endpoints, weights, base path, TLS settings or timeout between the policy matching it against `backendSelector` and the gateway routing the request. The response carries an `x-error-id` header, and the gateway logs the Backend name under that ID. |
-| `503 Service Unavailable` without an error code | The gateway removed the endpoints of a Backend's previous version just as it forwarded a request that it had routed to them. This can happen only within milliseconds of a Backend update. Send the request again. |
-| `503 Service Unavailable` for a templated Backend | The host that the key expanded to doesn't resolve, resolves only to addresses that the gateway's access control refuses, or doesn't fit in the full DNS cache. |
-| `500 Internal Server Error` with the error code `905005` | The `backendExpression` of the route doesn't compile. For more information, see [Limitations](#limitations). |
-| `409 Conflict` on `DELETE /backends/{id}` | A deployed API names the Backend in `targetUpstream`. |
+| `503 Service Unavailable` with the error code `960006` and the message `The request could not be processed.` | The `backendExpression` parameter has no value or names no Backend that the API allows, and `onNoMatch` is `reject`. |
+| `503 Service Unavailable` with the error code `960006` and the message `The request could not be processed.` | The expression fails on a value that the request carries, or returns something other than a string. |
+| `503 Service Unavailable` with the error code `960006` and the message `The request could not be processed.` | The `backendExpression` parameter chooses a templated Backend, and the request has no valid key for it. |
+| `503 Service Unavailable` with the error code `905008`, the same message, and an `x-error-id` header | The `targetUpstream` parameter names a templated Backend, and the request has no valid key for it. |
+| `503 Service Unavailable` with the error code `905008`, the same message, and an `x-error-id` header | The key expands a templated Backend's host to a hostname that the gateway's access control denies. |
+| `503 Service Unavailable` with the error code `905008`, the same message, and an `x-error-id` header | The `targetUpstream` parameter or the API's upstream names neither an upstream definition of the API nor a Backend on the gateway. |
+| `503 Service Unavailable` with the error code `905008`, the same message, and an `x-error-id` header | Someone deletes the Backend during the request. |
+| `503 Service Unavailable` with the error code `905008`, the same message, and an `x-error-id` header | Someone changes the Backend's endpoints, weights, base path, TLS settings, or timeout between the policy's check against `availableBackends` and the routing of the request. |
+| `503 Service Unavailable` without an error code | The gateway removes the endpoints of a Backend's previous version while it forwards a request that it routed to them. This happens only within milliseconds of a Backend update. Send the request again. |
+| `503 Service Unavailable` for a templated Backend | The host that the key expands to doesn't resolve, resolves only to addresses that the gateway's access control refuses, or doesn't fit in the full DNS cache. |
+| `500 Internal Server Error` with the error code `905005` | The `backendExpression` parameter of the route doesn't compile. For more information, see [Limitations](#limitations). |
+| `409 Conflict` on `DELETE /backends/{id}` | A deployed API names the Backend in `targetUpstream`, `upstream.main.ref`, or `upstream.sandbox.ref`. |
+
+When the response has an `x-error-id` header, the body carries the same value in `error_id`, and the gateway logs the Backend name under that ID.
 
 ## Limitations
 
-- When you deploy an API, the gateway checks `backendExpression` against the policy's parameter schema only. It compiles the expression when it loads the policy. An API with an expression that doesn't compile deploys successfully, and its routes answer `500` until you fix the expression. Test expressions on a non-production gateway first.
+- When you deploy an API, the gateway checks `backendExpression` against the policy's parameter schema only. It compiles the expression when it loads the policy. An API with an expression that doesn't compile deploys successfully, and its routes return `500` until you fix the expression. Test expressions on a non-production gateway first.
 - The API Control Plane doesn't create, show, or deploy Backends.
+- Only a `RestApi` can name a Backend in its upstream.
 - The `ap` CLI creates and updates Backends with `ap gateway apply`. To list, get, or delete Backends, use the management API.
 
 ## Related topics

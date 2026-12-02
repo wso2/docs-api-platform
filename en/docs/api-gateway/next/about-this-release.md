@@ -12,7 +12,12 @@
 - **`upstreamDefinitions` URL improvements:** Upstream definition URLs support query strings and path fragments correctly ([#2068](https://github.com/wso2/api-platform/issues/2068)).
 - **Kubernetes Gateway API conformance support:** Added Kubernetes Gateway API conformance support.
 - **Multi-provider routing:** Added routing support across multiple providers.
-- **Global Backends:** Define a backend once for the whole gateway with the new `Backend` resource (`apiVersion: gateway.choreolabs.com/v1`), managed at `/backends` on the management API. The Dynamic Endpoint policy routes API requests to a Backend by name or by a CEL expression over the request context. Adding or changing a Backend doesn't require redeploying the APIs that route to it, and neither does removing a Backend that APIs select by expression. If a deployed API names a Backend in `targetUpstream`, deleting that Backend returns `409` until you change and redeploy the API. An API with its own upstream definition of the same name doesn't block the delete, because `targetUpstream` selects that upstream definition. A templated Backend, whose endpoint host contains `{key}`, reaches a host chosen per request from a key that the policy computes. See [Global Backends](backends/global-backends.md), [Route to a host chosen per request](backends/global-backends.md#route-to-a-host-chosen-per-request) and [Delete a Backend](backends/global-backends.md#delete-a-backend).
+- **Global Backends:** Define a backend once for the whole gateway with the new `Backend` resource (`apiVersion: gateway.choreolabs.com/v1`), managed at `/backends` on the management API. For more information, see [Global Backends](backends/global-backends.md).
+    - A REST API can name a Backend as its upstream in `upstream.main.ref` or `upstream.sandbox.ref`. For more information, see [Use a Backend as the API's upstream](backends/global-backends.md#use-a-backend-as-the-apis-upstream).
+    - The Dynamic Endpoint policy routes API requests to a Backend by name or by a Common Expression Language (CEL) expression over the request context.
+    - You can add or change a Backend without redeploying the APIs that route to it. Removing a Backend that APIs select by expression doesn't need a redeploy either.
+    - If a deployed API names a Backend as its upstream or in `targetUpstream`, deleting that Backend returns `409` until you change and redeploy the API. An API with its own upstream definition of the same name doesn't block the delete, because the name selects that upstream definition. For more information, see [Delete a Backend](backends/global-backends.md#delete-a-backend).
+    - A templated Backend reaches a host chosen per request. Its endpoint host contains a placeholder that you name, such as `{env}`, and the policy computes the key that fills it. For more information, see [Route to a host chosen per request](backends/global-backends.md#route-to-a-host-chosen-per-request).
 
 #### New policies
 
@@ -29,9 +34,15 @@
 
 #### Updated policies
 
-- **[Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) v1.1:** `targetUpstream` can also name a gateway-wide Backend when the API has no upstream definition of that name. The new `backendExpression` and `backendSelector` parameters route each request to the Backend that a CEL expression names. If the expression yields no value, the new `onMissingValue` parameter either falls back or returns `400`. The fallback is `targetUpstream`, or the API's own upstream when `targetUpstream` is unset. APIs keep `version: v1`.
+- **[Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) v1.1:** The `targetUpstream` parameter can also name a gateway-wide Backend when the API has no upstream definition of that name. APIs keep `version: v1`. The release adds the following parameters:
+    - `backendExpression`: routes each request to the Backend that a CEL expression names.
+    - `availableBackends`: lists the Backends that the expression can choose, by exact name or by a name pattern such as `tenant-*`. If you later create a Backend whose name matches a pattern, the API reaches it without a change.
+    - `onNoMatch`: decides what happens when the expression yields no value or names no allowed Backend. With `reject`, the default, the gateway returns `503`. With `fallback`, the request goes to `targetUpstream`, or to the API's own upstream when `targetUpstream` isn't set.
+    - `backendKeyExpression`: computes the key for a templated Backend.
 
-    **Upgrade note:** Before you upgrade, check APIs that set `targetUpstream` but have no upstream definitions or sandbox upstream. Dynamic Endpoint v1.0 ignores a `targetUpstream` that names nothing the API defines, and sends requests to the API's own upstream. v1.1 treats that name as a Backend and returns `503 Service Unavailable` until a Backend of that name exists.
+    Every request that the policy can't route gets `503 Service Unavailable` with the same generic message.
+
+    **Upgrade note:** v1.0 has only the `targetUpstream` parameter, so every other parameter is new in v1.1. Before you upgrade, check APIs that set `targetUpstream` but have no upstream definitions or sandbox upstream. Dynamic Endpoint v1.0 ignores a `targetUpstream` that names nothing the API defines, and sends requests to the API's own upstream. v1.1 treats that name as a Backend and returns `503 Service Unavailable` until a Backend of that name exists.
 
 See [Policy Hub](https://wso2.com/api-platform/policy-hub) for policy references.
 
