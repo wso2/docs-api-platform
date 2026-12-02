@@ -8,7 +8,7 @@ tags:
   - policies
   - extensibility
 author: Choreo API Management Documentation Team
-last_updated: 2026-11-16
+last_updated: 2026-12-02
 content_type: "concept"
 ---
 
