@@ -234,14 +234,12 @@ The **Models** tab displays a chip list of the models available through this pro
 
 1. Click **Add model provider**, select a provider from the list, and click **Add** to import its model catalog.
 2. Type or paste individual model IDs into the input field and press <kbd>Enter</kbd> to add them as chips.
-3. Click **Save**, then **Deploy to Gateway** to apply the change.
+3. Click **Save** to apply the change.
 
 **To remove a model:**
 
 1. Click the remove icon on the model chip you want to remove.
-2. Click **Save**, then **Deploy to Gateway** to apply the change.
-
-The gateway blocks any model that isn't in the chip list. An application that requests a removed model receives an error.
+2. Click **Save** to apply the change.
 
 ## Lifecycle operations
 
