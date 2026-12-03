@@ -128,7 +128,7 @@ Each policy entry uses one of three source types:
 !!! note "Python policies and build dependencies"
     The build installs Python dependencies only when the build includes at least one Python policy, that is, a policy declared with `pipPackage`, or a `filePath` policy whose directory contains Python sources. A build that contains only Go policies skips that step entirely and does not need access to a Python package index.
 
-    If your build environment cannot reach a Python package index, either remove the Python policies from `build.yaml` or point the environment at a reachable mirror.
+    This matters most in an air-gapped or restricted network: if you are not using Python policies, the build does no Python dependency installation at all, so it needs no Python package index and no mirror for one. If your build does include Python policies, either remove them from `build.yaml` or point the build environment at a reachable index.
 
 ### Adding a Custom Policy
 
