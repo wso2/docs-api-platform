@@ -318,7 +318,7 @@ A templated Backend follows these rules:
 - The Backend's `tls` settings apply to every host. The gateway checks each server certificate against the expanded hostname.
 - The request reaches the backend with the expanded host in its `Host` header, which can include the port.
 
-If the gateway restricts the destinations that artifacts can reach, it checks the template's scheme and fixed domain when you save the Backend. At request time, it checks the host that each key expands to against the same hostname rules, and it refuses every resolved address that the access control denies. A refused request gets `503 Service Unavailable` and never reaches the host.
+If the gateway restricts the destinations that artifacts can reach, it checks the template's scheme when you save the Backend. With a deny list of hostnames, it also checks the template's host with a sample key, so a template inside a denied domain is refused. An allow list may admit only some keys, so it applies at request time only. At request time, it checks the host that each key expands to against the same hostname rules, and it refuses every resolved address that the access control denies. A refused request gets `503 Service Unavailable` and never reaches the host.
 
 The gateway keeps the resolved hosts of all templated Backends in one DNS cache. The `max_hosts` and `host_ttl_ms` settings under `[router.upstream.backend_dns_cache]` in the gateway configuration size it. A request for a host beyond `max_hosts` gets `503 Service Unavailable` until an entry expires.
 
