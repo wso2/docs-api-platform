@@ -110,17 +110,25 @@ gateway:
   version: 1.0.0
 policies:
   - name: <policy-name>
-    gomodule: <go-module-path>@<version>   # for policy hub managed policies
+    gomodule: <go-module-path>@<version>    # for policy hub managed Go policies
+  - name: <python-policy-name>
+    pipPackage: <policy-source-path>@<version>  # for policy hub managed Python policies
   - name: <custom-policy-name>
     filePath: <relative-path-to-policy-dir> # for custom policies
 ```
 
-Each policy entry uses one of two source types:
+Each policy entry uses one of three source types:
 
 | Field | Description |
 |---|---|
-| `gomodule` | Go module reference for policy hub managed policies (e.g., `github.com/wso2/gateway-controllers/policies/cors@v1`) |
-| `filePath` | Relative path from `build.yaml` to a local custom policy directory |
+| `gomodule` | Go module reference for a policy hub managed Go policy (e.g., `github.com/wso2/gateway-controllers/policies/cors@v1`) |
+| `pipPackage` | Source reference for a policy hub managed Python policy (e.g., `github.com/wso2/gateway-controllers/policies/prompt-compressor@v0`) |
+| `filePath` | Relative path from `build.yaml` to a local custom policy directory. The runtime is detected from the directory contents: a `go.mod` makes it a Go policy, Python sources make it a Python policy |
+
+!!! note "Python policies and build dependencies"
+    The build installs Python dependencies only when the build includes at least one Python policy, that is, a policy declared with `pipPackage`, or a `filePath` policy whose directory contains Python sources. A build that contains only Go policies skips that step entirely and does not need access to a Python package index.
+
+    If your build environment cannot reach a Python package index, either remove the Python policies from `build.yaml` or point the environment at a reachable mirror.
 
 ### Adding a Custom Policy
 

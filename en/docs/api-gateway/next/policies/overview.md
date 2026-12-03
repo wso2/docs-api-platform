@@ -199,6 +199,8 @@ policies:
 
 The Gateway Builder resolves the Python package, installs its dependencies, generates the policy registry, and bundles everything into the gateway image alongside the Python Executor.
 
+This happens only when the build includes at least one Python policy. A build that contains only Go policies skips Python dependency installation entirely, so it does not need access to a Python package index, and the resulting gateway does not start the Python Executor at runtime.
+
 ## Choosing a Language for Policy
 
 Use this decision guide when planning a new policy:
