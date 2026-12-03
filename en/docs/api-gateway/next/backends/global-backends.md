@@ -394,7 +394,7 @@ To delete a Backend that a deployed API names, follow these steps:
 
 An API with its own upstream definition of the same name doesn't block the delete, because that API never uses the Backend. On Kubernetes, a deleted `Backend` resource stays in the `Terminating` state until no API names it, and then the operator removes it.
 
-If APIs choose the Backend through `backendExpression`, the `onNoMatch` parameter decides what happens to requests that name the Backend after you delete it. By default, these requests get `503 Service Unavailable`, as for any name that matches no Backend.
+If APIs choose the Backend through `backendExpression`, the `onNoMatch` parameter decides what happens to requests that name the Backend after you delete it. By default, these requests get `503 Service Unavailable`, as for any name that matches no Backend. If the gateway can't pass the delete to its policy engine, the delete still succeeds and the gateway logs an error. Requests keep reaching the Backend until the next change to any Backend.
 
 ### Find a Backend
 
@@ -425,7 +425,7 @@ The following responses come from routing to Backends or from managing them:
 | `503 Service Unavailable` with the error code `905008`, the same message, and an `x-error-id` header | The `targetUpstream` parameter or the API's upstream names neither an upstream definition of the API nor a Backend on the gateway. |
 | `503 Service Unavailable` with the error code `905008`, the same message, and an `x-error-id` header | Someone deletes the Backend during the request. |
 | `503 Service Unavailable` with the error code `905008`, the same message, and an `x-error-id` header | Someone changes the Backend's endpoints, weights, base path, TLS settings, or timeout between the policy's check against `availableBackends` and the routing of the request. |
-| `503 Service Unavailable` without an error code | The gateway removes the endpoints of a Backend's previous version while it forwards a request that it routed to them. This happens only within milliseconds of a Backend update. Send the request again. |
+| `503 Service Unavailable` without an error code | During a Backend update, the gateway's router and policy engine apply the change at different moments. A request can route to endpoints that the router doesn't hold. Send the request again. |
 | `503 Service Unavailable` for a templated Backend | The host that the key expands to doesn't resolve, resolves only to addresses that the gateway's access control refuses, or doesn't fit in the full DNS cache. |
 | `500 Internal Server Error` with the error code `905005` | The `backendExpression` parameter of the route doesn't compile. For more information, see [Limitations](#limitations). |
 | `409 Conflict` on `DELETE /backends/{id}` | A deployed API names the Backend in `targetUpstream`, `upstream.main.ref`, or `upstream.sandbox.ref`. |
