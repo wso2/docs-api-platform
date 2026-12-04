@@ -1,6 +1,6 @@
 ---
 title: "Gateway Operator Management CRDs"
-description: "Reference for management-API-backed Kubernetes CRDs in API Platform Gateway: LlmProvider, LlmProxy, Mcp, ApiKey, SubscriptionPlan, Subscription, and Certificate."
+description: "Reference for management-API-backed Kubernetes CRDs in API Platform Gateway: LlmProvider, LlmProxy, Mcp, ApiKey, SubscriptionPlan, Subscription, and Certificate, including mutual TLS with API callers and backends."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/deployment/deployment-modes/kubernetes/gateway-operator-management-crds/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/deployment/deployment-modes/kubernetes/gateway-operator-management-crds.md
 tags:
@@ -8,6 +8,7 @@ tags:
   - kubernetes
   - deployment
   - operator
+  - mtls
 author: WSO2 API Platform Documentation Team
 last_updated: 2026-12-04
 content_type: "reference"
