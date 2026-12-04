@@ -1,6 +1,6 @@
 ---
 title: "Gateway Operator Management CRDs"
-description: "Reference for management-API-backed Kubernetes CRDs in API Platform Gateway: LlmProvider, LlmProxy, Mcp, ApiKey, SubscriptionPlan, Subscription, and Certificate, including mutual TLS with API callers and backends."
+description: "Management-API-backed Kubernetes CRDs in API Platform Gateway: LlmProvider, LlmProxy, Mcp, ApiKey, SubscriptionPlan, Subscription, and Certificate for mTLS."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/deployment/deployment-modes/kubernetes/gateway-operator-management-crds/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/deployment/deployment-modes/kubernetes/gateway-operator-management-crds.md
 tags:
@@ -860,7 +860,7 @@ For how the gateway uses each role, see [Authenticate API callers with mutual TL
 - `ApiKey.spec.expiresAt` and `ApiKey.spec.expiresIn` are mutually exclusive (CEL validation rejects both together).
 - `Certificate.spec.usage`, `spec.role`, and `spec.match` can't change. To change them, delete and recreate the `Certificate`.
 - `Certificate.spec.privateKey` is required for `usage: identity`, must come from a Secret through `valueFrom`, and is rejected for every other usage.
-- After upload, only an `identity` certificate can change: update its Secret to rotate it. To replace a CA, create a new `Certificate` and update the APIs that refer to it.
+- After upload, only an `identity` certificate can change: update its Secret, and the operator [rotates it in place](../../../gateway-controller-management-api/certificate-management.md#rotate-a-gateway-identitys-certificate-and-key). To replace a CA, create a new `Certificate` and update the APIs that refer to it.
 - While an API refers to a `Certificate`, deleting the `Certificate` waits: it stays `Terminating` with a `DeletionBlocked` condition and an Event that names the API, and is removed once no API refers to it.
 - A new `Certificate`'s `metadata.name` can be at most 100 characters.
 
