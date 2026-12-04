@@ -8,7 +8,7 @@ tags:
   - policies
   - subscription-plans
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-11-16
+last_updated: 2026-12-04
 content_type: "reference"
 ---
 
@@ -77,7 +77,7 @@ Subscribers send their subscription token in the `Subscription-Key` header, or i
 | Parameter | Default | Description |
 |---|---|---|
 | `subscriptionKeyHeader` | `Subscription-Key` | The request header that carries the subscription token. |
-| `subscriptionKeyCookie` | (none) | Optional cookie that carries the token, read only when the header has none. |
+| `subscriptionKeyCookie` | (none) | Optional cookie that carries the token, read only when the header has none. A value in double quotes is read without the quotes. |
 
 When no token is sent, the policy uses the application identity that an earlier policy recorded. The token header or cookie is removed before the request goes to the backend.
 
@@ -103,6 +103,8 @@ The `429` response body looks like this:
 ```
 
 It carries the exceeded window's `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`, `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`, `RateLimit-Policy` and `Retry-After` headers. On MCP proxies, `subscription-tool-ratelimit` answers with a JSON-RPC error (code `-32000`) that carries the request's ID.
+
+A `429` sent because the limit couldn't be checked (Redis unavailable with `failure_mode = "closed"`) carries no rate-limit headers, as no quota was counted.
 
 | Policy | Fault code | Fault message |
 |---|---|---|
@@ -130,7 +132,7 @@ So that overage can be charged separately, the rate-limit policies record in eac
 `<condition>` is the condition's ID (`requests`, `tool-calls` or `tokens`), so policies on the same request don't overwrite each other. Requests without a subscription, requests whose plan has no condition of the policy's kind, and MCP methods other than `tools/call` carry none of these keys.
 
 !!! info "Limiter failures are never charged as overage"
-    If the rate limiter fails, for example when its Redis store is unavailable, the request is not recorded as over quota. With `onExceed: allow`, the request goes through uncounted, whichever `failure_mode` is set. With `onExceed: reject`, `failure_mode` decides: `open` (the default) lets the request through, and `closed` rejects it. In both cases nothing is recorded as overage.
+    If the rate limiter fails, for example when its Redis store is unavailable, the request's quota status is unknown, so none is recorded for it: neither `within` nor `over`. With `onExceed: allow`, the request goes through uncounted, whichever `failure_mode` is set. With `onExceed: reject`, `failure_mode` decides: `open` (the default) lets the request through, and `closed` rejects it with `429`. This also applies when Redis can't be reached as the policy first sets up the plan's limits. In both cases nothing is recorded as overage.
 
 ## Write a policy for a custom condition
 
@@ -211,7 +213,7 @@ The rate-limit policies share the `[policy_configurations.ratelimit_v1]` section
 |---|---|---|
 | `algorithm` | `fixed-window` | `fixed-window` (a counter per window) or `gcra` (smooth limiting). |
 | `backend` | `memory` | `memory` counts per gateway replica. `redis` counts exactly across replicas. `redis-local-async` counts locally and reconciles with Redis in the background. |
-| `redis` | (none) | Redis connection settings. With `failure_mode = "open"` (the default), requests pass when Redis is unavailable; with `closed`, they are rejected. |
+| `redis` | (none) | Redis connection settings. With `failure_mode = "open"` (the default), requests pass when Redis is unavailable. With `closed`, requests whose condition rejects at the limit are rejected with `429`; requests whose condition lets them through still pass. |
 
 ```toml
 [policy_configurations.ratelimit_v1]

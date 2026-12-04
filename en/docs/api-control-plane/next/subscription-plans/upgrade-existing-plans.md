@@ -1,6 +1,6 @@
 ---
 title: "Upgrade plans created before conditions"
-description: "Upgrade to subscription plan conditions: database scripts, how plans with a single request limit are read and updated, and mixed versions."
+description: "Upgrade to subscription plan conditions: database migration scripts, how plans with a single request limit are read and updated, and mixed versions."
 canonical_url: https://wso2.com/api-platform/docs/api-control-plane/next/subscription-plans/upgrade-existing-plans/
 md_url: https://wso2.com/api-platform/docs/api-control-plane/next/subscription-plans/upgrade-existing-plans.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - subscription-plans
   - upgrade
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-11-16
+last_updated: 2026-12-04
 content_type: "how-to"
 ---
 
@@ -22,14 +22,19 @@ The control plane (Platform API), the API Portal and the gateway each store plan
 
 | Component | SQLite | PostgreSQL and SQL Server |
 |---|---|---|
-| Platform API | Upgraded at startup. | Re-run `schema.postgres.sql` or `schema.sqlserver.sql`. It adds the `subscription_plan_conditions` table and the `subscription_plans.description`, `origin`, `source_changed_at` and `deprecated_at` columns. |
-| API Portal | Upgraded at startup. | Re-run `schema.postgres.sql` or `schema.sqlserver.sql`. It adds the `subscription_plan_conditions` table. |
-| Gateway | Upgraded at startup, to schema version 7. | Re-run `gateway-controller-db.postgres.sql` or `gateway-controller-db.sqlserver.sql`. It adds the `subscription_plans.conditions` column. |
+| Platform API | Upgraded when the new release starts. | Run the release's migration script for your database, from `platform-api/migrations/storage/`. It adds a table for plan conditions and the columns for a plan's description and deprecation. |
+| API Portal | Upgraded when the new release starts. | Run the release's migration script for your database, from `portals/api-portal/migrations/storage/`. It adds a table for plan conditions and a column for deprecation. |
+| Gateway | Upgraded when the new release starts. | Run the release's migration script for your database, from `gateway/migrations/storage/`. It adds a column for a plan's conditions. |
 
-The scripts are safe to run again on a database that already has these objects. Don't drop `subscription_plan_limits`: plans that haven't been saved since the upgrade are still read from it.
+Each component has a `postgres.sql` and a `sqlserver.sql` script per release. If you are upgrading across several releases, run each release's script in order.
 
-!!! warning "If you start the new release before running the script"
-    Plans keep working, and request limits can still be saved. Until the script has run, the Platform API refuses any other condition with `409` and the code `SUBSCRIPTION_PLAN_CONDITIONS_UNSUPPORTED`, and refuses a plan description and deprecating a plan. The API Portal refuses with `503` any condition its earlier storage can't hold: tool-call and custom conditions, prompt or completion token counts, and limits that let requests through. Nothing is lost; run the script and save the plan again.
+- Run the migration script, not the component's schema file. A schema file creates a new database only; it doesn't add columns to tables that already exist.
+- The scripts are safe to run again: a second run changes nothing.
+- They only add tables and columns. Nothing is removed, and the earlier release keeps working against the upgraded database, so you can upgrade the database first and the component after it.
+- Keep the table that holds the plan limits of earlier releases (`subscription_plan_limits`). Plans that haven't been saved since the upgrade are still read from it, and new installations create it too.
+
+!!! warning "If you start the new release before running the migration script"
+    Plans keep working, and request limits can still be saved. Until the script has run, the Platform API refuses any other condition with `409` and the code `SUBSCRIPTION_PLAN_CONDITIONS_UNSUPPORTED`, and refuses a plan description and deprecating a plan. The API Portal refuses with `503` any condition its earlier storage can't hold: tool-call and custom conditions, prompt or completion token counts, and limits that let requests through. Nothing is lost: run the migration script, then save the plan again.
 
 ## How existing plans are read
 
@@ -78,6 +83,16 @@ You can upgrade the components one at a time. Each one keeps working with the ea
 
 To enforce every window of a condition, use `subscription-validation` v2 with `subscription-request-ratelimit`. See [Migrate from subscription-validation v1](../../../api-gateway/next/policies/subscription-plan-policies.md#migrate-from-subscription-validation-v1).
 
+## Plans keep conditions once they have them
+
+A plan created before conditions keeps working with its single request limit until you change it. Once a plan has conditions, manage it with conditions from then on. Going back to the single request limit fields (for example `throttleLimitCount` and `throttleLimitUnit` on a gateway operator `SubscriptionPlan`) isn't supported, and the gateway operator refuses that change.
+
 ## Roll back
 
-An earlier release reads only the old storage. If you roll back, plans that were saved after the upgrade lose their limits in that release, because their limits are now stored as conditions. Before you roll back, note the plans you saved after the upgrade so that you can set their limits again.
+An earlier release reads plan limits only from its own storage, so after a rollback:
+
+- Plans that weren't saved after the upgrade keep their limits.
+- Plans created after the upgrade, and plans whose limits were saved after the upgrade, have no limits in the earlier release: subscribers to them are not limited. In the Platform API this includes plans saved after the upgrade for any change, such as a new description.
+- Tool-call, token and custom conditions aren't enforced, because the earlier release doesn't have them.
+
+Before you roll back, list the plans that were created or saved after the upgrade, so that you can set their limits again in the earlier release.

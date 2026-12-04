@@ -7,7 +7,7 @@ tags:
   - api-control-plane
   - subscription-plans
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-11-16
+last_updated: 2026-12-04
 content_type: "concept"
 ---
 
@@ -107,4 +107,4 @@ On **Usage Plans**, a plan can't be detached from an API while an API Portal sel
 
 ## Plans created before conditions
 
-Plans saved before conditions were introduced had a single request limit. They keep working without any data migration: each one is read as a request-count condition with the same limit, window and blocking behaviour. For what changes when such a plan is edited, and the database steps for an upgrade, see [Upgrade plans created before conditions](upgrade-existing-plans.md).
+Plans saved before conditions were introduced had a single request limit. They keep working without any data migration: each one is read as a request-count condition with the same limit, window and blocking behaviour. Once a plan has conditions, it is managed with conditions; it doesn't go back to a single request limit. For what changes when such a plan is edited, and the database steps for an upgrade, see [Upgrade plans created before conditions](upgrade-existing-plans.md).
