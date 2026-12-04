@@ -1,6 +1,6 @@
 ---
 title: "Gateway Operator Management CRDs"
-description: "Reference for management-API-backed Kubernetes CRDs in API Platform Gateway: LlmProvider, LlmProxy, Mcp, ApiKey, SubscriptionPlan, Subscription, and Certificate."
+description: "Management-API-backed Kubernetes CRDs in API Platform Gateway: LlmProvider, LlmProxy, Mcp, ApiKey, SubscriptionPlan, Subscription, and Certificate for mTLS."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/deployment/deployment-modes/kubernetes/gateway-operator-management-crds/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/deployment/deployment-modes/kubernetes/gateway-operator-management-crds.md
 tags:
@@ -8,8 +8,9 @@ tags:
   - kubernetes
   - deployment
   - operator
+  - mtls
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-08-07
+last_updated: 2026-12-04
 content_type: "reference"
 ---
 
@@ -583,11 +584,282 @@ curl --request GET \
   -k
 ```
 
+## Deploy REST API with Mutual TLS Certificates
+
+`Certificate` CRs upload certificates to the gateway for TLS with backends and mutual TLS (mTLS) with API callers. For what each `usage` and `role` means and the rules the gateway applies, see [Certificate Management](../../../gateway-controller-management-api/certificate-management.md).
+
+An API refers to a `Certificate` by its `metadata.name`: in `accept[].ca` of the `mtls-auth` policy, and in `tls.identity` and `tls.trustedCAs` of an upstream definition.
+
+### Create Test Certificates (Prerequisites)
+
+Create a CA and a certificate for the API caller, the backend, and the gateway identity, and store them in Secrets:
+
+```sh
+# issue <name> <ca> <extendedKeyUsage> <subjectAltName>
+issue() {
+  openssl req -newkey rsa:2048 -nodes -subj "/CN=$1" -keyout "$1.key" -out "$1.csr"
+  printf 'extendedKeyUsage=%s\nsubjectAltName=%s\n' "$3" "$4" > "$1.ext"
+  openssl x509 -req -in "$1.csr" -CA "$2.crt" -CAkey "$2.key" -CAcreateserial \
+    -days 30 -extfile "$1.ext" -out "$1.crt"
+}
+
+for ca in client-ca backend-ca gateway-ca; do
+  openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=$ca" \
+    -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign" \
+    -keyout "$ca.key" -out "$ca.crt"
+done
+issue client client-ca clientAuth DNS:client.example.com
+issue mtls-backend backend-ca serverAuth DNS:mtls-backend
+issue gateway-identity gateway-ca clientAuth DNS:gateway.example.com
+
+kubectl create secret generic demo-client-ca --from-file=ca.crt=client-ca.crt
+kubectl create secret generic demo-backend-ca --from-file=ca.crt=backend-ca.crt
+kubectl create secret tls demo-gateway-identity --cert=gateway-identity.crt --key=gateway-identity.key
+kubectl create secret generic mtls-backend-tls \
+  --from-file=tls.crt=mtls-backend.crt --from-file=tls.key=mtls-backend.key \
+  --from-file=ca.crt=gateway-ca.crt
+```
+
+### Deploy mTLS Backend (Prerequisites)
+
+The backend requires a client certificate issued by `gateway-ca` and returns the subject of the certificate it verified:
+
+```sh
+kubectl apply -f - <<'EOF'
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mtls-backend
+data:
+  default.conf: |
+    server {
+      listen 8443 ssl;
+      ssl_certificate /tls/tls.crt;
+      ssl_certificate_key /tls/tls.key;
+      ssl_client_certificate /tls/ca.crt;
+      ssl_verify_client on;
+      location / {
+        default_type text/plain;
+        return 200 "client=$ssl_client_s_dn\n";
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mtls-backend
+spec:
+  selector:
+    matchLabels:
+      app: mtls-backend
+  template:
+    metadata:
+      labels:
+        app: mtls-backend
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 8443
+          volumeMounts:
+            - name: conf
+              mountPath: /etc/nginx/conf.d
+            - name: tls
+              mountPath: /tls
+              readOnly: true
+      volumes:
+        - name: conf
+          configMap:
+            name: mtls-backend
+        - name: tls
+          secret:
+            secretName: mtls-backend-tls
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mtls-backend
+spec:
+  selector:
+    app: mtls-backend
+  ports:
+    - port: 8443
+EOF
+
+kubectl get deploy,svc mtls-backend
+```
+
+Wait for the Deployment to be `Ready` before proceeding.
+
+### Deploy Certificates and RestApi
+
+The following manifest creates one `Certificate` per usage and a `RestApi` that uses all three. The API has its own hostname in `vhosts.main`, which a gateway with `mtls_requires_dedicated_hostname` enabled requires for every API that uses `mtls-auth`:
+
+```sh
+kubectl apply -f - <<'EOF'
+apiVersion: gateway.api-platform.wso2.com/v1
+kind: Certificate
+metadata:
+  name: demo-client-ca
+  labels:
+    gateway.api-platform.wso2.com/restapi-target: wso2-crd
+spec:
+  displayName: Client CA for API callers
+  usage: downstream
+  certificate:
+    valueFrom:
+      name: demo-client-ca
+      key: ca.crt
+---
+apiVersion: gateway.api-platform.wso2.com/v1
+kind: Certificate
+metadata:
+  name: demo-backend-ca
+  labels:
+    gateway.api-platform.wso2.com/restapi-target: wso2-crd
+spec:
+  displayName: Backend CA
+  usage: upstream
+  certificate:
+    valueFrom:
+      name: demo-backend-ca
+      key: ca.crt
+---
+apiVersion: gateway.api-platform.wso2.com/v1
+kind: Certificate
+metadata:
+  name: demo-gateway-identity
+  labels:
+    gateway.api-platform.wso2.com/restapi-target: wso2-crd
+spec:
+  displayName: Gateway identity for the mTLS backend
+  usage: identity
+  certificate:
+    valueFrom:
+      name: demo-gateway-identity
+      key: tls.crt
+  privateKey:
+    valueFrom:
+      name: demo-gateway-identity
+      key: tls.key
+---
+apiVersion: gateway.api-platform.wso2.com/v1
+kind: RestApi
+metadata:
+  name: hello-mtls-api
+  labels:
+    gateway.api-platform.wso2.com/restapi-target: wso2-crd
+spec:
+  displayName: hello-mtls-api
+  version: v1.0
+  context: /hello-mtls
+  vhosts:
+    main: mtls.example.com
+  upstreamDefinitions:
+    - name: mtls-backend
+      upstreams:
+        - url: https://mtls-backend:8443
+      tls:
+        identity: demo-gateway-identity
+        trustedCAs:
+          - demo-backend-ca
+  upstream:
+    main:
+      ref: mtls-backend
+  policies:
+    - name: mtls-auth
+      version: v0
+      params:
+        accept:
+          - ca: demo-client-ca
+  operations:
+    - method: GET
+      path: /test
+EOF
+
+kubectl get certificates.gateway.api-platform.wso2.com,restapi
+```
+
+**Note:** cert-manager also defines a `Certificate` resource, so use the full name `certificates.gateway.api-platform.wso2.com` with `kubectl get` and `kubectl delete`.
+
+Sample verification curls:
+
+```sh
+# Client certificate issued by client-ca should pass (200).
+# The backend returns the gateway identity it verified: client=CN=gateway-identity
+curl --request GET \
+  --url https://mtls.example.com:8443/hello-mtls/test \
+  --resolve mtls.example.com:8443:127.0.0.1 \
+  --cert client.crt --key client.key \
+  -k
+
+# Missing client certificate should be rejected (401)
+curl --request GET \
+  --url https://mtls.example.com:8443/hello-mtls/test \
+  --resolve mtls.example.com:8443:127.0.0.1 \
+  -k -i
+```
+
+### Relay and Default Identity Certificates
+
+A relay CA, for a load balancer that forwards the caller's certificate in a header, uses `role: relay` and an optional `match`:
+
+```yaml
+apiVersion: gateway.api-platform.wso2.com/v1
+kind: Certificate
+metadata:
+  name: demo-edge-lb
+  labels:
+    gateway.api-platform.wso2.com/restapi-target: wso2-crd
+spec:
+  displayName: Edge load balancer CA
+  usage: downstream
+  role: relay
+  match:
+    dnsSANs:
+      - lb.example.com
+  certificate:
+    valueFrom:
+      name: demo-edge-lb-ca
+      key: ca.crt
+```
+
+The gateway's default identity uses `role: default`:
+
+```yaml
+apiVersion: gateway.api-platform.wso2.com/v1
+kind: Certificate
+metadata:
+  name: demo-default-identity
+  labels:
+    gateway.api-platform.wso2.com/restapi-target: wso2-crd
+spec:
+  displayName: Default gateway identity
+  usage: identity
+  role: default
+  certificate:
+    valueFrom:
+      name: demo-gateway-identity
+      key: tls.crt
+  privateKey:
+    valueFrom:
+      name: demo-gateway-identity
+      key: tls.key
+```
+
+For how the gateway uses each role, see [Authenticate API callers with mutual TLS](../../../gateway-controller-management-api/certificate-management.md#authenticate-api-callers-with-mutual-tls) and [Present a client certificate to a backend](../../../gateway-controller-management-api/certificate-management.md#present-a-client-certificate-to-a-backend).
+
 ## Validation Notes
 
 - `Subscription.spec.subscriptionPlanId` can be a literal ID or a `SubscriptionPlan` CR name.
 - `ApiKey.spec.parentRef.kind` supports `RestApi`, `LlmProvider`, and `LlmProxy`.
 - `ApiKey.spec.expiresAt` and `ApiKey.spec.expiresIn` are mutually exclusive (CEL validation rejects both together).
+- `Certificate.spec.usage`, `spec.role`, and `spec.match` can't change. To change them, delete and recreate the `Certificate`.
+- `Certificate.spec.privateKey` is required for `usage: identity`, must come from a Secret through `valueFrom`, and is rejected for every other usage.
+- After upload, only an `identity` certificate can change: update its Secret, and the operator [rotates it in place](../../../gateway-controller-management-api/certificate-management.md#rotate-a-gateway-identitys-certificate-and-key). To replace a CA, create a new `Certificate` and update the APIs that refer to it.
+- While an API refers to a `Certificate`, deleting the `Certificate` waits: it stays `Terminating` with a `DeletionBlocked` condition and an Event that names the API, and is removed once no API refers to it.
+- A new `Certificate`'s `metadata.name` can be at most 100 characters.
 
 ## valueFrom Pattern — Kubernetes-Native Secret Resolution
 
