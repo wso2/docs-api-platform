@@ -103,7 +103,7 @@ Once a plan has subscriptions, its name, conditions and expiry are locked, so wh
 
 A gateway keeps one plan of each name, which is why plan names are unique in the organization, deprecated plans included.
 
-On **Usage Plans**, a plan can't be detached from an API while an API Portal selects it for that API, in a live listing or a draft. Clear it on each of those portals first. See [Detach plans](attach-plans-to-an-api.md#detach-plans).
+On **Usage Plans**, any plan can be detached from an API, also one an API Portal lists. Detaching it takes it out of the API's drafts on every API Portal; a live listing keeps offering it until the API is published to that portal again. See [Detach plans](attach-plans-to-an-api.md#detach-plans).
 
 ## Plans created before conditions
 

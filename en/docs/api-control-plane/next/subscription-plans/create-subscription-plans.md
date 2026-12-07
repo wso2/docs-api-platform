@@ -106,7 +106,7 @@ Use the switch in the **Status** column. An inactive plan can't be attached to m
 
 Plans aren't deleted. You deprecate a plan you no longer want to offer, and its current subscribers keep it.
 
-1. Select the plan's **Deprecate** action.
+1. Select the plan's **Deprecate** action. When APIs have the plan attached, the dialog says how many, for example **It is attached to 3 APIs, which can no longer publish it.**
 2. Type the plan name to confirm, and then select **Deprecate**.
 
 A deprecated plan:

@@ -35,8 +35,8 @@ The page lists the organization's active plans in a table:
 
 | Column | What it shows |
 |---|---|
-| (checkbox) | Selected when the API offers the plan. The checkbox is unavailable for a plan that an API Portal selects for this API; see [Detach plans](#detach-plans). |
-| **Plan** | The plan's current name. A long name is cut short; hover over it to read all of it. A plan made inactive after it was attached is marked **Inactive**, and a deprecated plan **Deprecated**, so that you can detach it. A deprecated plan keeps serving the API's subscribers until you detach it, and can't be attached again. |
+| (checkbox) | Selected when the API offers the plan. |
+| **Plan** | The plan's current name. A long name is cut short; hover over it to read all of it. A plan made inactive or deprecated after it was attached shows an **Inactive** or **Deprecated** status chip under its name. It stays attached, and keeps serving the API's subscribers, until you clear it; once cleared it leaves the list and can't be attached again (an inactive plan, until it is active again). |
 | **Description** | The plan's description on one line. A long description is cut short; hover over it to read all of it. |
 | **Conditions** | One chip per limit, for example **Requests** `100 / min`. Hover over **+N** for the rest. A plan with no conditions shows **Unlimited**. |
 | **Pricing** | Free, or the plan's price. |
@@ -69,7 +69,7 @@ If no active plans exist, the page shows **No subscription plans**, with a point
 
 | Plan condition | Policy offered |
 |---|---|
-| Any plan, including one with no conditions (unlimited) | `subscription-validation`, which checks that the caller has an active subscription. If the API has none, the console attaches v1, or v2 when the plans also need a custom condition's policy: only v2 passes the plan's conditions to the policies after it. If the API already has a version, the console keeps it. |
+| Any plan, including one with no conditions (unlimited) | `subscription-validation`, which checks that the caller has an active subscription. If the API has none, the console attaches v1 when request limits are the only condition the selected plans need enforced, since v1 enforces them itself. Otherwise it attaches v2: for unlimited plans, and when the plans need a custom condition's policy, since only v2 passes the plan's conditions to the policies after it. The version is chosen from every selected plan, not only the one just selected. If the API already has a version, the console keeps it. |
 | Request count, with `subscription-validation` v1 | `subscription-validation`. Version 1 enforces only one window of the condition: its first one-unit window, such as *per 1 minute*. If no window is one unit long, it uses the first window counted per one unit, so *1,000 per 2 hours* is enforced as *1,000 per hour*. |
 | Request count, with `subscription-validation` v2 | `subscription-request-ratelimit`, which enforces every window. When the console attaches v2 for a custom condition's policy, it offers this policy in the same dialog. v2 enforces no limit itself, so this policy is mandatory for plans with request limits: until it is attached, the page lists it under **You have not yet attached the following required policies:**, and selecting such a plan offers it. To move an API from v1 to v2, change the version on **Develop** > **Policies**; see [Subscription plan policies](../../../api-gateway/next/policies/subscription-plan-policies.md#migrate-from-subscription-validation-v1). Unlimited plans need only `subscription-validation`. |
 | Custom condition that names its policy | That policy, at the version given in the plan |
@@ -137,9 +137,9 @@ While an attached plan needs a policy that the API doesn't have, the page shows 
 
 ## Detach plans
 
-You can't detach a plan that an API Portal selects for this API, in its live listing or in a saved draft. API Portals list the plan to subscribers, and subscribers may be billed on it. On **Usage Plans**, the plan's checkbox is unavailable; hover over it to see which portals select it. To detach the plan, first clear it on the **Subscription Plans** tab of each of those portals and select **Save Draft**. If the API is live on that portal, select **Republish** too, so that neither the draft nor the live listing selects the plan. Then return to **Usage Plans**.
+You can detach any plan, also one that an API Portal lists for this API. When you save, the plan is taken out of the API's drafts on every API Portal, since a draft offers only the API's plans. A live listing keeps offering the plan until you publish the API to that portal again, and the subscriptions already on it keep working.
 
-1. Clear the checkbox of each plan the API should no longer offer. To clear every plan, clear the checkbox in the table header (**Detach all plans**). Plans that an API Portal selects stay attached.
+1. Clear the checkbox of each plan the API should no longer offer. To clear every plan, clear the checkbox in the table header (**Detach all plans**).
 2. If no remaining plan needs some of the API's subscription policies, the **Remove unused policies?** dialog lists them:
     - Select **Remove policies** to remove them from the API's global policies when you save.
     - Select **Keep** to leave them on the API.
@@ -149,18 +149,20 @@ You can't detach a plan that an API Portal selects for this API, in its live lis
 
 1. Open the API, and then select **Publish**. The page lists the API Portals you can publish to.
 2. On the portal's card, select **Configure & Publish**. For an API not yet on that portal, the card has a split button: select the arrow, choose **Configure & Publish**, and then select the button. The publish page for that portal opens.
-3. Select the **Subscription Plans** tab. It lists the plans attached on **Usage Plans**, and any plan the live listing offers, each as a card with its name, its expiry date (**Expires** *date*) under the name when the plan expires, and its description. A long name is cut short; hover over it to read all of it. A summary shows how many are selected, for example **2 of 2 plans selected**.
+3. Select the **Subscription Plans** tab. It lists the plans attached on **Usage Plans**, each as a card with its name, its expiry date (**Expires** *date*) under the name when the plan expires, and its description. A long name is cut short; hover over it to read all of it. A summary shows how many are selected, for example **2 of 2 plans selected**.
+
+    An attached plan that is inactive or deprecated is greyed, with an **Inactive** or **Deprecated** status chip. It can't be selected. A plan the live listing already offers stays selected, so publishing again keeps it, until you clear it; once cleared it can't be selected again.
 
     If no plans are attached, the tab shows **No usage plans attached**, with **Attach plans in Develop › Usage Plans**.
 
-    When nothing has been saved for this portal yet, no draft and no live listing, every plan attached on **Usage Plans** starts selected. Once a draft or a live listing exists, the tab shows its selection instead.
+    When nothing has been saved for this portal yet, no draft and no live listing, every active plan attached on **Usage Plans** starts selected. Once a draft or a live listing exists, the tab shows its selection instead.
 
-    A listing published before the API had plans attached on **Usage Plans** can offer plans that aren't attached. The draft still lists them, so you can keep them. If the draft doesn't select a plan the live listing offers, a warning names it: publishing the draft removes the plan from the API Portal, and developers can no longer subscribe to it. To keep offering such a plan, select it here, and attach it on **Usage Plans** as well.
+    If the draft doesn't select a plan the live listing offers, or the live listing offers a plan that is no longer attached, a warning names it: publishing the draft removes the plan from the API Portal, and developers can no longer subscribe to it. To keep offering a plan that is no longer attached, attach it again on **Usage Plans** and select it here.
 
-4. Clear the plans that this API Portal shouldn't offer, or select more. **Select all** selects every attached plan.
+4. Clear the plans that this API Portal shouldn't offer, or select more. **Select all** selects every active attached plan.
 5. Select **Save Draft** to keep the selection, or **Publish** (**Republish** for an API already on the portal) to make it live.
 
-While this portal's draft or live listing selects a plan, the plan can't be detached from the API on **Usage Plans**.
+A listing offers only plans attached to the API. The Platform API refuses a draft or a publish that offers a plan not attached on **Usage Plans** (`400`), also through the REST API, and one that is inactive or deprecated unless the live listing already offers it.
 
 ## Next steps
 
