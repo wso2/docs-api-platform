@@ -16,6 +16,8 @@ content_type: "quickstart"
 
 This short guide explains how to use a prebuilt `ap` binary so you can run the CLI from any location.
 
+- Download the binary: get the zip for your operating system and architecture from the [API Platform Controller (ap) releases](https://github.com/wso2/api-platform/releases?q=WSO2+API+Platform+Controller+%28ap%29&expanded=true).
+
 - Install the binary: put the file on your `PATH`. For example:
 
 
