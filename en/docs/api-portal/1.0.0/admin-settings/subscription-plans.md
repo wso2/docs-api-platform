@@ -25,7 +25,7 @@ A **subscription plan** is a named usage tier that controls how much of an API a
 | Field | Description |
 |---|---|
 | **Name** | Required. The name shown to developers on the plan card, for example `Gold` |
-| **Handle** | Optional. The identifier developers and API definitions use to refer to the plan, for example `gold`. Use letters, numbers, hyphens, and underscores, up to 40 characters. Leave it empty to get a generated UUID. You can't change it after the plan is created. Available from **update level 1.0.0.10** onwards |
+| **Handle** | Optional. The identifier developers and API definitions use to refer to the plan, for example `gold`. Use letters, numbers, hyphens, and underscores, up to 40 characters. The field fills in from the plan name as you type. Clear it before saving to get a generated UUID instead. You can't change it after the plan is created. Available from **update level 1.0.0.10** onwards |
 | **Description** | Optional description of the tier shown to developers |
 | **Limits** | One or more usage limits (see below). Leave empty for an unlimited plan |
 | **External reference ID** | Optional universally unique identifier (UUID) linking this plan to an external billing or quota system |
@@ -65,7 +65,8 @@ An API refers to a plan by its handle. If you publish or update an API with a ha
 {
   "status": "error",
   "code": "COMMON_VALIDATION_ERROR",
-  "message": "Subscription plans not found: small."
+  "message": "Bad Request",
+  "errors": [{ "message": "Subscription plans not found: small." }]
 }
 ```
 
