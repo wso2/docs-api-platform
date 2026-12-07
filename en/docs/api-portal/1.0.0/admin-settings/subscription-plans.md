@@ -25,14 +25,14 @@ A **subscription plan** is a named usage tier that controls how much of an API a
 | Field | Description |
 |---|---|
 | **Name** | Required. The name shown to developers on the plan card, for example `Gold` |
-| **Handle** | Optional. The identifier developers and API definitions use to refer to the plan, for example `gold`. Use letters, numbers, hyphens, and underscores, up to 40 characters. The field fills in from the plan name as you type. Clear it before saving to get a generated UUID instead. You can't change it after the plan is created. Available from **update level 1.0.0.10** onwards |
+| **Handle** | Optional. The identifier developers and API definitions use to refer to the plan, for example `gold`. Use letters, numbers, hyphens, and underscores, up to 40 characters. The field fills in from the plan name as you type. Clear it before saving to get a generated UUID instead. You can't change it after the plan is created. Available from **update level 1.0.0.9** onwards |
 | **Description** | Optional description of the tier shown to developers |
 | **Limits** | One or more usage limits (see below). Leave empty for an unlimited plan |
 | **External reference ID** | Optional universally unique identifier (UUID) linking this plan to an external billing or quota system |
 
 A plan carries three separate identifiers, and it's worth keeping them apart:
 
-- **Plan handle**—the developer-facing id used in Management API paths and in the `subscriptionPlans` references on an API. Supply it as `id` when creating a plan through the [Management API](../rest-api/subscription-plans.md), or, from **update level 1.0.0.10** onwards, in the **Handle** field above. Before that update level, this form sends no `id`, so plans created here get a generated UUID as their handle.
+- **Plan handle**—the developer-facing id used in Management API paths and in the `subscriptionPlans` references on an API. Supply it as `id` when creating a plan through the [Management API](../rest-api/subscription-plans.md), or, from **update level 1.0.0.9** onwards, in the **Handle** field above. Before that update level, this form sends no `id`, so plans created here get a generated UUID as their handle.
 - **Database UUID**—the portal's own internal primary key. Never exposed in the API.
 - **External reference ID**—the optional link to a billing or quota system, set in the field above. It has no effect inside the portal.
 
@@ -48,7 +48,7 @@ A plan carries three separate identifiers, and it's worth keeping them apart:
 
 ## Editing or deleting a plan
 
-Click a plan's name (or the pencil icon) to edit its fields and limits. From **update level 1.0.0.10** onwards, the **Handle** field is read-only when you edit a plan.
+Click a plan's name (or the pencil icon) to edit its fields and limits. From **update level 1.0.0.9** onwards, the **Handle** field is read-only when you edit a plan.
 
 Click the trash icon to delete a plan. Deleting can't be undone. Any subscription held under a deleted plan has to be moved to a different plan before it can renew.
 
@@ -57,7 +57,7 @@ Click the trash icon to delete a plan. Deleting can't be undone. Any subscriptio
 Subscription plans aren't automatically available on every API. When creating or editing an API in [Manage APIs](manage-apis.md), select which plans apply under **Applicable Subscription Plans**. If no plans are attached, the API is accessible without a subscription plan.
 
 !!! info "Availability"
-    The `400` response for an unknown plan handle is available from **update level 1.0.0.10** onwards.
+    The `400` response for an unknown plan handle is available from **update level 1.0.0.9** onwards.
 
 An API refers to a plan by its handle. If you publish or update an API with a handle that doesn't match any plan in your organization, the portal rejects the request with `400 Bad Request` and names the unknown handle:
 
