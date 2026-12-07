@@ -20,9 +20,9 @@ Plans created in the API Control Plane appear here when an API that offers them 
 
 ## View plans
 
-Navigate to **Settings** and select the **Subscription Plans** tab under **ORGANIZATION**. Each row shows the plan's name, a one-line description, its conditions and its pricing.
+Navigate to **Settings** and select the **Subscription Plans** tab under **ORGANIZATION**. Each row shows the plan's name, a one-line description, its handle, its conditions and its pricing.
 
-- Conditions show one chip per limit, for example **Requests** `100 / min` or **Tokens** `50,000 / day`. Up to two chips are shown; hover over **+N** to see the rest.
+- Conditions show one chip per limit, for example **Requests** `100 / min` or **Tokens** `50,000 / day`. Up to two chips are shown, fewer when they don't fit; hover over **+N** to see the rest.
 - A plan with no conditions shows **Unlimited**.
 - A description that doesn't fit is cut with "…"; hover over it to read all of it.
 
@@ -88,7 +88,7 @@ Click a plan's name or the pencil icon to edit it, and then click **Save changes
 Plans aren't deleted. Click a plan's **Deprecate** icon, and then **Deprecate plan**, to stop offering it. A deprecated plan:
 
 - keeps working for its current subscribers, who can still use and regenerate their keys;
-- is marked **Deprecated** in the list, after the current plans, and can't be edited;
+- is marked **Deprecated** in place of its edit and deprecate icons, is listed after the current plans, and can't be edited;
 - isn't shown on API pages, and can't be subscribed to, chosen in a plan change or checked out;
 - stays on the APIs that already offer it, but can't be added to another API.
 
