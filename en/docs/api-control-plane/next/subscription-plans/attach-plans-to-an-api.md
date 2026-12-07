@@ -148,21 +148,21 @@ You can detach any plan, also one that an API Portal lists for this API. When yo
 ## Choose the plans each API Portal lists
 
 1. Open the API, and then select **Publish**. The page lists the API Portals you can publish to.
-2. On the portal's card, select **Configure & Publish**. For an API not yet on that portal, the card has a split button: select the arrow, choose **Configure & Publish**, and then select the button. The publish page for that portal opens.
+2. On the portal's card, select **Configure & Publish**. For an API not yet on that portal, the card has a split button: select the arrow, choose **Configure & Publish**, and then select the button. The publish page for that portal opens. Selecting **Publish** on the split button instead publishes right away, without the publish page: the listing offers the plans attached on **Usage Plans** that are active and not deprecated.
 3. Select the **Subscription Plans** tab. It lists the plans attached on **Usage Plans**, each as a card with its name, its expiry date (**Expires** *date*) under the name when the plan expires, and its description. A long name is cut short; hover over it to read all of it. A summary shows how many are selected, for example **2 of 2 plans selected**.
 
-    An attached plan that is inactive or deprecated is greyed, with an **Inactive** or **Deprecated** status chip. It can't be selected. A plan the live listing already offers stays selected, so publishing again keeps it, until you clear it; once cleared it can't be selected again.
+    An attached plan that is inactive or deprecated is greyed, with an **Inactive** or **Deprecated** status chip, and can't be selected. Once the API is published on the portal, a plan the draft or the live listing already selects stays selected until you clear it; once cleared it can't be selected again. Before the first publish, such a plan is cleared from the selection. You can save the draft with it, but you can't publish with a deprecated plan selected, nor with an inactive plan the live listing doesn't already offer: clear it first.
 
     If no plans are attached, the tab shows **No usage plans attached**, with **Attach plans in Develop › Usage Plans**.
 
-    When nothing has been saved for this portal yet, no draft and no live listing, every active plan attached on **Usage Plans** starts selected. Once a draft or a live listing exists, the tab shows its selection instead.
+    When nothing has been saved for this portal yet, no draft and no live listing, every active plan attached on **Usage Plans** starts selected. Once a draft or a live listing exists, the tab shows its selection instead; with no draft, the live listing's. A plan attached on **Usage Plans** later is added selected to a draft for a portal the API isn't published to yet, but listed unselected once the API is published there. Detaching a plan takes it out of the draft and selects nothing else; a plan you cleared in the draft stays cleared.
 
     If the draft doesn't select a plan the live listing offers, or the live listing offers a plan that is no longer attached, a warning names it: publishing the draft removes the plan from the API Portal, and developers can no longer subscribe to it. To keep offering a plan that is no longer attached, attach it again on **Usage Plans** and select it here.
 
 4. Clear the plans that this API Portal shouldn't offer, or select more. **Select all** selects every active attached plan.
 5. Select **Save Draft** to keep the selection, or **Publish** (**Republish** for an API already on the portal) to make it live.
 
-A listing offers only plans attached to the API. The Platform API refuses a draft or a publish that offers a plan not attached on **Usage Plans** (`400`), also through the REST API, and one that is inactive or deprecated unless the live listing already offers it.
+A listing offers only plans attached to the API. The Platform API refuses a draft or a publish that offers a plan not attached on **Usage Plans** (`400`), also through the REST API, and one that is inactive or deprecated, unless the live listing offers it or, once the API is published on the portal, the draft already selects it. A publish is refused while a deprecated plan is selected (`409`), or an inactive one the live listing doesn't offer (`400`).
 
 ## Next steps
 
