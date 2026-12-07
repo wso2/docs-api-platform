@@ -14,7 +14,7 @@ Only administrators can add and manage key managers. Sign in to the API Portal &
 | Type | Use It For |
 |:-----|:-----------|
 | **ThunderID** | ThunderID. |
-| **WSO2 Identity Server** | Choreo Identity Server, using its DCR v1.1 API. |
+| **Choreo Identity Server** | Choreo Identity Server, using its DCR v1.1 API. |
 | **Asgardeo** | Asgardeo. |
 | **Custom** | Any key manager that implements RFC 7591 and RFC 7592, such as Keycloak, and has no type of its own. |
 | **Provision** | No registration. Developers import a client ID that they created in the key manager. This type is always used when you select **In the identity server** for **OAuth2 applications**. |
