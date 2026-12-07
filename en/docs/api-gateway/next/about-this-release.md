@@ -40,9 +40,9 @@
     - `onNoMatch`: decides what happens when the expression yields no value or names no allowed Backend. With `reject`, the default, the gateway returns `503`. With `fallback`, the request goes to `targetUpstream`, or to the API's own upstream when `targetUpstream` isn't set.
     - `backendKeyExpression`: computes the key for a templated Backend.
 
-    Every request that the policy can't route gets `503 Service Unavailable` with the same generic message.
+    Every request that the policy can't route gets `503 Service Unavailable` with the same generic message. The exception is an API whose `backendExpression` doesn't compile: the API deploys, and its routes return `500` until you fix the expression.
 
-    **Upgrade note:** v1.0 has only the `targetUpstream` parameter, so every other parameter is new in v1.1. Before you upgrade, check APIs that set `targetUpstream` but have no upstream definitions or sandbox upstream. Dynamic Endpoint v1.0 ignores a `targetUpstream` that names nothing the API defines, and sends requests to the API's own upstream. v1.1 treats that name as a Backend and returns `503 Service Unavailable` until a Backend of that name exists.
+    **Upgrade note:** v1.0 has only the `targetUpstream` parameter, so every other parameter is new in v1.1. Before you upgrade, check APIs that set `targetUpstream` but have no upstream definitions or sandbox upstream. Dynamic Endpoint v1.0 ignores a `targetUpstream` that names nothing the API defines, and sends requests to the API's own upstream. v1.1 treats that name as a Backend and returns `503 Service Unavailable` until a Backend of that name exists. To keep the v1.0 behavior, remove `targetUpstream` from those APIs before you upgrade. To route to a Backend instead, create a Backend of that name. A templated Backend also needs `backendKeyExpression`, because a request without a valid key still gets `503`.
 
 See [Policy Hub](https://wso2.com/api-platform/policy-hub) for policy references.
 
