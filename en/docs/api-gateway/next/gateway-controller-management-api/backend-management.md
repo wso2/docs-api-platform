@@ -8,13 +8,13 @@ tags:
   - management-api
   - backends
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-12-02
+last_updated: 2026-12-07
 content_type: "reference"
 ---
 
 # Backend Management
 
-Create, read, update, and delete gateway-wide Backends, which APIs route to through the dynamic-endpoint policy.
+Create, read, update, and delete gateway-wide Backends. APIs route to a Backend by naming it in `upstream.main.ref` or `upstream.sandbox.ref`, or through the dynamic-endpoint policy.
 
 ## Create a global backend
 
@@ -34,7 +34,7 @@ curl -X POST http://localhost:9090/api/management/v1/backends \
 
 ```
 
-Add a gateway-wide Backend. The gateway turns it into an Envoy cluster, `backend_<name>_<revision>`, that any API using the dynamic-endpoint policy can route to without the API being edited or redeployed. Each change to the Backend's endpoints, weights, base path, TLS settings or timeout is a new revision with its own cluster.
+Add a gateway-wide Backend. The gateway turns it into an Envoy cluster, `backend_<name>_<revision>`. An API whose upstream or dynamic-endpoint policy names the Backend, or whose `availableBackends` allows its name, routes to it without being edited or redeployed. Each change to the Backend's endpoints, weights, base path, TLS settings or timeout is a new revision with its own cluster.
 
 > Payload
 
@@ -277,6 +277,8 @@ Status Code **200**
 |code|TLS_VERIFY_HOSTNAME_DISABLED|
 |code|TLS_IDENTITY_EXPIRED|
 |code|TLS_NO_TRUST_SOURCE|
+|code|BACKEND_NOT_FOUND|
+|code|BACKEND_TEMPLATED|
 
 ## Get a global backend
 

@@ -9,13 +9,13 @@ tags:
   - routing
   - dynamic-endpoint
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-12-02
+last_updated: 2026-12-07
 content_type: "how-to"
 ---
 
 # Global Backends
 
-A *Backend* is a backend service that you define once for the whole gateway, instead of inside one API. Each Backend has a name, optional labels, and one or more endpoint URLs. Any API on the gateway can name a Backend as its upstream, or route requests to Backends with the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy.
+A *Backend* is a backend service that you define once for the whole gateway, instead of inside one API. Each Backend has a name, optional labels, and one or more endpoint URLs. An API on the gateway can route requests to Backends with the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy, and a REST API can also name a Backend as its upstream.
 
 APIs refer to Backends by name. You can add or change a Backend without editing or redeploying the APIs that route to it. To remove a Backend that a deployed API names as its upstream or in `targetUpstream`, first change and redeploy that API. Backends suit services that many APIs share, or that grow over time:
 
@@ -32,7 +32,7 @@ This guide is for platform teams and API developers who run API Platform Gateway
 - **APIs name a Backend as their upstream, or choose one with the Dynamic Endpoint policy.** An API's `upstream.main.ref` field can name a Backend. In the policy, the `targetUpstream` parameter names a fixed target, and the `backendExpression` parameter names the Backend for each request. The `availableBackends` parameter lists the Backends that the expression can choose, by name or by a name pattern such as `tenant-*`.
 - **The API's own upstream definitions come first.** If an API has an upstream definition with the same name as a Backend, the `upstream.main.ref` field and the `targetUpstream` parameter refer to the upstream definition. Creating a Backend never changes where that API sends its requests.
 - **The Backend's base path replaces the API's.** The gateway removes the API context from the request path and puts the Backend's `basePath` in front of the rest. For example, with the context `/orders/v1.0` and the base path `/v1`, a request to `/orders/v1.0/items` reaches the Backend at `/v1/items`.
-- **A request that can't reach its chosen Backend fails.** The gateway never sends a request to a backend other than the one the policy chose. If the chosen Backend doesn't exist, the request fails with an error. The request doesn't fall back to the API's own upstream.
+- **A request that can't reach its named Backend fails.** If `targetUpstream`, `upstream.main.ref`, or `upstream.sandbox.ref` names a Backend that doesn't exist, the request fails with an error. It doesn't fall back to the API's own upstream. When the `backendExpression` parameter names no Backend that the API allows, the `onNoMatch` parameter decides whether the request fails or falls back.
 - **Each gateway has its own Backends.** Create a Backend on every gateway whose APIs route to it. The gateway doesn't send Backends to the [API Control Plane](../../../glossary.md#api-control-plane).
 
 ## Before you begin
@@ -205,7 +205,7 @@ spec:
       path: /items
 ```
 
-Deploy the API with `ap gateway apply -f` or `POST /rest-apis`, and then send a request:
+Save the definition as `orders-api.yaml`, and deploy it with `ap gateway apply -f orders-api.yaml` or `POST /rest-apis`. Then send a request:
 
 ```bash
 curl http://localhost:8080/orders/v1.0/items -H "x-tenant: tenant-b"
@@ -234,7 +234,7 @@ List exact names when the API owner controls a small, fixed set of Backends. The
 
     1. Add the `jwt-auth` policy before `dynamic-endpoint`.
     2. Set `backendExpression: auth.Properties["tenant_id"]`.
-    3. Keep `onNoMatch` at its default, `reject`. A token without the claim then gets `503 Service Unavailable` instead of the `targetUpstream` Backend.
+    3. Change `onNoMatch` to `reject`, or remove it to use the default, `reject`. A token without the claim then gets `503 Service Unavailable` instead of the `targetUpstream` Backend.
 
     The token issuer must set the claim to the tenant that the caller may reach.
 
@@ -250,11 +250,13 @@ The gateway returns `503 Service Unavailable` in the following cases, whatever t
 
 A broken expression never sends requests to the fallback.
 
-Every request that the gateway can't route gets the same body, so callers can't find out which Backends exist:
+Every request that the gateway can't route gets the same error and message, so callers can't find out which Backends exist:
 
 ```json
 {"error":"Service Unavailable","message":"The request could not be processed."}
 ```
+
+When the response has an `x-error-id` header, the body also carries `error_id` with the same value. For more information, see [Errors](#errors).
 
 For the full list of parameters and expression variables, see the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy. The policy reference also has more examples, such as routing by a JSON Web Token (JWT) claim or by a query parameter.
 
@@ -389,7 +391,7 @@ While a deployed API names the Backend in `targetUpstream`, `upstream.main.ref`,
 
 To delete a Backend that a deployed API names, follow these steps:
 
-1. Remove the reference from the API, or delete the API.
+1. Remove the reference from the API and redeploy the API, or delete the API.
 2. Delete the Backend.
 
 An API with its own upstream definition of the same name doesn't block the delete, because that API never uses the Backend. On Kubernetes, a deleted `Backend` resource stays in the `Terminating` state until no API names it, and then the operator removes it.

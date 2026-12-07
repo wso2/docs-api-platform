@@ -7,7 +7,7 @@ tags:
   - api-gateway
   - management-api
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-12-02
+last_updated: 2026-12-07
 content_type: "reference"
 ---
 
@@ -98,6 +98,8 @@ A non-fatal, deploy-time finding attached to a resource's status.
 |code|TLS_VERIFY_HOSTNAME_DISABLED|
 |code|TLS_IDENTITY_EXPIRED|
 |code|TLS_NO_TRUST_SOURCE|
+|code|BACKEND_NOT_FOUND|
+|code|BACKEND_TEMPLATED|
 
 ## RestAPIRequest
 
@@ -869,7 +871,7 @@ Upstream backend configuration (single target or reference)
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |url|string(uri)|false|none|Direct backend URL to route traffic to|
-|ref|string|false|none|Reference to a predefined upstreamDefinition. In a RestApi, a name that is not one of the API's upstreamDefinitions refers to the gateway-wide Backend of that name: requests go to the Backend's current endpoints, and get 503 while it does not exist. A Backend an API's upstream refers to cannot be deleted (409).|
+|ref|string|false|none|Reference to a predefined upstreamDefinition. In a RestApi, a name that is not one of the API's upstreamDefinitions refers to the gateway-wide Backend of that name: requests go to the Backend's current endpoints. They get 503 while the Backend does not exist, and when it is templated, because only the dynamic-endpoint policy supplies a templated Backend's key. A Backend that a deployed API's upstream refers to cannot be deleted (409).|
 |hostRewrite|string|false|none|Controls how the Host header is handled when routing to the upstream. `auto` delegates host rewriting to Envoy, which rewrites the Host header using the upstream cluster host. `manual` disables automatic rewriting and expects explicit configuration.|
 
 oneOf
