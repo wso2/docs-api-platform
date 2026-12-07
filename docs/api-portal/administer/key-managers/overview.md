@@ -10,7 +10,7 @@ A key manager is the OAuth2 authorization server that issues access tokens for O
 
 ThunderID is configured as the default key manager for your organization. Developers can generate OAuth2 keys and access tokens on it without any setup from an administrator. See [Consume an OAuth2-Secured API](../../consume-an-api/oauth2.md).
 
-To issue tokens from your own identity provider, such as WSO2 Identity Server, Asgardeo, or Keycloak, see [Configure a Custom Key Manager](./custom-key-manager.md).
+To issue tokens from your own identity provider, such as Choreo Identity Server, Asgardeo, or Keycloak, see [Configure a Custom Key Manager](./custom-key-manager.md).
 
 ## How Developers Get Keys
 

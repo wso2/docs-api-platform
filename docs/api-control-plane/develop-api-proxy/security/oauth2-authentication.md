@@ -47,4 +47,4 @@ For the steps that consumers follow, see [Consume an OAuth2-Secured API](../../.
 
 ## Use Another Key Manager
 
-To issue access tokens from your own identity provider, such as WSO2 Identity Server, Asgardeo, or Keycloak, an administrator registers it as a key manager in the API Portal & AI Hub. See [Configure a Custom Key Manager](../../../api-portal/administer/key-managers/custom-key-manager.md).
+To issue access tokens from your own identity provider, such as Choreo Identity Server, Asgardeo, or Keycloak, an administrator registers it as a key manager in the API Portal & AI Hub. See [Configure a Custom Key Manager](../../../api-portal/administer/key-managers/custom-key-manager.md).
