@@ -1,0 +1,8 @@
+# API Portal & AI Hub 1.0.0.
+# Written by tools/rebuild/edition-folders.mjs (Edition layout: folders).
+schemaVersion: 1
+docSpace: api-portal-ai-hub
+id: 1.0.0
+name: API Portal & AI Hub 1.0.0
+variables:
+  productName: WSO2 API Portal

@@ -1,0 +1,66 @@
+---
+title: Get Started with Choreo API Management
+description: Not sure where to begin?  # generated from the first paragraph; a writer should improve it
+type: quick-start
+sidebar_label: Get Started
+sidebar_position: 1
+sidebar_custom_props:
+  icon: octicons/rocket-16
+  divider: true
+---
+
+Not sure where to begin? This page helps you find the right quick start guide for running API Management on your own infrastructure.
+
+:::tip[Prefer not to manage the infrastructure?]
+Run API Management in the cloud or in a hybrid setup. See Get Started with API Management Cloud.
+:::
+
+## What do you want to do?
+
+### I want to manage and govern APIs with a web console
+You want API Manager: a web console to design, publish, secure, and govern APIs, running on your infrastructure.
+
+| Guide | What you will do |
+| :--- | :--- |
+| [Install API Manager](https://apim.docs.choreolabs.com/en/latest/install-and-setup/install-and-setup-overview/) | Download and set up API Manager on Docker or Kubernetes. |
+| [Publish your first API proxy](https://apim.docs.choreolabs.com/en/latest/get-started/api-manager-quick-start-guide/) | Create and deploy an API through the Publisher UI. |
+
+### I want to run a standalone gateway (no UI, YAML and CLI only)
+You want a lightweight gateway that you can download and run immediately. No control plane or web console is required. You configure everything through YAML files and the CLI.
+
+**For API traffic:**
+
+| Guide | What you will do |
+| :--- | :--- |
+| [API Gateway: Quick start guide](docs:api-gateway/1.2.0/quick-start-guide/) | Run the gateway with Docker Compose, deploy your first API proxy using YAML, and invoke it. |
+
+**For AI traffic (LLMs and MCP):**
+
+| Guide | What you will do |
+| :--- | :--- |
+| [AI Gateway: Quick start guide](docs:ai-gateway/1.2.0/quick-start-guide/) | Configure an LLM provider and route your first LLM request through the gateway. |
+| [MCP proxy](docs:ai-gateway/1.2.0/gateway-artifacts/mcp-proxy/) | Expose an MCP server through the gateway and connect to it from an MCP client. |
+
+### I want to govern AI services across my organization
+You already have AI gateways running and now want centralized management of LLM providers, MCP servers, guardrails, and cost controls.
+
+| Guide | What you will do |
+| :--- | :--- |
+| [AI & Agent Control Plane: Quick start guide](docs:ai-agent-control-plane/1.0.0/getting-started/) | Run the AI & Agent Control Plane with Docker Compose, connect an AI Gateway, and send a prompt through an LLM provider. |
+
+### I want to publish APIs and MCP servers in a developer portal
+You want a catalog where developers discover, subscribe to, and try your APIs and MCP servers.
+
+| Guide | What you will do |
+| :--- | :--- |
+| [API Portal & AI Hub: Quick start guide](docs:api-portal-ai-hub/1.0.0/quickstart-guide/) | Run the API Portal & AI Hub with Docker, then publish an API and an MCP server to its catalog. |
+
+## After your first quick start guide
+Once you have completed a quick start guide, here is where to go next:
+
+| I want to... | Go here |
+| :--- | :--- |
+| Explore the full feature docs for my product | [API Manager](docs:api-management/self-hosted/api-manager/overview/) · [API Gateway](docs:api-gateway/1.2.0/) · [AI Gateway](docs:ai-gateway/1.2.0/overview/) · [API Portal & AI Hub](docs:api-portal-ai-hub/1.0.0/) · [AI & Agent Control Plane](docs:ai-agent-control-plane/1.0.0/) |
+| Browse reusable policies and guardrails | [Policy Hub](./policy-hub/overview.mdx) |
+| Manage gateways and design APIs from my terminal or editor | [CLI](docs:api-management/self-hosted/tools/cli/quick-start-guide/) · [API Designer for VS Code](docs:api-management/self-hosted/tools/vscode-api-design/getting-started/) |
+| Not sure which product is right for me | [Overview](./index.mdx) |

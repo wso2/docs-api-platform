@@ -1,0 +1,24 @@
+# Doc space manifest (schemas/docspace.schema.json in the Platform).
+# The Other Clouds Doc space API Platform, formerly Bijira: the old Cloud of
+# API Management (wso2/docs-api-platform main's
+# MkDocs tree, live at wso2.com/bijira/docs/), split out of the shared tree by
+# tools/onboard-mkdocs/split-edition.mjs when API Management Cloud replaced it.
+schemaVersion: 1
+slug: bijira
+displayName: API Platform
+# Unlisted: in no products menu or Docs section, out of every wider search,
+# noindex and out of the sitemap; reached from the Landing page's Other Clouds bar.
+# Named as its console names it, with no old brand shown (decision 25).
+listed: false
+owners:
+  team: api-management-docs
+repo: hevayo/docs-api-platform
+editLinks: true
+issues:
+  repo: wso2/docs-api-platform
+# No team notice (decision 25 drops decision 11's): the Landing bar presents it as a
+# cloud of its own, not as an older one.
+# The old console (decision 17): the Action button API Management's Cloud had.
+cta: { icon: oxygen/bolt, label: Try it, url: "https://console.bijira.dev/login/" }
+editions:
+  - id: cloud

@@ -1,0 +1,5 @@
+label: Observability
+position: 7
+customProps:
+  divider: true
+  icon: octicons/pulse-16

@@ -1,0 +1,113 @@
+---
+title: Google guides
+description: Use WSO2 API Platform to route Google Gemini CLI through AI Gateway, govern Gemini model traffic, and send gateway telemetry to Google Cloud.
+type: reference
+layout: overview
+sidebar_label: Google
+sidebar_position: 5
+---
+
+WSO2 API Platform works alongside the Google products and services you already use. Govern Gemini model traffic, route Gemini CLI through AI Gateway, and send gateway telemetry to Google Cloud.
+
+## End-to-end guides
+
+A step-by-step guide for Gemini CLI.
+
+- [Configure Google Gemini CLI with AI Gateway](../ai-and-mcp/ai-coding-assistants/gemini-cli-configuration-with-ai-gateway.mdx)
+
+    Route Gemini CLI requests through a Gemini provider and an App LLM Proxy.
+
+    Guide · Gemini CLI · Hybrid
+
+<ContentSwitch name="deployment" label="Show resources for">
+<SwitchOption value="hybrid" label="Hybrid" description="WSO2 hosts the control plane, and you run the gateways." />
+<SwitchOption value="self-hosted" label="Self-hosted" defaultIn="self-hosted" description="You run the gateways, on their own or with your own control plane." />
+</ContentSwitch>
+
+## AI Gateway with Gemini models
+
+Route, secure, and govern traffic to Gemini models through WSO2 AI Gateway, including traffic from Gemini CLI.
+
+### Gemini as an LLM provider
+
+Register the Gemini API with the gateway. Applications call the gateway and never see the Gemini API key.
+
+<ShowFor switch="deployment" values="hybrid" label="Hybrid">
+
+- [Configure an LLM provider](docs:bijira/cloud/ai-workspace/llm-providers/configure-provider/#authentication) AI Workspace
+- [Call Gemini through the gateway](docs:bijira/cloud/ai-workspace/using-sdks/#gemini) AI Workspace
+
+</ShowFor>
+
+<ShowFor switch="deployment" values="self-hosted" label="Self-hosted">
+
+- [Gemini provider](docs:ai-gateway/2026.09.24/gateway-artifacts/llm-provider/supported-providers/gemini/) AI Gateway
+- [Configure an LLM provider](docs:ai-agent-control-plane/1.0.0/llm-providers/configure-provider/#authentication) AI Workspace
+
+</ShowFor>
+
+### OpenAI-format requests
+
+Keep clients on the OpenAI request format. A transformer policy converts requests and responses for Gemini.
+
+<ShowFor switch="deployment" values="self-hosted" label="Self-hosted">
+
+- [OpenAI-format compatibility](docs:ai-gateway/2026.09.24/gateway-artifacts/llm-provider/supported-providers/gemini/#openai-format-compatibility) AI Gateway
+- [OpenAI to Gemini transformer policy](https://wso2.com/api-platform/policy-hub/policies/openai-to-gemini-transformer) Policy Hub
+
+</ShowFor>
+
+<ShowFor switch="deployment" values="hybrid" label="Hybrid">
+
+Routing, token limits, cost control, and the other AI Workspace policies work the same way for every provider. See the [AI Workspace overview](docs:bijira/cloud/ai-workspace/overview/).
+
+</ShowFor>
+
+<ShowFor switch="deployment" values="self-hosted" label="Self-hosted">
+
+Routing, token limits, cost control, and the gateway's other policies work the same way for every provider. See the [AI Gateway documentation](docs:ai-gateway/2026.09.24/overview/).
+
+</ShowFor>
+
+## Google Cloud Monitoring and Cloud Trace
+
+Send the metrics and traces of a gateway you run to Google Cloud through an OpenTelemetry Collector.
+
+### Metrics and traces
+
+Point the collector at Cloud Monitoring for metrics and at Cloud Trace for traces.
+
+<ShowFor switch="deployment" values="hybrid" label="Hybrid">
+
+- [Send AI Gateway traces to Cloud Trace](docs:bijira/cloud/ai-gateway/observability/tracing/#cloud-native-tracing-solutions) AI Gateway
+
+</ShowFor>
+
+<ShowFor switch="deployment" values="self-hosted" label="Self-hosted">
+
+- [Send API Gateway metrics to Cloud Monitoring](docs:api-gateway/1.2.0/observability/metrics/alternative-backends/#google-cloud-monitoring) API Gateway
+- [Send API Gateway traces to Cloud Trace](docs:api-gateway/1.2.0/observability/tracing/alternative-backends/#google-cloud-trace) API Gateway
+- [Send AI Gateway traces to Cloud Trace](docs:ai-gateway/2026.09.24/logging-and-tracing/tracing/#cloud-native-tracing-solutions) AI Gateway
+
+</ShowFor>
+
+## Architecture and responsibility model
+
+WSO2 API Platform and Google split the work like this:
+
+| Scenario | WSO2 role | Google role | Runtime traffic |
+| --- | --- | --- | --- |
+| Gemini CLI through AI Gateway | Authenticates developers and applies guardrails, rate limits, and analytics | Hosts the Gemini models and bills the API key | Goes through WSO2 AI Gateway to the Gemini API |
+| Applications calling Gemini models | Proxies and governs LLM requests | Hosts the Gemini models | Goes through WSO2 AI Gateway to the Gemini API |
+| Gateway telemetry in Google Cloud | Emits metrics and traces from the gateway | Stores and displays the telemetry | The collector sends telemetry to Google Cloud without affecting API traffic |
+
+## Learn more
+
+Related pages in the Google documentation:
+
+- [Gemini API documentation](https://ai.google.dev/gemini-api/docs)
+- [Gemini models](https://ai.google.dev/gemini-api/docs/models)
+- [OpenAI compatibility for the Gemini API](https://ai.google.dev/gemini-api/docs/openai)
+- [Gemini CLI](https://github.com/google-gemini/gemini-cli)
+
+To browse every guide by goal, see the [Guides overview](../overview.mdx#browse-by-use-case).

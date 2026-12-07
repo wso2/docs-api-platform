@@ -1,0 +1,18 @@
+# Doc space manifest of API Portal & AI Hub (schemas/docspace.schema.json in the Platform).
+# Written once by tools/onboard-mkdocs/convert-api-platform.mjs; edit it by hand on docs-v2/main.
+# Renamed from API Portal (api-portal); the legacy branches' folder is still
+# en/docs/api-portal/.
+schemaVersion: 1
+slug: api-portal-ai-hub
+displayName: API Portal & AI Hub
+formerNames: [API Portal]
+in: api-management
+home: api-management
+owners:
+  team: api-management-docs
+repo: hevayo/docs-api-platform
+editLinks: true
+issues:
+  repo: wso2/docs-api-platform
+editions:
+  - id: 1.0.0

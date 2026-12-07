@@ -1,0 +1,5 @@
+label: Policy Hub
+position: 8
+customProps:
+  divider: true
+  icon: octicons/package-16

@@ -1,0 +1,158 @@
+---
+title: Anthropic guides
+description: Use WSO2 API Platform to govern Claude model traffic, route Claude Code through AI Gateway, and connect Claude to governed APIs and MCP servers.
+type: reference
+layout: overview
+sidebar_label: Anthropic
+sidebar_position: 3
+---
+
+WSO2 API Platform works alongside the Anthropic products you already use. Govern traffic to Claude models, route Claude Code through AI Gateway, and give Claude Desktop and Claude Code controlled access to APIs and MCP servers.
+
+## End-to-end guides and tutorials
+
+Step-by-step guides for Claude Code and Claude Desktop. Guides are part of this documentation. Tutorials are published on the WSO2 API Platform Learn Hub and written for the product version they name.
+
+- [Configure Claude Code with AI Gateway](../ai-and-mcp/ai-coding-assistants/claude-code/claude-code-configuration-with-ai-gateway.mdx)
+
+    Route Claude Code requests through an Anthropic provider and an App LLM Proxy.
+
+    Guide · Anthropic API key · Hybrid
+
+- [Configure Claude Code with AI Gateway using a Claude subscription](../ai-and-mcp/ai-coding-assistants/claude-code/claude-code-subscription-configuration-with-ai-gateway.mdx)
+
+    Route Claude Team or Enterprise traffic through AI Gateway with enterprise identity.
+
+    Guide · Claude subscription · Hybrid, Self-hosted
+
+- [Build an AI app with Claude Code that calls governed APIs](../ai-and-mcp/manage-and-govern-apis/build-ai-app-with-claude-code.mdx)
+
+    Give Claude Code governed, rate-limited access to your backend APIs.
+
+    Guide · Claude Code · Cloud
+
+- [Convert a REST API into an MCP tool for Claude Desktop](../ai-and-mcp/expose-and-govern-mcp-servers/convert-rest-api-to-mcp-server.mdx)
+
+    Expose a REST API as a governed MCP server and use it in Claude Desktop.
+
+    Guide · Claude Desktop · Cloud
+
+- [Find and connect to an enterprise MCP server from the MCP Hub](../ai-and-mcp/discover-apis-and-mcp-servers/find-and-connect-to-an-enterprise-mcp-server-from-the-mcp-hub.mdx)
+
+    Find an approved MCP server, generate client configuration, and connect Claude Desktop or Claude Code to it.
+
+    Guide · Claude Desktop and Claude Code · Cloud
+
+- [Control Claude Code costs across a large engineering team](https://wso2.com/api-platform/learn/control-claude-code-ai-cost-with-ai-gateway/)
+
+    Add token limits, cost caps, semantic caching, prompt compression, and per-developer spend visibility to a shared Claude Code setup.
+
+    Learn Hub tutorial · Anthropic API key · Hybrid, Self-hosted
+
+:::note[Choose a billing model]
+With an Anthropic API key, the gateway holds the key and Anthropic charges per token. Developers never see the Anthropic key. With a Claude Team or Enterprise subscription, the gateway forwards each developer's Claude token to Anthropic and authenticates the developer against your identity provider.
+:::
+
+<ContentSwitch name="deployment" label="Show resources for">
+<SwitchOption value="cloud" label="Cloud" defaultIn="cloud" description="WSO2 hosts the control plane and the gateways." />
+<SwitchOption value="hybrid" label="Hybrid" description="WSO2 hosts the control plane, and you run the gateways." />
+<SwitchOption value="self-hosted" label="Self-hosted" defaultIn="self-hosted" description="You run the gateways, on their own or with your own control plane." />
+</ContentSwitch>
+
+## AI Gateway with Claude models
+
+Route, secure, and govern traffic to Claude models through WSO2 AI Gateway, including traffic from Claude Code.
+
+### Anthropic as an LLM provider
+
+Connect the Anthropic API. The gateway holds the Anthropic key, so developers and applications never see it.
+
+<ShowFor switch="deployment" values="cloud" label="Cloud">
+
+- [Create an AI API for Anthropic Claude](docs:bijira/cloud/create-api-proxy/third-party-apis/claude/) Cloud console
+
+</ShowFor>
+
+<ShowFor switch="deployment" values="hybrid" label="Hybrid">
+
+- [Configure an LLM provider](docs:bijira/cloud/ai-workspace/llm-providers/configure-provider/#authentication) AI Workspace
+- [Call Anthropic through the gateway](docs:bijira/cloud/ai-workspace/using-sdks/#anthropic) AI Workspace
+
+</ShowFor>
+
+<ShowFor switch="deployment" values="self-hosted" label="Self-hosted">
+
+- [Anthropic provider](docs:ai-gateway/2026.09.24/gateway-artifacts/llm-provider/supported-providers/anthropic/) AI Gateway
+- [Configure an LLM provider](docs:ai-agent-control-plane/1.0.0/llm-providers/configure-provider/#authentication) AI Workspace
+
+</ShowFor>
+
+<ShowFor switch="deployment" values="cloud" label="Cloud">
+
+Token limits, semantic caching, and the other AI API policies work the same way for every provider. See [AI APIs](docs:bijira/cloud/create-api-proxy/third-party-apis/ai-apis/).
+
+</ShowFor>
+
+<ShowFor switch="deployment" values="hybrid" label="Hybrid">
+
+Routing, token limits, cost control, and the other AI Workspace policies work the same way for every provider. See the [AI Workspace overview](docs:bijira/cloud/ai-workspace/overview/).
+
+</ShowFor>
+
+<ShowFor switch="deployment" values="self-hosted" label="Self-hosted">
+
+Routing, token limits, cost control, and the gateway's other policies work the same way for every provider. See the [AI Gateway documentation](docs:ai-gateway/2026.09.24/overview/).
+
+</ShowFor>
+
+## Claude Desktop and MCP tools
+
+Expose your APIs and MCP servers to Claude Desktop and Claude Code through governed MCP proxies. Tool calls go through the gateway. Requests to Claude models go directly to Anthropic unless you also route them through AI Gateway.
+
+### MCP proxies
+
+Put an MCP proxy in front of an MCP server, and control which tools Claude can call.
+
+<ShowFor switch="deployment" values="cloud" label="Cloud">
+
+- [Get started with MCP](docs:bijira/cloud/mcp-servers/get-started-with-mcp/) Cloud console
+- [Proxy remote MCP servers](docs:bijira/cloud/mcp-servers/proxy-remote-servers/) Cloud console
+- [Find and connect to an enterprise MCP server from the MCP Hub](../ai-and-mcp/discover-apis-and-mcp-servers/find-and-connect-to-an-enterprise-mcp-server-from-the-mcp-hub.mdx) End-to-end guide
+
+</ShowFor>
+
+<ShowFor switch="deployment" values="hybrid" label="Hybrid">
+
+- [MCP proxies overview](docs:bijira/cloud/ai-workspace/mcp-proxies/overview/) AI Workspace
+- [Configure an MCP proxy](docs:bijira/cloud/ai-workspace/mcp-proxies/configure-proxy/) AI Workspace
+
+</ShowFor>
+
+<ShowFor switch="deployment" values="self-hosted" label="Self-hosted">
+
+- [MCP proxy](docs:ai-gateway/2026.09.24/gateway-artifacts/mcp-proxy/) AI Gateway
+- [MCP governance](docs:ai-gateway/2026.09.24/mcp-governance/) AI Gateway
+- [MCP proxies overview](docs:ai-agent-control-plane/1.0.0/mcp-proxies/overview/) AI Workspace
+
+</ShowFor>
+
+## Architecture and responsibility model
+
+WSO2 API Platform and Anthropic split the work like this:
+
+| Scenario | WSO2 role | Anthropic role | Runtime traffic |
+| --- | --- | --- | --- |
+| Claude Code through AI Gateway | Authenticates developers and applies guardrails, rate limits, and analytics | Hosts the Claude models and bills the API key or subscription | Goes through WSO2 AI Gateway to Anthropic |
+| Applications calling Claude models | Proxies and governs LLM requests | Hosts the Claude models | Goes through WSO2 AI Gateway to Anthropic |
+| Claude Desktop and Claude Code with governed tools | Proxies and governs your APIs and MCP servers | Provides the Claude client and model | Tool calls go through WSO2, and model requests go directly to Anthropic |
+
+## Learn more
+
+Related pages in the Anthropic documentation:
+
+- [Claude Code LLM gateway configuration](https://code.claude.com/docs/en/llm-gateway)
+- [Claude models overview](https://platform.claude.com/docs/en/models/overview)
+- [Claude API overview](https://platform.claude.com/docs/en/api/overview)
+- [Connect to remote MCP servers](https://modelcontextprotocol.io/docs/develop/connect-remote-servers)
+
+To browse every guide by goal, see the [Guides overview](../overview.mdx#browse-by-use-case).

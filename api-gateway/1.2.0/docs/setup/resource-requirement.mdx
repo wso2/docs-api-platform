@@ -1,0 +1,26 @@
+---
+title: Minimum resource requirements
+description: Baseline CPU and memory requirements for API Gateway setup and production planning.
+type: reference
+sidebar_position: 2
+---
+
+Use these values as the minimum baseline when you plan API Gateway capacity.
+
+## Minimum baseline for Kubernetes
+
+The production deployment guide provides these baseline requests and limits.
+
+| Component | CPU request | Memory request | CPU limit | Memory limit |
+|---|---:|---:|---:|---:|
+| Gateway Controller | `250m` | `256Mi` | `500m` | `512Mi` |
+| Gateway Runtime | `500m` | `512Mi` | `2000m` | `2Gi` |
+
+## Minimum aggregate baseline per replica pair
+
+For high availability, keep two replicas of each component.
+
+## Related
+
+- [Resources and scaling](../deployment/production-deployment/resources-and-scaling.mdx)
+- [High-availability production deployment](../deployment/production-deployment/high-availability-production-deployment.mdx)

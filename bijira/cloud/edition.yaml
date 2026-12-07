@@ -1,0 +1,9 @@
+# API Platform: cloud.
+# Written by tools/rebuild/edition-folders.mjs (Edition layout: folders).
+schemaVersion: 1
+docSpace: bijira
+id: cloud
+name: API Platform Cloud
+variables:
+  productName: WSO2 API Platform
+  displayName: API Platform

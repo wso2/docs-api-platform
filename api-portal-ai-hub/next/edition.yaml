@@ -1,0 +1,8 @@
+# API Portal & AI Hub: the next version, not yet released (no listed Edition).
+# Written by tools/rebuild/edition-folders.mjs (Edition layout: folders).
+schemaVersion: 1
+docSpace: api-portal-ai-hub
+id: next
+name: API Portal & AI Hub next
+variables:
+  productName: WSO2 API Portal
