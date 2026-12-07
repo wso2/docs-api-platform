@@ -34,7 +34,7 @@ curl -X POST https://localhost:9543/api-portal/api/v0.9/apis \
 ```
 
 Creates API metadata from either a full API artifact ZIP, an API metadata YAML file (`api.yaml` / `metadata.yaml` / `mcp.yaml`), or a `metadata` JSON string. An API definition file is required unless supplied by the artifact ZIP. The YAML `spec` block accepts: `displayName`, `version`, `description`, `type`, `status`, `agentVisibility`, `tags`, `labels`, `referenceId`, `endpoints` (sandboxUrl, productionUrl), `businessInformation` (owners), and `subscriptionPlans`. The service also stores labels, subscription plan mappings, image metadata, and schema definitions for GraphQL APIs when provided. Via the JSON `metadata` field, `type` is required — an omitted type is rejected with `400` (via YAML, an omitted `spec.type` defaults to `REST`). MCP servers must be created via `POST /api-portal/api/v0.9/mcp-servers` instead — a request whose resolved `type` is `MCP` is rejected with `400`.
-`subscriptionPlans` links existing org-level plans to this API by handle — it does not create plans. The built-in plans use their names as handles. In YAML it is a string array (`["Gold", "Silver"]`). In the JSON `metadata` field it is an object array where only `id` is used (`[{"id":"Gold"}]`); extra fields such as `planId`, `displayName`, or `requestCount` are ignored. From **update level 1.0.0.10** onwards, an `id` that doesn't match a plan in the organization fails the request with `400` and `errors[0].message` set to `Subscription plans not found: <id>.`.
+`subscriptionPlans` links existing org-level plans to this API by handle — it does not create plans. The built-in plans use their names as handles. In YAML it is a string array (`["Gold", "Silver"]`). In the JSON `metadata` field it is an object array where only `id` is used (`[{"id":"Gold"}]`); extra fields such as `planId`, `displayName`, or `requestCount` are ignored. From **update level 1.0.0.9** onwards, an `id` that doesn't match a plan in the organization fails the request with `400` and `errors[0].message` set to `Subscription plans not found: <id>.`.
 
 ### Authentication
 
@@ -69,7 +69,7 @@ As a JSON string, these top-level fields are read: `name`, `version`,
 `subscriptionPlans`.
 
 `subscriptionPlans` is an array of `{ id }` objects. Only `id` is read, and the
-plan must already exist in the organization. From **update level 1.0.0.10** onwards, an unknown `id` fails the
+plan must already exist in the organization. From **update level 1.0.0.9** onwards, an unknown `id` fails the
 request with `400` and `errors[0].message` set to `Subscription plans not found: <id>.`.
 
 The stored handle comes from `id`. When the API is created from a YAML artifact
@@ -575,7 +575,7 @@ As a JSON string, these top-level fields are read: `name`, `version`,
 `subscriptionPlans`.
 
 `subscriptionPlans` is an array of `{ id }` objects. Only `id` is read, and the
-plan must already exist in the organization. From **update level 1.0.0.10** onwards, an unknown `id` fails the
+plan must already exist in the organization. From **update level 1.0.0.9** onwards, an unknown `id` fails the
 request with `400` and `errors[0].message` set to `Subscription plans not found: <id>.`.
 
 The stored handle comes from `id`. When the API is created from a YAML artifact

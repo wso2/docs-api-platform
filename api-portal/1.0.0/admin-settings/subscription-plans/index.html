@@ -98,7 +98,7 @@
 </tr>
 <tr>
 <td><strong>Handle</strong></td>
-<td>Optional. The identifier developers and API definitions use to refer to the plan, for example <code>gold</code>. Use letters, numbers, hyphens, and underscores, up to 40 characters. The field fills in from the plan name as you type. Clear it before saving to get a generated UUID instead. You can't change it after the plan is created. Available from <strong>update level 1.0.0.10</strong> onwards</td>
+<td>Optional. The identifier developers and API definitions use to refer to the plan, for example <code>gold</code>. Use letters, numbers, hyphens, and underscores, up to 40 characters. The field fills in from the plan name as you type. Clear it before saving to get a generated UUID instead. You can't change it after the plan is created. Available from <strong>update level 1.0.0.9</strong> onwards</td>
 </tr>
 <tr>
 <td><strong>Description</strong></td>
@@ -116,7 +116,7 @@
 </table>
 <p>A plan carries three separate identifiers, and it's worth keeping them apart:</p>
 <ul>
-<li><strong>Plan handle</strong>—the developer-facing id used in Management API paths and in the <code>subscriptionPlans</code> references on an API. Supply it as <code>id</code> when creating a plan through the <a href="../../rest-api/subscription-plans/">Management API</a>, or, from <strong>update level 1.0.0.10</strong> onwards, in the <strong>Handle</strong> field above. Before that update level, this form sends no <code>id</code>, so plans created here get a generated UUID as their handle.</li>
+<li><strong>Plan handle</strong>—the developer-facing id used in Management API paths and in the <code>subscriptionPlans</code> references on an API. Supply it as <code>id</code> when creating a plan through the <a href="../../rest-api/subscription-plans/">Management API</a>, or, from <strong>update level 1.0.0.9</strong> onwards, in the <strong>Handle</strong> field above. Before that update level, this form sends no <code>id</code>, so plans created here get a generated UUID as their handle.</li>
 <li><strong>Database UUID</strong>—the portal's own internal primary key. Never exposed in the API.</li>
 <li>
 <p><strong>External reference ID</strong>—the optional link to a billing or quota system, set in the field above. It has no effect inside the portal.</p>
@@ -151,13 +151,13 @@
 <li>Click <strong>Add plan</strong>.</li>
 </ol>
 <h2 id="editing-or-deleting-a-plan">Editing or deleting a plan<a class="headerlink" href="#editing-or-deleting-a-plan" title="Permanent link">&para;</a></h2>
-<p>Click a plan's name (or the pencil icon) to edit its fields and limits. From <strong>update level 1.0.0.10</strong> onwards, the <strong>Handle</strong> field is read-only when you edit a plan.</p>
+<p>Click a plan's name (or the pencil icon) to edit its fields and limits. From <strong>update level 1.0.0.9</strong> onwards, the <strong>Handle</strong> field is read-only when you edit a plan.</p>
 <p>Click the trash icon to delete a plan. Deleting can't be undone. Any subscription held under a deleted plan has to be moved to a different plan before it can renew.</p>
 <h2 id="attaching-plans-to-an-api">Attaching plans to an API<a class="headerlink" href="#attaching-plans-to-an-api" title="Permanent link">&para;</a></h2>
 <p>Subscription plans aren't automatically available on every API. When creating or editing an API in <a href="../manage-apis/">Manage APIs</a>, select which plans apply under <strong>Applicable Subscription Plans</strong>. If no plans are attached, the API is accessible without a subscription plan.</p>
 <div class="admonition info">
 <p class="admonition-title">Availability</p>
-<p>The <code>400</code> response for an unknown plan handle is available from <strong>update level 1.0.0.10</strong> onwards.</p>
+<p>The <code>400</code> response for an unknown plan handle is available from <strong>update level 1.0.0.9</strong> onwards.</p>
 </div>
 <p>An API refers to a plan by its handle. If you publish or update an API with a handle that doesn't match any plan in your organization, the portal rejects the request with <code>400 Bad Request</code> and names the unknown handle:</p>
 <div class="language-json highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
