@@ -9,7 +9,7 @@ tags:
   - routing
   - dynamic-endpoint
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-12-07
+last_updated: 2026-12-08
 content_type: "how-to"
 ---
 
@@ -79,7 +79,7 @@ A Backend supports the following fields:
 | `spec.description` | No | A description of up to 1023 characters. |
 | `spec.basePath` | No | The path that the gateway puts in front of each request it routes to the Backend. It must start with `/` and can't end with `/`. It's optional: omit it to forward the API-relative path, the part of the request path below the API context, as it is. |
 | `spec.endpoints` | Yes | One or more endpoints. Each `url` has a scheme, a host, and an optional port, with no path, query string, or fragment. Put a path prefix in `basePath`. All endpoints of a Backend must use the same scheme, either `http` or `https`. |
-| `spec.endpoints[].weight` | No | A relative weight from 0 to 100 for spreading requests across the endpoints. An endpoint without a weight, or with a weight of `0`, counts as `1`. |
+| `spec.endpoints[].weight` | No | A relative weight from 0 to 100 for spreading requests across the endpoints. An endpoint without a weight, or with a weight of `0`, counts as `1`. The weight applies to each address that the endpoint's host name resolves to, so a host name that resolves to two addresses gets twice the share. |
 | `spec.timeout.connect` | No | The connection timeout, for example `2s` or `500ms`. |
 | `spec.tls` | No | Mutual TLS settings for the connection to the Backend. For more information, see [Secure the connection with TLS](#secure-the-connection-with-tls). |
 
@@ -250,11 +250,13 @@ The gateway returns `503 Service Unavailable` in the following cases, whatever t
 
 A broken expression never sends requests to the fallback.
 
-Every request that the gateway can't route gets the same error and message, so callers can't find out which Backends exist:
+Every request that the policy refuses, through `onNoMatch: reject` or in these cases, gets the same error and message, so callers can't find out which Backends exist:
 
 ```json
 {"error":"Service Unavailable","message":"The request could not be processed."}
 ```
+
+A route whose `backendExpression` doesn't compile returns `500 Internal Server Error` instead. For more information, see [Limitations](#limitations).
 
 When the response has an `x-error-id` header, the body also carries `error_id` with the same value. For more information, see [Errors](#errors).
 
