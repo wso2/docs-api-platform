@@ -1,13 +1,13 @@
 ---
 title: "Management API: LLM Provider Template Management"
-description: "REST API reference for creating, listing, updating, and deleting LLM provider templates in API Platform Gateway."
+description: "REST API reference for creating, listing, updating, and deleting LLM provider templates in API Gateway."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/gateway-controller-management-api/llm-provider-template-management/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/gateway-controller-management-api/llm-provider-template-management.md
 tags:
   - api-gateway
   - management-api
   - llm
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-07
 content_type: "reference"
 ---
@@ -75,8 +75,8 @@ Add a new LLM provider template to the Gateway. A template defines token trackin
 }
 ```
 
-!!! note "Using a YAML downloaded from AI Workspace"
-    If you downloaded the template YAML from AI Workspace, you have two options to use it with this endpoint:
+!!! note "Using a YAML downloaded from AI & Agent Control Plane"
+    If you downloaded the template YAML from AI & Agent Control Plane, you have two options to use it with this endpoint:
 
     - **Convert to JSON:** Convert the YAML file to JSON before passing it as the request body with `-H 'Content-Type: application/json'`.
     - **Send as YAML:** Pass the YAML file directly and change the content type header to `application/yaml`:

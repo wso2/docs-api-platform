@@ -1,18 +1,18 @@
 ---
-title: "API Platform Policies Overview"
-description: "Understand gateway policies in WSO2 API Platform: how Go and Python policies execute in the request and response pipeline and how to chain them."
+title: "API Management Policies Overview"
+description: "Understand gateway policies in Choreo API Management: how Go and Python policies execute in the request and response pipeline and how to chain them."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/policies/overview/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/policies/overview.md
 tags:
   - api-gateway
   - policies
   - extensibility
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-10
 content_type: "concept"
 ---
 
-# API Platform Policies Overview
+# API Management Policies Overview
 
 ## What is a Policy?
 
@@ -22,7 +22,7 @@ Policies handle cross-cutting concerns such as authentication, rate limiting, he
 
 Each built-in policy is versioned independently. When a new version is published, older versions remain available so existing deployments are not affected.
 
-You can also write your own policy and then use API Platform CLI to build a custom gateway image that includes any combination of built-in policies and your own implementations. For more information, see [Custom Policies](custom-policies/writing-a-custom-policy.md).
+You can also write your own policy and then use Choreo API Management CLI to build a custom gateway image that includes any combination of built-in policies and your own implementations. For more information, see [Custom Policies](custom-policies/writing-a-custom-policy.md).
 
 ## Policy Languages and Runtimes
 

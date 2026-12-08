@@ -1,6 +1,6 @@
 ---
 title: "Deploy on OpenShift in Standalone Mode"
-description: "Install API Platform Gateway on Red Hat OpenShift with the gateway Helm chart, and expose its APIs through OpenShift Routes."
+description: "Install API Gateway on Red Hat OpenShift with the gateway Helm chart, and expose its APIs through OpenShift Routes."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/deployment/deployment-modes/openshift/openshift-standalone/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/deployment/deployment-modes/openshift/openshift-standalone.md
 tags:
@@ -9,14 +9,14 @@ tags:
   - kubernetes
   - deployment
   - helm
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-24
 content_type: "how-to"
 ---
 
-# Deploy API Platform Gateway on OpenShift in standalone mode
+# Deploy API Gateway on OpenShift in standalone mode
 
-This guide explains how to run API Platform Gateway on Red Hat OpenShift with the gateway Helm chart only, without the Gateway Operator. It's intended for platform engineers who deploy and operate the gateway.
+This guide explains how to run API Gateway on Red Hat OpenShift with the gateway Helm chart only, without the Gateway Operator. It's intended for platform engineers who deploy and operate the gateway.
 
 Gateway artifacts can be deployed on OpenShift using the same Helm charts, Docker images, and configuration model as standard Kubernetes deployments. By default, OpenShift may assign a random UID to the container process within the project's permitted range. Containers typically run with GID 0 (the root group), allowing applications to access files and directories with appropriate group permissions without requiring root privileges. When deploying gateway artifacts, ensure that the pod and container security contexts configured through the Helm chart values are compatible with the Security Context Constraints (SCCs) enforced by your OpenShift cluster. Review the [Security context](#security-context) section for configuration guidance.
 
@@ -27,7 +27,7 @@ For more information about OpenShift container security and file permissions, se
 Make sure you have the following before you deploy:
 
 - **Gateway chart 1.2.4 or later:** earlier charts have no OpenShift values or management API Route, and ignore those settings without an error.
-- **Gateway images at update level 1.2.0.19 or later:** these images make their writable directories usable by the root group, which OpenShift needs. The public `1.2.0` images, which the chart uses by default, can't create the gateway runtime's sockets under the default `restricted-v2` SCC. You set the images in [Step 6](#step-6). Update levels are available with a WSO2 subscription.
+- **Gateway images at update level 1.2.0.19 or later:** these images make their writable directories usable by the root group, which OpenShift needs. The public `1.2.0` images, which the chart uses by default, can't create the gateway runtime's sockets under the default `restricted-v2` SCC. You set the images in [Step 6](#step-6). Update levels are available with a Choreo subscription.
 - **An at-rest encryption key Secret:** the chart refuses to install without it. You create it in [Step 5](#step-5).
 - **cert-manager, or your own TLS Secret:** the chart uses it for the gateway's HTTPS listener certificate.
 - **A StorageClass:** the gateway controller stores its state in a PersistentVolumeClaim (PVC). Either the cluster has a default StorageClass, or you set one explicitly.
@@ -181,7 +181,7 @@ The gateway controller encrypts sensitive data at rest with an AES-256 key. The 
     **Gateway images:** set the update-level images from [Step 4](#step-4).
 
     !!! note "Use update level 1.2.0.19 or later"
-        With a WSO2 subscription, create the registry pull Secret as described in [WSO2 Subscription Users](../../high-availability-production-deployment.md#wso2-subscription-users), and set it in `wso2.subscription.imagePullSecret`. The chart then pulls from `registry.wso2.com/wso2-api-platform/`, but it keeps the default `1.2.0` tags, so set the update-level tags too:
+        With a Choreo subscription, create the registry pull Secret as described in [Choreo Subscription Users](../../high-availability-production-deployment.md#wso2-subscription-users), and set it in `wso2.subscription.imagePullSecret`. The chart then pulls from `registry.wso2.com/wso2-api-platform/`, but it keeps the default `1.2.0` tags, so set the update-level tags too:
 
         ```yaml
         wso2:

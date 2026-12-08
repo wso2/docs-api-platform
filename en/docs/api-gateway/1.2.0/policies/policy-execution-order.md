@@ -8,7 +8,7 @@ tags:
   - policies
   - policy-chain
   - execution-order
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-11
 content_type: "concept"
 ---
@@ -89,5 +89,5 @@ The following diagram shows how each body chunk flows through the policy chain w
 
 ## Related topics
 
-- [API Platform Policies Overview](overview.md)
+- [API Management Policies Overview](overview.md)
 - [Write a Custom Policy](custom-policies/writing-a-custom-policy.md)

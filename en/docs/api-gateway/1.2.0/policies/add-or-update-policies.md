@@ -1,6 +1,6 @@
 ---
 title: "Add or Update Policies in a Gateway"
-description: "Add a Policy Hub or local policy to an API Platform Gateway, or update a policy to a different version, by editing build.yaml and rebuilding the image."
+description: "Add a Policy Hub or local policy to an API Gateway, or update a policy to a different version, by editing build.yaml and rebuilding the image."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/policies/add-or-update-policies/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/policies/add-or-update-policies.md
 tags:
@@ -8,23 +8,23 @@ tags:
   - policies
   - cli
   - policy-hub
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-09-15
 content_type: "how-to"
 ---
 
 # Add or Update Policies in a Gateway
 
-A gateway compiles its policies into the gateway image when the image is built. To add a policy, update a policy to a different version, or remove one, edit the `policies` list in the gateway's `build.yaml` file and rebuild the image with the API Platform CLI (`ap`). This works the same way for managed policies from the [Policy Hub](../../../policy-hub/overview.md) and for your own local policies.
+A gateway compiles its policies into the gateway image when the image is built. To add a policy, update a policy to a different version, or remove one, edit the `policies` list in the gateway's `build.yaml` file and rebuild the image with the Choreo API Management CLI (`ap`). This works the same way for managed policies from the [Policy Hub](../../../policy-hub/overview.md) and for your own local policies.
 
 !!! note
     Policies are part of the gateway image. A policy change takes effect after you rebuild the image and restart the gateway.
 
-For the concepts behind policies and the list of available policies, see the [API Platform Policies overview](overview.md). To write your own policy, see [Writing a Custom Policy](custom-policies/writing-a-custom-policy.md).
+For the concepts behind policies and the list of available policies, see the [API Management Policies overview](overview.md). To write your own policy, see [Writing a Custom Policy](custom-policies/writing-a-custom-policy.md).
 
 ## Prerequisites
 
-- The API Platform CLI (`ap`), version 0.9.1 or later. Download the binary for your platform from the [`ap` CLI v0.9.1 release page](https://github.com/wso2/api-platform/releases/tag/ap%2Fv0.9.1), then add it to your `PATH`. For step-by-step installation instructions, see [Building the Gateway with Custom Policies](custom-policies/building-gateway-with-custom-policies.md). Confirm the version:
+- The Choreo API Management CLI (`ap`), version 0.9.1 or later. Download the binary for your platform from the [`ap` CLI v0.9.1 release page](https://github.com/wso2/api-platform/releases/tag/ap%2Fv0.9.1), then add it to your `PATH`. For step-by-step installation instructions, see [Building the Gateway with Custom Policies](custom-policies/building-gateway-with-custom-policies.md). Confirm the version:
 
     ```bash
     ap version
@@ -187,7 +187,7 @@ To attach an added or updated policy to an API, add it to the API definition. Fo
 
 ## What's next
 
-- [API Platform Policies overview](overview.md): Concepts and the list of available policies.
+- [API Management Policies overview](overview.md): Concepts and the list of available policies.
 - [Policy execution order](policy-execution-order.md): How chained policies run on a request and response.
 - [Writing a Custom Policy](custom-policies/writing-a-custom-policy.md): Build your own policy in Go.
 - [Building the Gateway with Custom Policies](custom-policies/building-gateway-with-custom-policies.md): The full gateway image build workflow.

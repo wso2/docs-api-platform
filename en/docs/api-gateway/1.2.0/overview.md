@@ -1,27 +1,27 @@
 ---
-title: "API Platform Gateway Overview"
-description: "Learn the architecture and components of API Platform Gateway: Gateway Controller, Gateway Runtime, Policy Engine, default ports, and the ap CLI."
+title: "API Gateway Overview"
+description: "Learn the architecture and components of API Gateway: Gateway Controller, Gateway Runtime, Policy Engine, default ports, and the ap CLI."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/overview/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/overview.md
 tags:
   - api-gateway
   - architecture
   - api-management
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-06-11
 content_type: "concept"
 ---
 
-# API Platform Gateway Overview
+# API Gateway Overview
 
-API Platform Gateway is the complete API gateway system for managing, securing, and routing API traffic to your backend services.
+API Gateway is the complete API gateway system for managing, securing, and routing API traffic to your backend services.
 
 ## Deployment options
 
 You can run the API Gateway in two ways:
 
 - **Standalone:** You configure APIs through YAML files, the gateway's REST API, or the `ap` CLI. The gateway doesn't need a control plane. The pages in this section cover this mode.
-- **Connected to a control plane:** The gateway still runs in your infrastructure, and you create and deploy APIs from API Platform Cloud or WSO2 API Manager. To connect to API Platform Cloud, follow the [self-hosted gateway quick start guide](../../cloud/api-platform-gateway/getting-started.md). For both options, see [Control plane connection](deployment/production-deployment/control-plane-connection.md).
+- **Connected to a control plane:** The gateway still runs in your infrastructure, and you create and deploy APIs from API Management Cloud or Choreo API Manager. To connect to API Management Cloud, follow the [self-hosted gateway quick start guide](../../cloud/api-platform-gateway/getting-started.md). For both options, see [Control plane connection](deployment/production-deployment/control-plane-connection.md).
 
 ## Components
 
