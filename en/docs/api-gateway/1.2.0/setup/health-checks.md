@@ -8,7 +8,7 @@ tags:
   - health-check
   - deployment
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-07-31
+last_updated: 2026-12-08
 content_type: "how-to"
 ---
 
@@ -16,9 +16,10 @@ content_type: "how-to"
 
 This guide is for developers and platform operators wiring liveness and readiness checks for the API Platform Gateway into Docker Compose or Kubernetes. The Gateway Controller and the Gateway Runtime each expose HTTP endpoints that report whether that component is ready to handle traffic.
 
-The gateway has three health surfaces:
+The gateway has four health surfaces:
 
 - The **Gateway Controller** admin API, reachable at `/api/admin/v1/health`.
+- The **Gateway Controller** management API, reachable at `/api/management/v1/health`, from update level 1.2.0.x.
 - The **Router**, reachable at `/_gateway-health/healthy` and `/_gateway-health/ready` on the same ports that serve API traffic.
 - The **Policy Engine** admin API, reachable at `/health`.
 
@@ -43,6 +44,28 @@ curl http://localhost:9094/api/admin/v1/health
 ```
 
 The Gateway Controller enforces an Internet Protocol (IP) allowlist on its admin API and, when configured, also requires Basic authentication. It exempts both `/api/admin/v1/health` and the legacy `/health` from both checks, so Docker and Kubernetes probes can reach them without credentials. It still requires an allowed IP and, if enabled, valid credentials for every other admin path.
+
+## Gateway Controller management API health endpoint
+
+!!! info "Requires update level 1.2.0.x"
+    This endpoint is available from **update level 1.2.0.x** onwards.
+
+The Gateway Controller also exposes a health endpoint on its management API, so probes, load balancers, and monitors that reach only the management API port can check the controller:
+
+| Item | Value |
+|------|-------|
+| Path | `/api/management/v1/health` |
+| Default port | `9090` |
+| Methods | `GET` and `HEAD` |
+| Healthy response | `200` with the same JSON body as the admin endpoint: `{"status": "healthy", "timestamp": "..."}` |
+
+Test it directly with:
+
+```bash
+curl -i http://localhost:9090/api/management/v1/health
+```
+
+The management API answers this path before authentication, authorization, access logging, and metrics, so probes need no credentials and don't fill the access log. Any method other than `GET` or `HEAD` gets `405` with `Allow: GET, HEAD`. The management API has no unprefixed `/health` alias. Every other management API path still requires credentials when authentication is enabled.
 
 ## Gateway Runtime health checks
 
@@ -143,6 +166,24 @@ The Policy Engine admin server has no Basic authentication layer, and `/health` 
                     initialDelaySeconds: 10
                     periodSeconds: 15
         ```
+
+        From update level 1.2.0.x, you can probe the management API health endpoint instead, for example when the admin server isn't reachable. With the gateway Helm chart, which keeps its default probes on the admin endpoint, override both probes in your values:
+
+        ```yaml
+        gateway:
+          controller:
+            deployment:
+              livenessProbe:
+                httpGet:
+                  path: /api/management/v1/health
+                  port: rest
+              readinessProbe:
+                httpGet:
+                  path: /api/management/v1/health
+                  port: rest
+        ```
+
+        Use this only with a Gateway Controller image at that update level or later. Earlier images return `404` on this path, so the pod fails its probes.
 
     2. For the Gateway Runtime container, point the liveness probe at `/_gateway-health/healthy` on the HTTP listener:
 
