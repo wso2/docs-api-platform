@@ -79,7 +79,7 @@ A Backend supports the following fields:
 | `spec.description` | No | A description of up to 1023 characters. |
 | `spec.basePath` | No | The path that the gateway puts in front of each request it routes to the Backend. It must start with `/` and can't end with `/`. It's optional: omit it to forward the API-relative path, the part of the request path below the API context, as it is. |
 | `spec.endpoints` | Yes | One or more endpoints. Each `url` has a scheme, a host, and an optional port, with no path, query string, or fragment. Put a path prefix in `basePath`. All endpoints of a Backend must use the same scheme, either `http` or `https`. |
-| `spec.endpoints[].weight` | No | A relative weight from 0 to 100 for spreading requests across the endpoints. An endpoint without a weight, or with a weight of `0`, counts as `1`. The weight applies to each address that the gateway's DNS lookup returns for the host name: its IPv4 addresses, or its IPv6 addresses when it has none. Of two endpoints with the same weight, one whose name has two IPv4 addresses gets about twice the requests of one whose name has one. |
+| `spec.endpoints[].weight` | No | A relative weight from 0 to 100. An endpoint without a weight, or with a weight of `0`, counts as `1`. The gateway gives this weight to each address that its DNS lookup returns for the endpoint's host name: the name's IPv4 addresses, or its IPv6 addresses when it has none. It spreads requests across all of the Backend's addresses in proportion to their weights, so of two endpoints with the same weight, one whose name has two IPv4 addresses gets about twice the requests of one whose name has one. |
 | `spec.timeout.connect` | No | The connection timeout, for example `2s` or `500ms`. |
 | `spec.tls` | No | Mutual TLS settings for the connection to the Backend. For more information, see [Secure the connection with TLS](#secure-the-connection-with-tls). |
 
@@ -250,7 +250,7 @@ The gateway returns `503 Service Unavailable` in the following cases, whatever t
 
 A broken expression never sends requests to the fallback.
 
-Every request that the policy refuses, through `onNoMatch: reject` or in these cases, gets the same error and message, so callers can't find out which Backends exist:
+Every request that the policy refuses, through `onNoMatch: reject` or in these cases, gets the same error and message. The response never says why, so a caller can't tell a Backend that doesn't exist from one that the API may not reach:
 
 ```json
 {"error":"Service Unavailable","message":"The request could not be processed."}
