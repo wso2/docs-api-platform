@@ -19,7 +19,7 @@ This guide is for developers and platform operators wiring liveness and readines
 The gateway has four health surfaces:
 
 - The **Gateway Controller** admin API, reachable at `/api/admin/v1/health`.
-- The **Gateway Controller** management API, reachable at `/api/management/v1/health`, from update level 1.2.0.<N>.
+- The **Gateway Controller** management API, reachable at `/api/management/v1/health`, from update level 1.2.0.x.
 - The **Router**, reachable at `/_gateway-health/healthy` and `/_gateway-health/ready` on the same ports that serve API traffic.
 - The **Policy Engine** admin API, reachable at `/health`.
 
@@ -47,8 +47,8 @@ The Gateway Controller enforces an Internet Protocol (IP) allowlist on its admin
 
 ## Gateway Controller management API health endpoint
 
-!!! info "Requires update level 1.2.0.<N>"
-    This endpoint is available from **update level 1.2.0.<N>** onwards.
+!!! info "Requires update level 1.2.0.x"
+    This endpoint is available from **update level 1.2.0.x** onwards.
 
 The Gateway Controller also exposes a health endpoint on its management API, so probes, load balancers, and monitors that reach only the management API port can check the controller:
 
@@ -167,7 +167,7 @@ The Policy Engine admin server has no Basic authentication layer, and `/health` 
                     periodSeconds: 15
         ```
 
-        From update level 1.2.0.<N>, you can probe the management API health endpoint instead, for example when the admin server isn't reachable. With the gateway Helm chart, which keeps its default probes on the admin endpoint, override both probes in your values:
+        From update level 1.2.0.x, you can probe the management API health endpoint instead, for example when the admin server isn't reachable. With the gateway Helm chart, which keeps its default probes on the admin endpoint, override both probes in your values:
 
         ```yaml
         gateway:
