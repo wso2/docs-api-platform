@@ -1,13 +1,13 @@
 ---
 title: "Gateway Configuration and Environment Interpolation"
-description: "How the API Platform Gateway loads its config.toml, injects environment values through interpolation tokens, and bootstraps required keys and certificates with the setup script."
+description: "How the API Gateway loads its config.toml, injects environment values through interpolation tokens, and bootstraps required keys and certificates with the setup script."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/setup/configuration/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/setup/configuration.md
 tags:
   - api-gateway
   - configuration
   - interpolation
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-22
 content_type: "reference"
 ---

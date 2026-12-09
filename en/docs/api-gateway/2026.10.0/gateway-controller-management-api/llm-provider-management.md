@@ -1,13 +1,13 @@
 ---
 title: "Management API: LLM Provider Management"
-description: "REST API reference for creating, listing, updating, and deleting LLM provider configurations and API keys in API Platform Gateway."
+description: "REST API reference for creating, listing, updating, and deleting LLM provider configurations and API keys in API Gateway."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/gateway-controller-management-api/llm-provider-management/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/gateway-controller-management-api/llm-provider-management.md
 tags:
   - api-gateway
   - management-api
   - llm
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-07
 content_type: "reference"
 ---

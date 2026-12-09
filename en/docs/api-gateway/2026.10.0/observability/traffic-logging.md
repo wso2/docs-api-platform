@@ -1,13 +1,13 @@
 ---
 title: "Configure Traffic Logging"
-description: "Emit a structured JSON log line for every API request from the API Platform Gateway — to stdout, a rotating file, or an HTTP log receiver — with no external SaaS and no policy dependency."
+description: "Emit a structured JSON log line for every API request from the API Gateway — to stdout, a rotating file, or an HTTP log receiver — with no external SaaS and no policy dependency."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/observability/traffic-logging/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/observability/traffic-logging.md
 tags:
   - api-gateway
   - observability
   - logging
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-20
 content_type: "how-to"
 ---

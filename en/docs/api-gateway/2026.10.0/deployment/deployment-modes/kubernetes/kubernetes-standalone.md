@@ -1,6 +1,6 @@
 ---
 title: "Deploy in Kubernetes Standalone Mode"
-description: "Install and manage API Platform Gateway on Kubernetes using the standalone Helm chart, without the Gateway Operator."
+description: "Install and manage API Gateway on Kubernetes using the standalone Helm chart, without the Gateway Operator."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/deployment/deployment-modes/kubernetes/kubernetes-standalone/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/deployment/deployment-modes/kubernetes/kubernetes-standalone.md
 tags:
@@ -8,14 +8,14 @@ tags:
   - kubernetes
   - deployment
   - helm
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-07
 content_type: "how-to"
 ---
 
-# API Platform Gateway - Kubernetes Standalone Mode
+# API Gateway - Kubernetes Standalone Mode
 
-This guide explains how to run API Platform Gateway in **Standalone Mode** using the gateway Helm chart only (without the Gateway Operator).
+This guide explains how to run API Gateway in **Standalone Mode** using the gateway Helm chart only (without the Gateway Operator).
 
 Standalone mode is recommended when you want:
 
@@ -27,7 +27,7 @@ For mode selection and architecture context, see [API Platform Kubernetes Gatewa
 
 ## What Gets Deployed
 
-The gateway chart deploys the runtime components used by API Platform Gateway (controller and gateway runtime workloads) from chart templates and values.
+The gateway chart deploys the runtime components used by API Gateway (controller and gateway runtime workloads) from chart templates and values.
 
 Chart reference:
 
@@ -39,7 +39,7 @@ Chart reference:
 - Helm `3.14+`
 - `kubectl`
 - `cert-manager` (required for cert-manager-backed TLS flows)
-- WSO2 subscription credentials to pull the chart and images from the WSO2 private registry (`registry.wso2.com`)
+- Choreo subscription credentials to pull the chart and images from the Choreo private registry (`registry.wso2.com`)
 
 ## Install cert-manager
 
@@ -59,7 +59,7 @@ Verify:
 kubectl get pods -n cert-manager
 ```
 
-## Log in to the WSO2 private registry
+## Log in to the Choreo private registry
 
 Log Helm in to the registry so it can pull the chart:
 

@@ -1,6 +1,6 @@
 ---
 title: "Management API: Certificate Management"
-description: "REST API reference for gateway certificates in API Platform Gateway: backend trust, mutual TLS client authorities, and gateway identities."
+description: "REST API reference for gateway certificates in API Gateway: backend trust, mutual TLS client authorities, and gateway identities."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/gateway-controller-management-api/certificate-management/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/gateway-controller-management-api/certificate-management.md
 tags:
@@ -9,7 +9,7 @@ tags:
   - certificates
   - tls
   - mtls
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-19
 content_type: "reference"
 ---

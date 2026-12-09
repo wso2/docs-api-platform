@@ -1,18 +1,18 @@
 ---
-title: "API Platform Policies Overview"
-description: "Understand gateway policies in WSO2 API Platform: how Go and Python policies execute in the request and response pipeline and how to chain them."
+title: "API Management Policies Overview"
+description: "Understand gateway policies in Choreo API Management: how Go and Python policies execute in the request and response pipeline and how to chain them."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/policies/overview/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/policies/overview.md
 tags:
   - api-gateway
   - policies
   - extensibility
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-05
 content_type: "concept"
 ---
 
-# API Platform Policies Overview
+# API Management Policies Overview
 
 ## What is a Policy?
 
