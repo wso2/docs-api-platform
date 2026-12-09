@@ -1811,7 +1811,7 @@ nav:
         - GitHub: guides/service-providers/github.md
         - Stripe: guides/service-providers/stripe.md
   - Tools:
-    - Choreo API Management CLI:
+    - API Platform CLI:
         - Quick Start Guide: tools/cli/quick-start-guide.md
         - Customizing Gateway Policies: tools/cli/customizing-gateway-policies.md
         - Reference: tools/cli/reference.md

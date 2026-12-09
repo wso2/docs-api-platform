@@ -1,5 +1,5 @@
 ---
-title: "Customize gateway policies with the Choreo API Management CLI"
+title: "Customize gateway policies with the API Platform CLI"
 description: "Use the ap CLI to build a custom gateway image with selected Policy Hub and local policies via a build.yaml file."
 tags:
   - tools
