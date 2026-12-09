@@ -1,13 +1,13 @@
 ---
-title: "API Platform Gateway quick start guide"
-description: "Run API Platform Gateway with Docker Compose, deploy your first REST API configuration, and invoke it through the gateway in minutes."
+title: "API Gateway quick start guide"
+description: "Run API Gateway with Docker Compose, deploy your first REST API configuration, and invoke it through the gateway in minutes."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/quick-start-guide/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/quick-start-guide.md
 tags:
   - api-gateway
   - quickstart
   - docker
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-11
 content_type: "quickstart"
 ---
@@ -41,7 +41,7 @@ docker compose version
 
 ### Step 1: Download the Gateway
 
-Run this command in your terminal to download the API Platform Gateway distribution:
+Run this command in your terminal to download the API Gateway distribution:
 
 ```bash
 wget https://github.com/wso2/api-platform/releases/download/gateway/v1.2.0/wso2apip-api-gateway-1.2.0.zip

@@ -1,6 +1,6 @@
 ---
 title: "High-Availability Production Deployment"
-description: "Deploy API Platform Gateway in a highly available, production-grade configuration on Kubernetes with Helm, an external database (PostgreSQL or SQL Server), and replicated workloads."
+description: "Deploy API Gateway in a highly available, production-grade configuration on Kubernetes with Helm, an external database (PostgreSQL or SQL Server), and replicated workloads."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/deployment/high-availability-production-deployment/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/deployment/high-availability-production-deployment.md
 tags:
@@ -8,14 +8,14 @@ tags:
   - deployment
   - kubernetes
   - devops
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-06-26
 content_type: "how-to"
 ---
 
 # High-Availability Production Deployment
 
-This guide covers deploying the API Platform Gateway in a production-grade, highly available configuration using Helm on Kubernetes. Security is hardened, an external database (PostgreSQL or SQL Server) backs the deployment state, and workloads are replicated across nodes.
+This guide covers deploying the API Gateway in a production-grade, highly available configuration using Helm on Kubernetes. Security is hardened, an external database (PostgreSQL or SQL Server) backs the deployment state, and workloads are replicated across nodes.
 
 ## Prerequisites
 
@@ -61,7 +61,7 @@ In this deployment model, API deployments are received by one of the Gateway Con
 
 This ensures that all Gateway Controller replicas operate with a consistent deployment state and that each runtime environment receives the latest API configuration.
 
-![High-availability setup example](../../../assets/img/api-platform-gateway/gateway/high-availability-architecture.png)
+![High-availability setup example](../../../assets/img/api-platform-gateway/gateway/high-availability-architecture.svg)
 
 ### Architecture Overview
 
@@ -91,7 +91,7 @@ High availability is achieved by removing dependency on a single controller inst
 
 If an API deployment request is received by **Gateway Controller Replica 01**, that replica stores the deployment state in the shared database. **Gateway Controller Replica 02** can then read the same deployment state from the database and synchronize it with the Gateway Runtime replicas connected to it.
 
-![High-availability behavior](../../../assets/img/api-gateway/high-availability-deployment-example.png)
+![High-availability behavior](../../../assets/img/api-gateway/high-availability-deployment-example.svg)
 
 If one Gateway Controller replica becomes unavailable, another replica can continue to process deployment requests and synchronize runtime configuration based on the state stored in the database.
 
@@ -141,14 +141,14 @@ gateway:
 !!! note
     It is strongly recommended to use the same version tag for both the controller and runtime components to ensure compatibility and avoid unexpected behavior.
 
-!!! note "WSO2 Subscription Users"
-    If you have a WSO2 subscription, use image tags that include the **U2 update version (4th digit)**, for example `1.1.0.1`, instead of the base release `1.1.0`.
+!!! note "Choreo Subscription Users"
+    If you have a Choreo subscription, use image tags that include the **U2 update version (4th digit)**, for example `1.1.0.1`, instead of the base release `1.1.0`.
 
-    The 4th digit represents **patch-level (U2) updates**, which include the latest fixes and security updates delivered through the WSO2 private registry. See [WSO2 Subscription Users](#wso2-subscription-users) below for registry configuration.
+    The 4th digit represents **patch-level (U2) updates**, which include the latest fixes and security updates delivered through the Choreo private registry. See [Choreo Subscription Users](#wso2-subscription-users) below for registry configuration.
 
-### WSO2 Subscription Users
+### Choreo Subscription Users { #wso2-subscription-users }
 
-If you have a WSO2 Subscription, images are pulled from the WSO2 private registry (`registry.wso2.com`) instead of the public GHCR registry. A single Helm field activates this mode end-to-end.
+If you have a Choreo Subscription, images are pulled from the Choreo private registry (`registry.wso2.com`) instead of the public GHCR registry. A single Helm field activates this mode end-to-end.
 
 **Step 1 — Create the image pull secret**
 
