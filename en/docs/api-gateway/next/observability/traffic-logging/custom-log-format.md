@@ -1,13 +1,13 @@
 ---
 title: "Custom traffic log format"
-description: "Write each API Platform Gateway traffic log line in your own JSON layout with a template, choosing the fields, their names, their order and their units."
+description: "Write each API Gateway traffic log line in your own JSON layout with a template, choosing the fields, their names, their order and their units."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/traffic-logging/custom-log-format/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/traffic-logging/custom-log-format.md
 tags:
   - api-gateway
   - observability
   - logging
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-18
 content_type: "reference"
 ---

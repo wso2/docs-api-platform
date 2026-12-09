@@ -1,13 +1,13 @@
 ---
 title: "Configure Traffic Logging"
-description: "Choose what API Platform Gateway traffic log lines include, mask headers, exclude fields, skip paths, add custom properties, and set it all through Helm."
+description: "Choose what API Gateway traffic log lines include, mask headers, exclude fields, skip paths, add custom properties, and set it all through Helm."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/traffic-logging/configuration/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/traffic-logging/configuration.md
 tags:
   - api-gateway
   - observability
   - logging
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-18
 content_type: "reference"
 ---

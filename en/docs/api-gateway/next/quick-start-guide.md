@@ -1,13 +1,13 @@
 ---
-title: "API Platform Gateway Quick Start Guide"
-description: "Run API Platform Gateway with Docker Compose, deploy your first REST API configuration, and invoke it through the gateway in minutes."
+title: "API Gateway Quick Start Guide"
+description: "Run API Gateway with Docker Compose, deploy your first REST API configuration, and invoke it through the gateway in minutes."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/quick-start-guide/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/quick-start-guide.md
 tags:
   - api-gateway
   - quickstart
   - docker
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-05
 content_type: "quickstart"
 ---
