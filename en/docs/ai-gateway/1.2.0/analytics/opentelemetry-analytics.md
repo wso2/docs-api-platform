@@ -1,6 +1,6 @@
 ---
 title: "OpenTelemetry analytics"
-description: "Export API Platform AI Gateway analytics events as OpenTelemetry Protocol (OTLP) log records to an OpenTelemetry Collector or any OTLP-compatible backend."
+description: "Export AI Gateway analytics events as OpenTelemetry Protocol (OTLP) log records to an OpenTelemetry Collector or any OTLP-compatible backend."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/analytics/opentelemetry-analytics/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/analytics/opentelemetry-analytics.md
 tags:
@@ -11,7 +11,7 @@ tags:
   - observability
   - spend
   - cost-tracking
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-09-16
 content_type: "how-to"
 ---

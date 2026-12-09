@@ -7,7 +7,7 @@ tags:
   - ai-gateway
   - installation
   - deployment
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-17
 content_type: "how-to"
 ---
@@ -18,7 +18,7 @@ You can run the AI Gateway on your own machine, on a virtual machine, in Docker,
 
 This page installs a gateway and starts it, and nothing else. For a walkthrough that also deploys an LLM provider and an LLM proxy and routes a request through them, see the [quick start guide](../quick-start-guide.md).
 
-The commands below use version `1.2.0`. Substitute the API Platform AI Gateway release version you want to run in the download URL, the archive name, and the directory name. The PowerShell commands require PowerShell 7.3 or later.
+The commands below use version `1.2.0`. Substitute the AI Gateway release version you want to run in the download URL, the archive name, and the directory name. The PowerShell commands require PowerShell 7.3 or later.
 
 ## Install and start the gateway
 
@@ -169,7 +169,7 @@ Select the context you're installing in, then follow the steps in that tab.
     Two things differ from a local install:
 
     - **Reachability.** Clients reach the gateway over the VM's network address rather than `localhost`, so open the router's listener ports on the VM and any firewall in front of it. For the ports involved, see [Default ports](../reference/default-ports.md).
-    - **Control plane registration.** If the gateway reports to AI Workspace, add `APIP_GW_CONTROLLER_CONTROLPLANE_HOST` and `APIP_GW_CONTROLLER_CONTROLPLANE_TOKEN` to `api-platform.env` before Step 4. Both default to empty, which runs the gateway standalone. See [Delivering environment values](configuration.md#delivering-environment-values) for how the file is loaded, and [Connect the gateway to AI Workspace](../ai-workspace/connect-the-gateway.md) for obtaining the token.
+    - **Control plane registration.** If the gateway reports to AI & Agent Control Plane, add `APIP_GW_CONTROLLER_CONTROLPLANE_HOST` and `APIP_GW_CONTROLLER_CONTROLPLANE_TOKEN` to `api-platform.env` before Step 4. Both default to empty, which runs the gateway standalone. See [Delivering environment values](configuration.md#delivering-environment-values) for how the file is loaded, and [Connect the gateway to AI & Agent Control Plane](../ai-workspace/connect-the-gateway.md) for obtaining the token.
 
 === "Docker"
 
@@ -243,7 +243,7 @@ Select the context you're installing in, then follow the steps in that tab.
 
     Beyond a local evaluation, two things apply:
 
-    - **Control plane registration.** Add the two `APIP_GW_CONTROLLER_CONTROLPLANE_*` variables to `api-platform.env` if the gateway reports to AI Workspace. See [Connect the gateway to AI Workspace](../ai-workspace/connect-the-gateway.md).
+    - **Control plane registration.** Add the two `APIP_GW_CONTROLLER_CONTROLPLANE_*` variables to `api-platform.env` if the gateway reports to AI & Agent Control Plane. See [Connect the gateway to AI & Agent Control Plane](../ai-workspace/connect-the-gateway.md).
     - **Persistence and secrets.** The setup script generates the at-rest encryption key, the listener certificate, and the admin credentials once. Keep them with the deployment rather than regenerating them, and see [Gateway configuration and environment interpolation](configuration.md) for how the gateway reads them.
 
 === "Kubernetes"
@@ -286,4 +286,4 @@ The setup script (`setup.sh`, or `setup.ps1` on Windows) writes `api-platform.en
 - Connect an upstream LLM service: [Create and configure an LLM provider](../gateway-artifacts/llm-provider/create-and-configure-an-llm-provider.md)
 - Expose that provider to applications: [Create and configure an LLM proxy](../gateway-artifacts/llm-proxy.md)
 - Expose an MCP server through the gateway: [MCP proxy](../gateway-artifacts/mcp-proxy.md)
-- Govern this gateway from the control plane: [Connect the gateway to AI Workspace](../ai-workspace/connect-the-gateway.md)
+- Govern this gateway from the control plane: [Connect the gateway to AI & Agent Control Plane](../ai-workspace/connect-the-gateway.md)

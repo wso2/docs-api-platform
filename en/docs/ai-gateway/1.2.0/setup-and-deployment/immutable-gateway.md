@@ -1,25 +1,25 @@
 ---
 title: "Immutable Gateway"
-description: "Run API Platform AI Gateway in immutable mode, loading LLM and MCP configurations from files at startup for GitOps workflows."
+description: "Run AI Gateway in immutable mode, loading LLM and MCP configurations from files at startup for GitOps workflows."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/immutable-gateway/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/immutable-gateway.md
 tags:
   - ai-gateway
   - deployment
   - gitops
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-17
 content_type: "how-to"
 ---
 
 # Immutable Gateway
 
-This guide explains how to run the API Platform Gateway in **immutable mode**, where API configurations are loaded from files at startup instead of being managed through the REST API.
+This guide explains how to run the API Gateway in **immutable mode**, where API configurations are loaded from files at startup instead of being managed through the REST API.
 
-Immutable Gateway is the latest evolution of the WSO2 Micro Gateway experience.  
-If you are coming from WSO2 Micro Gateway `3.2.x`, treat this as the successor track with enhanced API Platform integration, cloud-native deployment patterns, and improved artifact management workflows.
+Immutable Gateway is the latest evolution of the Choreo Micro Gateway experience.  
+If you are coming from Choreo Micro Gateway `3.2.x`, treat this as the successor track with enhanced API Management integration, cloud-native deployment patterns, and improved artifact management workflows.
 
-- Previous generation (reference): [WSO2 Micro Gateway 3.2.x docs](https://mg.docs.wso2.com/en/latest/)
+- Previous generation (reference): [Choreo Micro Gateway 3.2.x docs](https://mg.docs.wso2.com/en/latest/)
 - Current generation: Immutable Gateway V4.0.0 (this documentation set)
 
 ## Overview

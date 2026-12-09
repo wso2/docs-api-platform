@@ -1,6 +1,6 @@
 ---
 title: "Deploy on OpenShift in Standalone Mode"
-description: "Install AI Gateway on Red Hat OpenShift with the gateway Helm chart, expose LLM and MCP traffic through OpenShift Routes, and connect it to AI Workspace."
+description: "Install AI Gateway on Red Hat OpenShift with the gateway Helm chart, expose LLM and MCP traffic through OpenShift Routes, and connect it to AI & Agent Control Plane."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/openshift/openshift-standalone/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/openshift/openshift-standalone.md
 tags:
@@ -9,14 +9,14 @@ tags:
   - kubernetes
   - deployment
   - helm
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-24
 content_type: "how-to"
 ---
 
 # Deploy AI Gateway on OpenShift in standalone mode
 
-This guide explains how to run API Platform AI Gateway on Red Hat OpenShift with the gateway Helm chart only, without the Gateway Operator. The AI Gateway runs the same gateway chart and images as API Platform Gateway, so the deployment steps are the same; the AI-specific steps are in [Step 8](#step-8) and [AI traffic on OpenShift](#ai-traffic). It's intended for platform engineers who deploy and operate the gateway.
+This guide explains how to run AI Gateway on Red Hat OpenShift with the gateway Helm chart only, without the Gateway Operator. The AI Gateway runs the same gateway chart and images as API Gateway, so the deployment steps are the same; the AI-specific steps are in [Step 8](#step-8) and [AI traffic on OpenShift](#ai-traffic). It's intended for platform engineers who deploy and operate the gateway.
 
 Gateway artifacts can be deployed on OpenShift using the same Helm charts, Docker images, and configuration model as standard Kubernetes deployments. By default, OpenShift may assign a random UID to the container process within the project's permitted range. Containers typically run with GID 0 (the root group), allowing applications to access files and directories with appropriate group permissions without requiring root privileges. When deploying gateway artifacts, ensure that the pod and container security contexts configured through the Helm chart values are compatible with the Security Context Constraints (SCCs) enforced by your OpenShift cluster. Review the [Security context](#security-context) section for configuration guidance.
 
@@ -27,7 +27,7 @@ For more information about OpenShift container security and file permissions, se
 Make sure you have the following before you deploy:
 
 - **Gateway chart 1.2.4 or later:** earlier charts have no OpenShift values or management API Route, and ignore those settings without an error.
-- **Gateway images at update level 1.2.0.19 or later:** these images make their writable directories usable by the root group, which OpenShift needs. The public `1.2.0` images, which the chart uses by default, can't create the gateway runtime's sockets under the default `restricted-v2` SCC. You set the images in [Step 6](#step-6). Update levels are available with a WSO2 subscription.
+- **Gateway images at update level 1.2.0.19 or later:** these images make their writable directories usable by the root group, which OpenShift needs. The public `1.2.0` images, which the chart uses by default, can't create the gateway runtime's sockets under the default `restricted-v2` SCC. You set the images in [Step 6](#step-6). Update levels are available with a Choreo subscription.
 - **An at-rest encryption key Secret:** the chart refuses to install without it. You create it in [Step 5](#step-5).
 - **cert-manager, or your own TLS Secret:** the chart uses it for the gateway's HTTPS listener certificate.
 - **A StorageClass:** the gateway controller stores its state in a PersistentVolumeClaim (PVC). Either the cluster has a default StorageClass, or you set one explicitly.
@@ -181,7 +181,7 @@ The gateway controller encrypts sensitive data at rest with an AES-256 key. The 
     **Gateway images:** set the update-level images from [Step 4](#step-4).
 
     !!! note "Use update level 1.2.0.19 or later"
-        With a WSO2 subscription, create the registry pull Secret as described in [WSO2 Subscription Users](../../../../api-gateway/1.2.0/deployment/high-availability-production-deployment.md#wso2-subscription-users), and set it in `wso2.subscription.imagePullSecret`. The chart then pulls from `registry.wso2.com/wso2-api-platform/`, but it keeps the default `1.2.0` tags, so set the update-level tags too:
+        With a Choreo subscription, create the registry pull Secret as described in [Choreo Subscription Users](../../../../api-gateway/1.2.0/deployment/high-availability-production-deployment.md#wso2-subscription-users), and set it in `wso2.subscription.imagePullSecret`. The chart then pulls from `registry.wso2.com/wso2-api-platform/`, but it keeps the default `1.2.0` tags, so set the update-level tags too:
 
         ```yaml
         wso2:
@@ -722,11 +722,11 @@ oc create configmap llm-model-prices \
 
 Then set `gateway.gatewayRuntime.policies.llmPricing.configMapName: llm-model-prices` in your values, as that page shows.
 
-#### Connect to AI Workspace { #connect-to-ai-workspace }
+#### Connect to AI & Agent Control Plane { #connect-to-ai-workspace }
 
-To govern the gateway from AI Workspace, follow [Connect to AI Workspace](../production-deployment/control-plane-connection.md), with these OpenShift details:
+To govern the gateway from AI & Agent Control Plane, follow [Connect to AI & Agent Control Plane](../production-deployment/control-plane-connection.md), with these OpenShift details:
 
-- **The control plane address.** When AI Workspace runs on OpenShift, its Platform API is exposed through a Route on port 443, created by the `ai-workspace` chart 1.0.1 or later when `platform-api.openshift.enabled` is `true`. See [Deploy AI Workspace on OpenShift](../../../../ai-workspace/1.0.0/production/openshift.md). Use that Route's host in `gateway.controller.controlPlane.host`, as `<PLATFORM_API_ROUTE_HOST>:443`. Find it with:
+- **The control plane address.** When AI & Agent Control Plane runs on OpenShift, its Platform API is exposed through a Route on port 443, created by the `ai-workspace` chart 1.0.1 or later when `platform-api.openshift.enabled` is `true`. See [Deploy AI & Agent Control Plane on OpenShift](../../../../ai-workspace/1.0.0/production/openshift.md). Use that Route's host in `gateway.controller.controlPlane.host`, as `<PLATFORM_API_ROUTE_HOST>:443`. Find it with:
 
     ```bash
     oc get route -n <AI_WORKSPACE_PROJECT> \
@@ -735,7 +735,7 @@ To govern the gateway from AI Workspace, follow [Connect to AI Workspace](../pro
 
     A gateway in the same cluster can use the Platform API's Service instead, as `<release>-platform-api.<AI_WORKSPACE_PROJECT>.svc:9243`, if no NetworkPolicy blocks the traffic between the two projects.
 
-- **Certificate trust.** The Platform API Route uses `passthrough` termination by default, so the gateway sees the Platform API's own certificate. That certificate must chain to a CA the gateway trusts, as [Connect to AI Workspace](../production-deployment/control-plane-connection.md) explains. Leave `insecure_skip_verify` at `false`.
+- **Certificate trust.** The Platform API Route uses `passthrough` termination by default, so the gateway sees the Platform API's own certificate. That certificate must chain to a CA the gateway trusts, as [Connect to AI & Agent Control Plane](../production-deployment/control-plane-connection.md) explains. Leave `insecure_skip_verify` at `false`.
 
 - **The registration token.** Store it in a Secret in the gateway's project, with `oc` in place of `kubectl`:
 
@@ -911,5 +911,5 @@ oc get events -n <PROJECT-NAME> --field-selector reason=FailedCreate
 - [Deploy on OpenShift with the Gateway Operator](gateway-operator.md)
 - [Security hardening](../production-deployment/security-hardening.md)
 - [Tune the gateway for AI traffic](../production-deployment/ai-workload-tuning.md)
-- [Connect to AI Workspace](../production-deployment/control-plane-connection.md)
+- [Connect to AI & Agent Control Plane](../production-deployment/control-plane-connection.md)
 - [Building the gateway with custom policies](../../../../api-gateway/1.2.0/policies/custom-policies/building-gateway-with-custom-policies.md)

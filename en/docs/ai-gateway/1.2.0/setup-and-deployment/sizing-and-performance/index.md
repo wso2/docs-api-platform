@@ -1,5 +1,5 @@
 ---
-title: "API Platform AI Gateway Performance"
+title: "AI Gateway Performance"
 description: "AI Gateway performance test methodology, deployment architecture, metrics, and benchmark results for two-CPU and four-CPU runtimes."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/sizing-and-performance/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/sizing-and-performance.md
@@ -8,14 +8,14 @@ tags:
   - performance
   - benchmarks
   - guardrails
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-17
 content_type: "overview"
 ---
 
-# API Platform AI Gateway Performance
+# AI Gateway Performance
 
-The performance of the WSO2 API Platform AI Gateway was evaluated using the following APIs, all of which invoke a simple Netty HTTP Echo Service as the backend. The Netty-based backend echoes each request after a configurable delay and with a configurable response size, simulating an LLM provider invocation.
+The performance of the Choreo AI Gateway was evaluated using the following APIs, all of which invoke a simple Netty HTTP Echo Service as the backend. The Netty-based backend echoes each request after a configurable delay and with a configurable response size, simulating an LLM provider invocation.
 
 - **AI API Auth No Guardrails**: AI API invocation through the AI Gateway with API key authentication enabled and no guardrails applied.
 - **AI API PII Masking**: AI API invocation through the AI Gateway with API key authentication and PII masking enabled for both requests and responses.
@@ -34,14 +34,14 @@ The following key metrics were used to evaluate AI Gateway performance:
 
 The diagram below shows the deployment architecture used for the performance tests documented here.
 
-![Performance test topology with a JMeter client and servers, a Netty HTTP backend, and AI Gateway on separate EC2 instances](../../../../assets/img/ai-gateway/performance/deployment-used-for-test.png){ width="900" }
+![Performance test topology with a JMeter client and servers, a Netty HTTP backend, and AI Gateway on separate EC2 instances](../../../../assets/img/ai-gateway/performance/deployment-used-for-test.svg){ width="900" }
 
 | Component                    | EC2 Instance Type | vCPU | Memory (GiB) |
 | ---------------------------- | ----------------- | :--: | :----------: |
 | Apache JMeter Client         | `c5.2xlarge`      |   8  |      16      |
 | Apache JMeter Servers        | `c5.2xlarge`      |   8  |      16      |
 | Netty HTTP Backend           | `c5.2xlarge`      |   8  |      16      |
-| WSO2 API Platform AI Gateway | `c5.4xlarge`      |  16  |      32      |
+| Choreo AI Gateway | `c5.4xlarge`      |  16  |      32      |
 
 - The operating system is Amazon Linux 2023.11.
 - Java version is Temurin JDK 21.

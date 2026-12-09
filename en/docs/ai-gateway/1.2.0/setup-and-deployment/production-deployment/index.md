@@ -1,6 +1,6 @@
 ---
 title: "Production Deployment Overview"
-description: "Plan a high-availability production deployment of API Platform AI Gateway on Kubernetes with Helm, an external database, and replicated workloads."
+description: "Plan a high-availability production deployment of AI Gateway on Kubernetes with Helm, an external database, and replicated workloads."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/production-deployment/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/production-deployment.md
 tags:
@@ -9,14 +9,14 @@ tags:
   - deployment
   - kubernetes
   - high-availability
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-17
 content_type: "concept"
 ---
 
 # Production deployment overview
 
-This section is for platform engineers and site reliability engineers who run API Platform AI Gateway 1.2.0 for an organization. It covers a highly available Helm deployment on Kubernetes:
+This section is for platform engineers and site reliability engineers who run AI Gateway 1.2.0 for an organization. It covers a highly available Helm deployment on Kubernetes:
 
 - Hardened security.
 - An external database shared by every controller replica.
@@ -38,7 +38,7 @@ A production AI Gateway deployment has three parts.
 | Gateway Runtime | Envoy plus the policy engine in one container. Routes traffic to LLM providers and MCP servers, and enforces guardrails, rate limits, and other policies. | Your cluster |
 | Database | The shared source of truth for artifacts, deployment state, and encrypted secrets across all controller replicas. | Managed service or your cluster |
 
-The gateway serves traffic on its own. Connecting it to [AI Workspace](../../../../ai-workspace/1.0.0/overview.md) adds central governance across every gateway you run, and is covered in [Connect to AI Workspace](./control-plane-connection.md).
+The gateway serves traffic on its own. Connecting it to [AI & Agent Control Plane](../../../../ai-workspace/1.0.0/overview.md) adds central governance across every gateway you run, and is covered in [Connect to AI & Agent Control Plane](./control-plane-connection.md).
 
 ## Cluster topology
 
@@ -55,7 +55,7 @@ This separation means no single-node failure takes down the gateway, autoscaling
 
 High availability comes from running several Gateway Controller replicas and several Gateway Runtime replicas, with the database as the shared state between controllers:
 
-![Gateway controller replicas sharing a database and distributing configuration to gateway runtime replicas](../../../../assets/img/api-platform-gateway/gateway/high-availability-architecture.png)
+![Gateway controller replicas sharing a database and distributing configuration to gateway runtime replicas](../../../../assets/img/api-platform-gateway/gateway/high-availability-architecture.svg)
 
 When you deploy an LLM provider, an LLM proxy, or an MCP proxy, one controller replica receives the request, validates the artifact, and writes it to the shared database. The other controller replicas read that state back and generate the runtime configuration for the Gateway Runtime instances connected to them. Each runtime then applies the configuration and starts serving the artifact.
 
@@ -65,7 +65,7 @@ Gateway Runtime replicas never read the database directly. They receive configur
 
 The following diagram shows a deployment request reaching one controller replica while a second replica serves its own runtime replicas from the same shared database:
 
-![Deployment request reaching one controller replica while a second replica serves its own runtime replicas from the same database](../../../../assets/img/api-gateway/high-availability-deployment-example.png)
+![Deployment request reaching one controller replica while a second replica serves its own runtime replicas from the same database](../../../../assets/img/api-gateway/high-availability-deployment-example.svg)
 
 If one controller replica becomes unavailable, another replica keeps accepting deployment requests and keeps synchronizing configuration from the state already in the database. If one runtime replica becomes unavailable, the remaining replicas keep serving LLM and MCP traffic.
 
@@ -126,12 +126,12 @@ gateway:
 !!! note
     Use the same tag for both components. Mixed versions between the controller and the runtime aren't supported. Keep the major version of the image tags aligned with the major version of the Helm chart.
 
-!!! note "WSO2 subscription users"
-    With a WSO2 subscription, use image tags that carry the U2 update version as a fourth digit, such as `1.2.0.1`, instead of the base `1.2.0` release. The fourth digit carries patch-level updates delivered through the WSO2 private registry.
+!!! note "Choreo subscription users"
+    With a Choreo subscription, use image tags that carry the U2 update version as a fourth digit, such as `1.2.0.1`, instead of the base `1.2.0` release. The fourth digit carries patch-level updates delivered through the Choreo private registry.
 
-### Pull images from the WSO2 private registry
+### Pull images from the Choreo private registry
 
-With a WSO2 subscription, images come from `registry.wso2.com` instead of the public GHCR registry. One chart field switches this on end to end.
+With a Choreo subscription, images come from `registry.wso2.com` instead of the public GHCR registry. One chart field switches this on end to end.
 
 Create an image pull Secret in the namespace you install into. Replace `<namespace>` and `<wso2-email>` with your values, then enter your password or token at the prompt:
 
@@ -175,4 +175,4 @@ Work through these pages in order:
 3. [Resources and scaling](./resources-and-scaling.md) — limits, anti-affinity, autoscaling, and disruption budgets
 4. [Tune the gateway for AI traffic](./ai-workload-tuning.md) — streaming, large payloads, guardrails, and cost tracking
 5. [Deploy and verify](./deploy-and-verify.md) — install the chart and route a live LLM request through it
-6. [Connect to AI Workspace](./control-plane-connection.md) — central governance across gateways *(optional)*
+6. [Connect to AI & Agent Control Plane](./control-plane-connection.md) — central governance across gateways *(optional)*
