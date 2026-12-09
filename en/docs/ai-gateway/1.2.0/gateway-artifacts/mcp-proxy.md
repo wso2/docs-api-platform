@@ -7,7 +7,7 @@ tags:
   - ai-gateway
   - mcp
   - mcp-proxy
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-20
 content_type: "how-to"
 ---
@@ -75,9 +75,9 @@ To test MCP traffic routing through the gateway, add the following URL to your M
 http://localhost:8080/everything/mcp
 ```
 
-## View the MCP proxy in AI Workspace
+## View the MCP proxy in AI & Agent Control Plane
 
-The gateway syncs the artifacts you deploy on it up to [AI Workspace](../../../ai-workspace/1.0.0/overview.md), the control plane for AI traffic across your organization. The `everything-mcp-v1.0` proxy you deployed above appears there without being re-declared, in the `default` project named in its `project-id` annotation. See [Manage Gateway-deployed AI artifacts in AI Workspace](../../../ai-workspace/1.0.0/sync-gateway-created-artifacts.md).
+The gateway syncs the artifacts you deploy on it up to [AI & Agent Control Plane](../../../ai-workspace/1.0.0/overview.md), the control plane for AI traffic across your organization. The `everything-mcp-v1.0` proxy you deployed above appears there without being re-declared, in the `default` project named in its `project-id` annotation. See [Manage Gateway-deployed AI artifacts in AI & Agent Control Plane](../../../ai-workspace/1.0.0/sync-gateway-created-artifacts.md).
 
 ## Policies
 
@@ -86,7 +86,7 @@ The policies that authenticate callers, authorize individual tools, restrict and
 ## Next steps
 
 - Stop the sample MCP backend when you're done with it: `docker stop everything` and `docker rm everything`.
-- Govern this proxy alongside every other AI artifact you run: [AI Workspace overview](../../../ai-workspace/1.0.0/overview.md)
+- Govern this proxy alongside every other AI artifact you run: [AI & Agent Control Plane overview](../../../ai-workspace/1.0.0/overview.md)
 
 ## Related guides
 

@@ -8,7 +8,7 @@ tags:
   - llm-provider
   - mistralai
   - llm
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-18
 content_type: "how-to"
 ---

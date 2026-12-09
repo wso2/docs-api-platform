@@ -1,18 +1,18 @@
 ---
-title: "API Platform AI Gateway"
-description: "Overview of API Platform AI Gateway for managing LLM and MCP traffic, covering key concepts, architecture, and quick start links."
+title: "AI Gateway"
+description: "Overview of AI Gateway for managing LLM and MCP traffic, covering key concepts, architecture, and quick start links."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0.md
 tags:
   - ai-gateway
   - llm
   - mcp
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-11
 content_type: "overview"
 ---
 
-# API Platform AI Gateway
+# AI Gateway
 
 A gateway for managing and securing AI traffic, including Large Language Model (LLM) APIs and Model Context Protocol (MCP) servers.
 

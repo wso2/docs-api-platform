@@ -1,6 +1,6 @@
 ---
 title: "Deploy and Verify"
-description: "Install the API Platform AI Gateway Helm chart, confirm the controller and runtime are healthy, route a live LLM request, and run upgrades and rollbacks."
+description: "Install the AI Gateway Helm chart, confirm the controller and runtime are healthy, route a live LLM request, and run upgrades and rollbacks."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/production-deployment/deploy-and-verify/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/production-deployment/deploy-and-verify.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - production
   - helm
   - kubernetes
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---
@@ -282,4 +282,4 @@ helm rollback ai-gateway --namespace ai-gateway
 
 ---
 
-[← Tune the gateway for AI traffic](./ai-workload-tuning.md) &nbsp;|&nbsp; [Connect to AI Workspace →](./control-plane-connection.md)
+[← Tune the gateway for AI traffic](./ai-workload-tuning.md) &nbsp;|&nbsp; [Connect to AI & Agent Control Plane →](./control-plane-connection.md)

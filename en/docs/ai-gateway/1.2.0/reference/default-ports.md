@@ -8,7 +8,7 @@ tags:
   - reference
   - ports
   - endpoints
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-12
 content_type: "reference"
 ---

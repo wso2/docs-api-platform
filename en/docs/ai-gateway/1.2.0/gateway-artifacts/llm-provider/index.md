@@ -7,7 +7,7 @@ tags:
   - ai-gateway
   - llm-provider
   - llm
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-17
 content_type: "concept"
 ---
@@ -43,7 +43,7 @@ This section contains the following pages:
 | [Anthropic](supported-providers/anthropic.md) | Connect the AI Gateway to the Anthropic Messages API: the upstream URL, x-api-key authentication, and the endpoint the provider exposes. |
 | [Gemini](supported-providers/gemini.md) | Connect the AI Gateway to the Gemini API: the values Google supplies, what the gemini template extracts, and OpenAI-format compatibility. |
 | [MistralAI](supported-providers/mistralai.md) | Connect the AI Gateway to the Mistral AI API: the values Mistral AI supplies, what the mistralai template extracts, and OpenAI-format compatibility. |
-| [AWS Bedrock](supported-providers/aws-bedrock.md) | Connect API Platform AI Gateway to AWS Bedrock using a bearer API key or AWS Signature Version 4 authentication, then invoke a model through the gateway. |
+| [AWS Bedrock](supported-providers/aws-bedrock.md) | Connect AI Gateway to AWS Bedrock using a bearer API key or AWS Signature Version 4 authentication, then invoke a model through the gateway. |
 | [Azure AI Foundry](supported-providers/azure-ai-foundry.md) | Connect the AI Gateway to Azure AI Foundry: the values your Foundry resource supplies, and what the azureai-foundry template extracts from responses. |
 | [Custom provider](supported-providers/custom-provider.md) | Connect the AI Gateway to an LLM service with no shipped template: define an LlmProviderTemplate of your own, deploy it, and create a provider that uses it. |
 

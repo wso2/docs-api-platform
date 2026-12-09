@@ -7,7 +7,7 @@ tags:
   - ai-gateway
   - reference
   - management-api
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-17
 content_type: "reference"
 ---
@@ -23,13 +23,13 @@ Every call authenticates against the management API. For how that authentication
 | Page | What it covers |
 |------|----------------|
 | [Overview](management-api/index.md) | Overview of the AI Gateway Controller REST API for managing LLM providers, LLM proxies, MCP proxies, certificates, and secrets. |
-| [LLM provider template management](management-api/llm-provider-template-management.md) | REST API reference for creating, listing, updating, and deleting LLM provider templates in API Platform Gateway. |
-| [LLM provider management](management-api/llm-provider-management.md) | REST API reference for creating, listing, updating, and deleting LLM provider configurations and API keys in API Platform Gateway. |
-| [LLM proxy management](management-api/llm-proxy-management.md) | REST API reference for creating, listing, updating, and deleting LLM proxy configurations and API keys in API Platform Gateway. |
-| [MCP proxy management](management-api/mcp-proxy-management.md) | REST API reference for creating, listing, updating, and deleting MCP proxy configurations in API Platform Gateway. |
-| [Certificate management](management-api/certificate-management.md) | REST API reference for managing custom TLS certificates in API Platform Gateway: list, upload, delete, and reload certificates dynamically. |
-| [Secrets management](management-api/secrets-management.md) | REST API reference for creating, listing, retrieving, updating, and deleting secrets in API Platform Gateway. |
-| [Schemas](management-api/schemas.md) | JSON schema definitions for all API Platform Gateway Controller management API request and response objects. |
+| [LLM provider template management](management-api/llm-provider-template-management.md) | REST API reference for creating, listing, updating, and deleting LLM provider templates in API Gateway. |
+| [LLM provider management](management-api/llm-provider-management.md) | REST API reference for creating, listing, updating, and deleting LLM provider configurations and API keys in API Gateway. |
+| [LLM proxy management](management-api/llm-proxy-management.md) | REST API reference for creating, listing, updating, and deleting LLM proxy configurations and API keys in API Gateway. |
+| [MCP proxy management](management-api/mcp-proxy-management.md) | REST API reference for creating, listing, updating, and deleting MCP proxy configurations in API Gateway. |
+| [Certificate management](management-api/certificate-management.md) | REST API reference for managing custom TLS certificates in API Gateway: list, upload, delete, and reload certificates dynamically. |
+| [Secrets management](management-api/secrets-management.md) | REST API reference for creating, listing, retrieving, updating, and deleting secrets in API Gateway. |
+| [Schemas](management-api/schemas.md) | JSON schema definitions for all API Gateway Controller management API request and response objects. |
 
 ## Ports
 

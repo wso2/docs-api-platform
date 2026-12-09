@@ -7,7 +7,7 @@ tags:
   - ai-gateway
   - deployment
   - configuration
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-17
 content_type: "concept"
 ---
@@ -25,10 +25,10 @@ Choose the environment you want to run in. For a first install on your own machi
 | Page | What it covers |
 |------|----------------|
 | [Install the gateway](install-the-gateway.md) | Choose where to run the AI Gateway — local machine, virtual machine, Docker, or Kubernetes — and see what each context adds to the base installation. |
-| [Kubernetes deployment modes](kubernetes/index.md) | Choose between standalone and operator-managed Kubernetes deployment modes for API Platform AI Gateway. |
-| [Kubernetes standalone mode](kubernetes/kubernetes-standalone.md) | Install and manage API Platform AI Gateway on Kubernetes using the standalone Helm chart without the Gateway Operator. |
-| [Kubernetes operator mode](kubernetes/gateway-operator.md) | Deploy API Platform AI Gateway on Kubernetes using the Gateway Operator with platform CRDs or the Kubernetes Gateway API. |
-| [Immutable gateway](immutable-gateway.md) | Run API Platform AI Gateway in immutable mode, loading LLM and MCP configurations from files at startup for GitOps workflows. |
+| [Kubernetes deployment modes](kubernetes/index.md) | Choose between standalone and operator-managed Kubernetes deployment modes for AI Gateway. |
+| [Kubernetes standalone mode](kubernetes/kubernetes-standalone.md) | Install and manage AI Gateway on Kubernetes using the standalone Helm chart without the Gateway Operator. |
+| [Kubernetes operator mode](kubernetes/gateway-operator.md) | Deploy AI Gateway on Kubernetes using the Gateway Operator with platform CRDs or the Kubernetes Gateway API. |
+| [Immutable gateway](immutable-gateway.md) | Run AI Gateway in immutable mode, loading LLM and MCP configurations from files at startup for GitOps workflows. |
 
 ## Configure the gateway
 
@@ -36,8 +36,8 @@ Set the gateway's own configuration and give it a database to persist against.
 
 | Page | What it covers |
 |------|----------------|
-| [Gateway configuration and environment interpolation](configuration.md) | How the API Platform Gateway loads its `config.toml`, injects environment values through interpolation tokens, and bootstraps required keys and certificates. |
-| [Set up the database](database-setup.md) | Create the database and apply the Gateway Controller schema for PostgreSQL or SQL Server before starting the API Platform AI Gateway. |
+| [Gateway configuration and environment interpolation](configuration.md) | How the API Gateway loads its `config.toml`, injects environment values through interpolation tokens, and bootstraps required keys and certificates. |
+| [Set up the database](database-setup.md) | Create the database and apply the Gateway Controller schema for PostgreSQL or SQL Server before starting the AI Gateway. |
 
 ## Secure the gateway
 
@@ -55,13 +55,13 @@ These pages plan a high-availability deployment and size it against published be
 
 | Page | What it covers |
 |------|----------------|
-| [Production deployment overview](production-deployment/index.md) | Plan a high-availability production deployment of API Platform AI Gateway on Kubernetes with Helm, an external database, and replicated workloads. |
-| [Security hardening](production-deployment/security-hardening.md) | Harden API Platform AI Gateway before production: AES-256 at-rest encryption keys, TLS for the listener and upstreams, and management API authentication. |
+| [Production deployment overview](production-deployment/index.md) | Plan a high-availability production deployment of AI Gateway on Kubernetes with Helm, an external database, and replicated workloads. |
+| [Security hardening](production-deployment/security-hardening.md) | Harden AI Gateway before production: AES-256 at-rest encryption keys, TLS for the listener and upstreams, and management API authentication. |
 | [Database configuration](production-deployment/database-configuration.md) | Point AI Gateway controller replicas at a shared PostgreSQL or SQL Server database, inject the password from a Secret, and tune the connection pool. |
 | [Resources and scaling](production-deployment/resources-and-scaling.md) | Size CPU and memory for the AI Gateway controller and runtime, spread replicas with anti-affinity, and configure autoscaling and pod disruption budgets. |
-| [Tune the gateway for AI traffic](production-deployment/ai-workload-tuning.md) | Tune API Platform AI Gateway for LLM and MCP traffic: streaming timeouts, body buffers, guardrail limits, cost pricing data, and semantic cache backing. |
-| [Deploy and verify](production-deployment/deploy-and-verify.md) | Install the API Platform AI Gateway Helm chart, confirm the controller and runtime are healthy, route a live LLM request, and run upgrades and rollbacks. |
-| [Connect to AI Workspace](production-deployment/control-plane-connection.md) | Register a production AI Gateway with AI Workspace: the registration token as a Kubernetes Secret, the control plane address, TLS trust, and sync behavior. |
-| [AI Gateway performance](sizing-and-performance/index.md) | Review WSO2 API Platform AI Gateway performance test methodology, deployment architecture, metrics, and benchmark results for two-CPU and four-CPU gateway runtimes. |
-| [AI Gateway runtime with two CPUs](sizing-and-performance/ai-gateway-runtime-with-two-cpus.md) | View API Platform AI Gateway performance benchmark results with a two-CPU gateway runtime, including throughput, average response time, and percentiles. |
-| [AI Gateway runtime with four CPUs](sizing-and-performance/ai-gateway-runtime-with-four-cpus.md) | View API Platform AI Gateway performance benchmark results with a four-CPU gateway runtime, including throughput, average response time, and percentiles. |
+| [Tune the gateway for AI traffic](production-deployment/ai-workload-tuning.md) | Tune AI Gateway for LLM and MCP traffic: streaming timeouts, body buffers, guardrail limits, cost pricing data, and semantic cache backing. |
+| [Deploy and verify](production-deployment/deploy-and-verify.md) | Install the AI Gateway Helm chart, confirm the controller and runtime are healthy, route a live LLM request, and run upgrades and rollbacks. |
+| [Connect to AI & Agent Control Plane](production-deployment/control-plane-connection.md) | Register a production AI Gateway with AI & Agent Control Plane: the registration token as a Kubernetes Secret, the control plane address, TLS trust, and sync behavior. |
+| [AI Gateway performance](sizing-and-performance/index.md) | Review Choreo AI Gateway performance test methodology, deployment architecture, metrics, and benchmark results for two-CPU and four-CPU gateway runtimes. |
+| [AI Gateway runtime with two CPUs](sizing-and-performance/ai-gateway-runtime-with-two-cpus.md) | View AI Gateway performance benchmark results with a two-CPU gateway runtime, including throughput, average response time, and percentiles. |
+| [AI Gateway runtime with four CPUs](sizing-and-performance/ai-gateway-runtime-with-four-cpus.md) | View AI Gateway performance benchmark results with a four-CPU gateway runtime, including throughput, average response time, and percentiles. |

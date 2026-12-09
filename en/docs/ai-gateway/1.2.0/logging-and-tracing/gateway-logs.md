@@ -1,6 +1,6 @@
 ---
 title: "Gateway logs"
-description: "Configure centralized log collection for API Platform AI Gateway using Fluent Bit, OpenSearch, and alternative logging stacks."
+description: "Configure centralized log collection for AI Gateway using Fluent Bit, OpenSearch, and alternative logging stacks."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/logging-and-tracing/gateway-logs/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/logging-and-tracing/gateway-logs.md
 tags:
@@ -10,14 +10,14 @@ tags:
   - troubleshooting
   - opensearch
   - fluent-bit
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-20
 content_type: "how-to"
 ---
 
 # Gateway logs
 
-This guide explains how to implement and configure logging for the API Platform Gateway components.
+This guide explains how to implement and configure logging for the API Gateway components.
 
 ## Overview
 

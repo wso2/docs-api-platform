@@ -1,6 +1,6 @@
 ---
 title: "Deploy on OpenShift with the Gateway Operator"
-description: "Install the API Platform Gateway Operator on Red Hat OpenShift for AI Gateway, and create gateways and APIs that you expose through OpenShift Routes."
+description: "Install the API Gateway Operator on Red Hat OpenShift for AI Gateway, and create gateways and APIs that you expose through OpenShift Routes."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/openshift/gateway-operator/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/openshift/gateway-operator.md
 tags:
@@ -10,19 +10,19 @@ tags:
   - operator
   - deployment
   - helm
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-24
 content_type: "how-to"
 ---
 
 # Deploy AI Gateway on OpenShift with the Gateway Operator
 
-This guide explains how to run the Gateway Operator on Red Hat OpenShift to create AI Gateways. It's intended for platform engineers who install the operator and create gateways with it. The gateways it creates run the same gateway chart as a standalone AI Gateway, so the AI-specific settings in [AI traffic on OpenShift](openshift-standalone.md#ai-traffic), such as Route timeouts for streaming responses and the connection to AI Workspace, apply to them too. Set them through the gateway's ConfigMap, or through the operator's `gateway.values` for every gateway.
+This guide explains how to run the Gateway Operator on Red Hat OpenShift to create AI Gateways. It's intended for platform engineers who install the operator and create gateways with it. The gateways it creates run the same gateway chart as a standalone AI Gateway, so the AI-specific settings in [AI traffic on OpenShift](openshift-standalone.md#ai-traffic), such as Route timeouts for streaming responses and the connection to AI & Agent Control Plane, apply to them too. Set them through the gateway's ConfigMap, or through the operator's `gateway.values` for every gateway.
 
 The Gateway Operator manages gateways and APIs through Kubernetes resources, and supports two resource models:
 
 - **Kubernetes Gateway API resources:** `GatewayClass`, `Gateway`, and `HTTPRoute`. The operator reconciles the `Gateway` resources whose `gatewayClassName` it manages.
-- **WSO2 API Platform custom resources:** `APIGateway` for gateways, and resources such as `RestApi`, `Mcp`, and `LlmProvider` for the APIs that run on them.
+- **Choreo API Management custom resources:** `APIGateway` for gateways, and resources such as `RestApi`, `Mcp`, and `LlmProvider` for the APIs that run on them.
 
 For either model, the operator installs the gateway Helm chart for each gateway and deploys the APIs to the matching gateways.
 
@@ -35,7 +35,7 @@ For more information about OpenShift container security and file permissions, se
 Install the operator with the following settings and resources:
 
 - **Operator chart 0.11.3 or later:** earlier operator charts have no OpenShift settings and install gateway chart 1.2.3, which has no OpenShift support. Operator chart 0.11.3 installs gateway chart 1.2.4.
-- **Gateway images at update level 1.2.0.19 or later:** the gateway chart's default images are the public `1.2.0` release, whose gateway runtime can't create its sockets under the default `restricted-v2` SCC. You set the update-level images in [Step 5](#step-5). Update levels are available with a WSO2 subscription.
+- **Gateway images at update level 1.2.0.19 or later:** the gateway chart's default images are the public `1.2.0` release, whose gateway runtime can't create its sockets under the default `restricted-v2` SCC. You set the update-level images in [Step 5](#step-5). Update levels are available with a Choreo subscription.
 - **OpenShift support on:** set `openshift.enabled: auto` or `true`.
 - **Operator UID for your SCC:** under the default `restricted-v2` SCC, set `securityContext.runAsUser: null`, because `restricted-v2` rejects the default UID `10001`. Under SCCs that allow it, keep `10001`. See [Operator security context](#operator-security-context).
 - **Gateway API CRDs left to OpenShift:** on OpenShift 4.19 and later, set `gatewayApi.installStandardCRDs: false`.
@@ -231,7 +231,7 @@ This guide puts the gateway settings in a ConfigMap. To apply a setting to every
     The operator's default gateway values, and gateway chart 1.2.4, use the public `1.2.0` images, so set the update-level images in the ConfigMap, as the following note shows.
 
     !!! note "Use update level 1.2.0.19 or later"
-        Create the registry pull Secret in the gateway's project, as described in [WSO2 Subscription Users](../../../../api-gateway/1.2.0/deployment/high-availability-production-deployment.md#wso2-subscription-users). Then add the following to `values.yaml` in the ConfigMap. Setting `wso2.subscription.imagePullSecret` makes the chart pull from `registry.wso2.com/wso2-api-platform/`, but it keeps the default `1.2.0` tags, so set the update-level tags too:
+        Create the registry pull Secret in the gateway's project, as described in [Choreo Subscription Users](../../../../api-gateway/1.2.0/deployment/high-availability-production-deployment.md#wso2-subscription-users). Then add the following to `values.yaml` in the ConfigMap. Setting `wso2.subscription.imagePullSecret` makes the chart pull from `registry.wso2.com/wso2-api-platform/`, but it keeps the default `1.2.0` tags, so set the update-level tags too:
 
         ```yaml
         wso2:

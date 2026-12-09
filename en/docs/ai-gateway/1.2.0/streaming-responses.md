@@ -10,7 +10,7 @@ tags:
   - streaming
   - sse
   - chunked
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-17
 content_type: "concept"
 ---

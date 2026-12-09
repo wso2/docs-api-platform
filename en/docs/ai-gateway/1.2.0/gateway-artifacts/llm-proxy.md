@@ -7,7 +7,7 @@ tags:
   - ai-gateway
   - llm-proxy
   - llm
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-20
 content_type: "how-to"
 ---
