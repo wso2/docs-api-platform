@@ -43,3 +43,7 @@ Guardrail policies are documented in the [Policy Hub](https://wso2.com/api-platf
 ## Prompt management
 
 Guardrails judge a prompt. A separate set of policies reshapes one — injecting standing instructions, applying templates, or compressing text before it goes upstream. See [Prompt management](../prompt-management.md).
+
+## Error responses
+
+When a guardrail blocks a request or response on an LLM provider or LLM proxy, the client receives the block in the OpenAI error format, with an `error.guardrail` block that names the guardrail. See [Error responses](../error-responses.md).
