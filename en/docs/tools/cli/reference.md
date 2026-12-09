@@ -1,5 +1,5 @@
 ---
-title: "Choreo API Management CLI reference"
+title: "API Platform CLI reference"
 description: "Command reference for the ap CLI: gateway management, API and MCP operations, and custom gateway image builds."
 tags:
   - tools
@@ -10,7 +10,7 @@ last_updated: 2026-06-23
 content_type: "reference"
 ---
 
-# Choreo API Management CLI (AP)
+# API Platform CLI (AP)
 
 `ap` is a command-line tool for managing and interacting with Choreo API Management.
 

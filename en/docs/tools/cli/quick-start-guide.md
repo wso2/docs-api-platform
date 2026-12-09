@@ -1,6 +1,6 @@
 ---
-title: "Choreo API Management CLI quick start guide"
-description: "Install the ap CLI binary, set gateway credentials, and run your first commands from the Choreo API Management Controller."
+title: "API Platform CLI quick start guide"
+description: "Install the ap CLI binary, set gateway credentials, and run your first commands from the API Platform Controller."
 tags:
   - tools
   - cli
@@ -10,7 +10,7 @@ last_updated: 2026-06-23
 content_type: "quickstart"
 ---
 
-## Quick Start — Choreo API Management Controller (ap)
+## Quick Start — API Platform Controller (ap)
 
 This short guide explains how to use a prebuilt `ap` binary so you can run the CLI from any location.
 
