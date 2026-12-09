@@ -1,6 +1,6 @@
 ---
 title: "Build a Gateway Image with Custom Policies"
-description: "Use API Platform CLI to bundle custom policies into an API Platform Gateway Docker image for deployment."
+description: "Use Choreo API Management CLI to bundle custom policies into an API Gateway Docker image for deployment."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/policies/custom-policies/building-gateway-with-custom-policies/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/policies/custom-policies/building-gateway-with-custom-policies.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - policies
   - custom-policies
   - cli
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-07
 content_type: "how-to"
 ---
@@ -100,7 +100,7 @@ The `ap` CLI tool is used to build a custom gateway image with your own policies
 The `build.yaml` file is already included in the unzipped gateway package. It declares the gateway version and the list of policies to include. Edit this file to add your custom policies before building the gateway image.
 
 !!! tip "Sample Custom Policies"
-    WSO2 provides a set of sample custom policies to help you get started. You can find them in the [api-platform sample policies repository](https://github.com/wso2/api-platform/tree/main/gateway/sample-policies).
+    Choreo provides a set of sample custom policies to help you get started. You can find them in the [api-platform sample policies repository](https://github.com/wso2/api-platform/tree/main/gateway/sample-policies).
 
 ### Structure
 
@@ -149,7 +149,7 @@ policies:
 
 ### Overriding the Base Images
 
-`ap gateway image build` resolves three images during a build: the **builder** image that performs the build, and the **controller** and **runtime** base images that the produced images extend. In the gateway package, `build.yaml` already sets all three to the WSO2 private registry (`registry.wso2.com`):
+`ap gateway image build` resolves three images during a build: the **builder** image that performs the build, and the **controller** and **runtime** base images that the produced images extend. In the gateway package, `build.yaml` already sets all three to the Choreo private registry (`registry.wso2.com`):
 
 ```yaml
 version: v1
@@ -166,7 +166,7 @@ policies:
 
 Keep the `images` block when you edit `build.yaml`. You can point any of the three keys at another registry, such as an internal mirror. The resolved images are printed at the start of the build under **Resolved images**, so you can confirm which ones were used.
 
-The `ap` CLI uses your local Docker installation to pull and build images, so log in to the WSO2 private registry with your WSO2 subscription credentials first:
+The `ap` CLI uses your local Docker installation to pull and build images, so log in to the Choreo private registry with your Choreo subscription credentials first:
 
 ```bash
 docker login registry.wso2.com

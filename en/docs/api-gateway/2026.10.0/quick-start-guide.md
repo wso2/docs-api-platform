@@ -1,13 +1,13 @@
 ---
-title: "API Platform Gateway Quick Start Guide"
-description: "Run API Platform Gateway with Docker Compose, deploy your first REST API configuration, and invoke it through the gateway in minutes."
+title: "API Gateway Quick Start Guide"
+description: "Run API Gateway with Docker Compose, deploy your first REST API configuration, and invoke it through the gateway in minutes."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/quick-start-guide/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/quick-start-guide.md
 tags:
   - api-gateway
   - quickstart
   - docker
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-05
 content_type: "quickstart"
 ---
@@ -35,9 +35,9 @@ docker --version
 docker compose version
 ```
 
-You also need WSO2 subscription credentials to pull the gateway images from the WSO2 private registry (`registry.wso2.com`).
+You also need Choreo subscription credentials to pull the gateway images from the Choreo private registry (`registry.wso2.com`).
 
-Download the API Platform Gateway 2026.10.0 distribution from the [WSO2 downloads page]({{ sts_downloads_page }}), or download [`wso2apip-api-gateway-stsrelease-2026.10.0.zip`](../../assets/files/gateway/2026.10.0/wso2apip-api-gateway-stsrelease-2026.10.0.zip) directly. Then run the following commands from the folder where you saved it.
+Download the API Gateway 2026.10.0 distribution from the [Choreo downloads page]({{ sts_downloads_page }}), or download [`wso2apip-api-gateway-stsrelease-2026.10.0.zip`](../../assets/files/gateway/2026.10.0/wso2apip-api-gateway-stsrelease-2026.10.0.zip) directly. Then run the following commands from the folder where you saved it.
 
 ```bash
 # Unzip the downloaded distribution.
@@ -56,7 +56,7 @@ cd wso2apip-api-gateway-stsrelease-2026.10.0/
 export ADMIN_USERNAME=admin
 export ADMIN_PASSWORD='<the password scripts/setup.sh printed>'
 
-# Log in to the WSO2 private registry with your WSO2 subscription credentials.
+# Log in to the Choreo private registry with your Choreo subscription credentials.
 docker login registry.wso2.com
 
 # Start the complete stack in the background
