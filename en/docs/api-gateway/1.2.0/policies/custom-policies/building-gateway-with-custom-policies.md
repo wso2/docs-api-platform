@@ -1,6 +1,6 @@
 ---
 title: "Build a Gateway Image with Custom Policies"
-description: "Use Choreo API Management CLI to bundle custom policies into an API Gateway Docker image for deployment."
+description: "Use API Platform CLI to bundle custom policies into an API Gateway Docker image for deployment."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/policies/custom-policies/building-gateway-with-custom-policies/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/policies/custom-policies/building-gateway-with-custom-policies.md
 tags:

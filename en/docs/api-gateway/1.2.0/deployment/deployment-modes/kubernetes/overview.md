@@ -1,6 +1,6 @@
 ---
-title: "API Management Kubernetes Gateway (V2.0.0)"
-description: "Overview of API Management Kubernetes Gateway V2.0.0 deployment modes: standalone, operator-managed, and Kubernetes Gateway API workflows."
+title: "API Platform Kubernetes Gateway (V2.0.0)"
+description: "Overview of API Platform Kubernetes Gateway V2.0.0 deployment modes: standalone, operator-managed, and Kubernetes Gateway API workflows."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/deployment/deployment-modes/kubernetes/overview/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/deployment/deployment-modes/kubernetes/overview.md
 tags:
@@ -12,13 +12,13 @@ last_updated: 2026-10-21
 content_type: "overview"
 ---
 
-# API Management Kubernetes Gateway (V2.0.0)
+# API Platform Kubernetes Gateway (V2.0.0)
 
 API Gateway is the latest evolution of the Choreo Kubernetes gateway experience.  
 If you are coming from Choreo Kubernetes gateway `1.3.0`, treat this as the successor track with a broader API Management integration model and improved Kubernetes-native workflows.
 
 - Previous generation (reference): [Choreo APK 1.3.0 docs](https://apk.docs.wso2.com/en/latest/)
-- Current generation: API Management Kubernetes Gateway V2.0.0 (this documentation set)
+- Current generation: API Platform Kubernetes Gateway V2.0.0 (this documentation set)
 
 ## What Is New in V2.0.0
 
@@ -29,7 +29,7 @@ If you are coming from Choreo Kubernetes gateway `1.3.0`, treat this as the succ
     - Kubernetes Gateway API (`GatewayClass`, `Gateway`, `HTTPRoute`, optional `APIPolicy`)
 - Improved extensibility for policies and secret/config-based parameter references.
 
-## Benefits of API Management Kubernetes Gateway V2.0.0
+## Benefits of API Platform Kubernetes Gateway V2.0.0
 
 ### Unified API Management Model
 
@@ -92,7 +92,7 @@ Use this mode when you want operator-managed lifecycle, declarative resources, a
 
 ## Policy Configuration
 
-API Management Kubernetes Gateway V2.0.0 supports attaching policies to APIs deployed in either mode. Policies control request/response mediation, rate limiting, authentication, and other gateway behaviors.
+API Platform Kubernetes Gateway V2.0.0 supports attaching policies to APIs deployed in either mode. Policies control request/response mediation, rate limiting, authentication, and other gateway behaviors.
 
 For a full reference on available policies and how to configure them, see [Policy Configuration Overview](https://wso2.com/api-platform/docs/api-gateway/policies/overview/).
 
