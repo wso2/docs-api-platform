@@ -6,7 +6,7 @@ md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/reference/management
 tags:
   - ai-gateway
   - management-api
-author: Choreo API Management Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-11
 content_type: "reference"
 ---

@@ -9,7 +9,7 @@ tags:
   - observability
   - audit
   - security
-author: Choreo API Management Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-11-12
 content_type: "concept"
 ---

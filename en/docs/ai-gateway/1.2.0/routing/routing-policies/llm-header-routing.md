@@ -8,7 +8,7 @@ tags:
   - routing
   - llm
   - header-routing
-author: Choreo API Management Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-20
 content_type: "reference"
 ---

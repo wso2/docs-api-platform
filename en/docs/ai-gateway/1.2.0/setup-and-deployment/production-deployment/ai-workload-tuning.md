@@ -9,7 +9,7 @@ tags:
   - llm
   - streaming
   - guardrails
-author: Choreo API Management Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-17
 content_type: "how-to"
 ---

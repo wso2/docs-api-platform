@@ -10,7 +10,7 @@ tags:
   - operator
   - deployment
   - helm
-author: Choreo API Management Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-24
 content_type: "how-to"
 ---

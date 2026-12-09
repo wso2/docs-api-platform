@@ -8,7 +8,7 @@ tags:
   - security
   - authentication
   - troubleshooting
-author: Choreo API Management Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-20
 content_type: "how-to"
 ---

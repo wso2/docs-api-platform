@@ -8,7 +8,7 @@ tags:
   - ai-workspace
   - control-plane
   - deployment
-author: Choreo API Management Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-26
 content_type: "how-to"
 ---

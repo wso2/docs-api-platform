@@ -7,7 +7,7 @@ tags:
   - ai-gateway
   - llm-provider
   - llm
-author: Choreo API Management Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-17
 content_type: "concept"
 ---

@@ -8,7 +8,7 @@ tags:
   - production
   - helm
   - kubernetes
-author: Choreo API Management Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---

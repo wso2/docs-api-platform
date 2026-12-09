@@ -8,7 +8,7 @@ tags:
   - llm
   - mcp
   - architecture
-author: Choreo API Management Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-12
 content_type: "concept"
 ---
