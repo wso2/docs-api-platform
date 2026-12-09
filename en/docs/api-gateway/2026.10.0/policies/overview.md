@@ -22,7 +22,7 @@ Policies handle cross-cutting concerns such as authentication, rate limiting, he
 
 Each built-in policy is versioned independently. When a new version is published, older versions remain available so existing deployments are not affected.
 
-You can also write your own policy and then use Choreo API Management CLI to build a custom gateway image that includes any combination of built-in policies and your own implementations. For more information, see [Custom Policies](custom-policies/writing-a-custom-policy.md).
+You can also write your own policy and then use API Platform CLI to build a custom gateway image that includes any combination of built-in policies and your own implementations. For more information, see [Custom Policies](custom-policies/writing-a-custom-policy.md).
 
 ## Policy Languages and Runtimes
 
