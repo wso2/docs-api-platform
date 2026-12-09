@@ -1,6 +1,6 @@
 ---
 title: "Gateway Runtime with Four CPUs - Performance Results"
-description: "View API Platform Gateway performance benchmark results with a four-CPU gateway runtime, including throughput, average response time, and percentile response times."
+description: "View API Gateway performance benchmark results with a four-CPU gateway runtime, including throughput, average response time, and percentile response times."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/performance/gateway-runtime-with-four-cpus/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/performance/gateway-runtime-with-four-cpus.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - performance
   - benchmarks
   - gateway-runtime
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-01
 content_type: "reference"
 ---

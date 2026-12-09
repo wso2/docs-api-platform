@@ -1,25 +1,25 @@
 ---
 title: "Immutable Gateway"
-description: "Run API Platform Gateway in immutable mode, loading API configurations from files at startup for GitOps and immutable infrastructure workflows."
+description: "Run API Gateway in immutable mode, loading API configurations from files at startup for GitOps and immutable infrastructure workflows."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/deployment/deployment-modes/immutable-gateway/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/deployment/deployment-modes/immutable-gateway.md
 tags:
   - api-gateway
   - deployment
   - gitops
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-07
 content_type: "how-to"
 ---
 
 # Immutable Gateway (V4.0.0)
 
-This guide explains how to run the API Platform Gateway in **immutable mode**, where API configurations are loaded from files at startup instead of being managed through the REST API.
+This guide explains how to run the API Gateway in **immutable mode**, where API configurations are loaded from files at startup instead of being managed through the REST API.
 
-Immutable Gateway is the latest evolution of the WSO2 Micro Gateway experience.  
-If you are coming from WSO2 Micro Gateway `3.2.x`, treat this as the successor track with enhanced API Platform integration, cloud-native deployment patterns, and improved artifact management workflows.
+Immutable Gateway is the latest evolution of the Choreo Micro Gateway experience.  
+If you are coming from Choreo Micro Gateway `3.2.x`, treat this as the successor track with enhanced API Management integration, cloud-native deployment patterns, and improved artifact management workflows.
 
-- Previous generation (reference): [WSO2 Micro Gateway 3.2.x docs](https://mg.docs.wso2.com/en/latest/)
+- Previous generation (reference): [Choreo Micro Gateway 3.2.x docs](https://mg.docs.wso2.com/en/latest/)
 - Current generation: Immutable Gateway V4.0.0 (this documentation set)
 
 ## Overview

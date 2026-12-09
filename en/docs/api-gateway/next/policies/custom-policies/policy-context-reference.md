@@ -1,13 +1,13 @@
 ---
 title: "Policy Context Reference"
-description: "Look up the request, response, API, authentication and shared values a custom API Platform Gateway policy can read in Go."
+description: "Look up the request, response, API, authentication and shared values a custom API Gateway policy can read in Go."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/policies/custom-policies/policy-context-reference/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/policies/custom-policies/policy-context-reference.md
 tags:
   - api-gateway
   - policies
   - custom-policies
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-18
 content_type: "reference"
 ---

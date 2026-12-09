@@ -1,13 +1,13 @@
 ---
 title: "Router Access Logs"
-description: "Turn API Platform Gateway router access logs on or off, write them as text or JSON lines, and choose the fields each line includes."
+description: "Turn API Gateway router access logs on or off, write them as text or JSON lines, and choose the fields each line includes."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/access-logs/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/access-logs.md
 tags:
   - api-gateway
   - observability
   - logging
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-18
 content_type: "how-to"
 ---

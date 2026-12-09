@@ -8,7 +8,7 @@ tags:
   - policies
   - fault-policies
   - error-handling
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-05
 content_type: "concept"
 ---
@@ -314,7 +314,7 @@ The gateway does not describe an error that the backend returned, so `fault.Code
 
 ## Fault codes and types
 
-A policy that rejects a request describes the failure with a **code** and a **type**. The code is a six-digit string that identifies exactly what failed. Where WSO2 API Manager already has a code for the same condition, the gateway reuses it, for example `900902` for missing credentials. The type is the class of the failure:
+A policy that rejects a request describes the failure with a **code** and a **type**. The code is a six-digit string that identifies exactly what failed. Where Choreo API Manager already has a code for the same condition, the gateway reuses it, for example `900902` for missing credentials. The type is the class of the failure:
 
 | Type | Used when |
 |---|---|
@@ -366,7 +366,7 @@ The failure's internal description and a guardrail's assessments are never recor
 
 ## Related topics
 
-- [API Platform Policies Overview](overview.md)
+- [API Management Policies Overview](overview.md)
 - [Policy execution order](policy-execution-order.md)
 - [Add or Update Policies in a Gateway](add-or-update-policies.md)
 - [Write a Custom Policy](custom-policies/writing-a-custom-policy.md)

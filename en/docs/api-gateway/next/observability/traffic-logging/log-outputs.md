@@ -1,13 +1,13 @@
 ---
 title: "Traffic Log Outputs"
-description: "Write API Platform Gateway traffic log lines to a rotating file or send them to an HTTP log receiver, then monitor delivery and troubleshoot problems."
+description: "Write API Gateway traffic log lines to a rotating file or send them to an HTTP log receiver, then monitor delivery and troubleshoot problems."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/traffic-logging/log-outputs/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/traffic-logging/log-outputs.md
 tags:
   - api-gateway
   - observability
   - logging
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-18
 content_type: "how-to"
 ---

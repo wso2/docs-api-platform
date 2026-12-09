@@ -1,6 +1,6 @@
 ---
 title: "Gateway signing keys and the JSON Web Key Set endpoint"
-description: "Configure API Platform Gateway signing keys, publish the public keys at /.well-known/jwks, rotate keys, and verify gateway-signed tokens."
+description: "Configure API Gateway signing keys, publish the public keys at /.well-known/jwks, rotate keys, and verify gateway-signed tokens."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/setup/signing-keys-and-jwks/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/setup/signing-keys-and-jwks.md
 tags:
@@ -8,14 +8,14 @@ tags:
   - security
   - signing
   - jwks
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-23
 content_type: "how-to"
 ---
 
 # Gateway signing keys and the JSON Web Key Set endpoint
 
-This guide is for platform operators who configure the API Platform Gateway, and for backend owners who verify the tokens the gateway sends them.
+This guide is for platform operators who configure the API Gateway, and for backend owners who verify the tokens the gateway sends them.
 
 The gateway can sign what it sends to your backends, for example the JSON Web Token (JWT) that the [Backend JWT](https://wso2.com/api-platform/policy-hub/policies/backend-jwt) policy adds to each request. You configure the gateway's signing keys once, and every policy that signs uses them. The gateway publishes the public half of each key as a JSON Web Key Set (JWKS) at `/.well-known/jwks`, so a backend verifies a token by looking up the key named in the token's `kid` (key ID) header. It never needs a copy of the gateway's key.
 
@@ -23,7 +23,7 @@ The gateway can sign what it sends to your backends, for example the JSON Web To
 
 You need:
 
-- A running API Platform Gateway. See the [Quick Start Guide](../quick-start-guide.md).
+- A running API Gateway. See the [Quick Start Guide](../quick-start-guide.md).
 - Access to the gateway's `config.toml`. See [Gateway Configuration and Environment Interpolation](./configuration.md).
 - A private key in Privacy-Enhanced Mail (PEM) format for each signing key. The supported key types are:
 

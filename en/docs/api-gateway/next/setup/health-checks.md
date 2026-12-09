@@ -7,14 +7,14 @@ tags:
   - api-gateway
   - health-check
   - deployment
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-20
 content_type: "how-to"
 ---
 
 # Health checks for the Gateway Controller and Gateway Runtime
 
-This guide is for platform operators who wire the API Platform Gateway into Kubernetes probes, Docker Compose health checks, load balancers, or external monitors. The Gateway Controller and the Gateway Runtime each expose a liveness endpoint and a readiness endpoint:
+This guide is for platform operators who wire the API Gateway into Kubernetes probes, Docker Compose health checks, load balancers, or external monitors. The Gateway Controller and the Gateway Runtime each expose a liveness endpoint and a readiness endpoint:
 
 - **Liveness** answers whether the process is alive. A failing liveness probe restarts it.
 - **Readiness** answers whether the component can handle its work. A failing readiness probe takes it out of rotation without restarting it.
