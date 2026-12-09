@@ -108,7 +108,6 @@ nav:
             - Streaming and Timeouts: ai-gateway/next/agent-governance/streaming-and-timeouts.md
         - Transform Requests and Responses: ai-gateway/next/transform-requests-and-responses.md
         - Timeouts and Resilience: ai-gateway/next/timeouts-and-resilience.md
-        - Error Responses: ai-gateway/next/error-responses.md
         - Stream Responses: ai-gateway/next/streaming-responses.md
         - Logging and Tracing:
             - ai-gateway/next/logging-and-tracing/index.md
