@@ -129,34 +129,34 @@ To create, update, or delete Backends, you need the `admin` role. With the `deve
 
 ## Step 3: Route an API to Backends
 
-An API routes to Backends in two ways. The API's own upstream can name a Backend, so that every request goes there. Or the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy, attached to the API or to individual operations, names the Backend.
+An API routes to Backends in two ways. The API's own upstream can name a Backend, so that the requests that use that upstream go there. Or the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy, attached to the API or to individual operations, names the Backend.
 
 ### Use a Backend as the API's upstream
 
-To send every request of an API to one Backend without a policy, name the Backend in `upstream.main.ref`, or in `upstream.sandbox.ref` for the sandbox upstream:
+To send an API's requests to one Backend without a policy, name the Backend in `upstream.main.ref`, or in `upstream.sandbox.ref` for the sandbox upstream. The Backend receives the requests that use that upstream, unless a policy routes them elsewhere. This example uses the `tenant-b` Backend from [Step 1](#step-1-define-a-backend):
 
 ```yaml
 apiVersion: gateway.api-platform.wso2.com/v1
 kind: RestApi
 metadata:
-  name: catalog-api-v1.0
+  name: orders-api-v1.0
 spec:
-  displayName: Catalog API
+  displayName: Orders API
   version: v1.0
-  context: /catalog/$version
+  context: /orders/$version
   upstream:
     main:
-      ref: catalog
+      ref: tenant-b
   operations:
     - method: GET
-      path: /items
+      path: /orders
 ```
 
-A request to `/catalog/v1.0/items` goes to an endpoint of the `catalog` Backend, with the Backend's base path in front of `/items`. When you update the Backend, the API uses the updated Backend without a redeploy.
+A request to `/orders/v1.0/orders` goes to an endpoint of the `tenant-b` Backend, with the Backend's base path in front of `/orders`, for example `http://orders-tenant-b:9080/v1/orders`. When you update the Backend, the API uses the updated Backend without a redeploy.
 
 - **The API's own upstream definitions come first.** The `ref` field names a Backend only when the API has no upstream definition of that name.
 - **Create the Backend first.** If `ref` names neither an upstream definition of the API nor a Backend on the gateway, the gateway refuses the API with `400 Bad Request`, naming `spec.upstream.main.ref` or `spec.upstream.sandbox.ref`. Create the Backend, then deploy the API again. On Kubernetes, the operator sets the `RestApi`'s `Programmed` condition to `False` with the reason `BackendNotFound`, and deploys the `RestApi` again once the `Backend` resource is programmed, so you can apply the two resources in either order.
-- **A templated Backend can't serve as the upstream.** Its host needs a key that only a custom policy can supply. The API deploys with a `BACKEND_TEMPLATED` warning for the field in `status.warnings`, and its requests get `503 Service Unavailable`. For more information, see [Templated Backends (custom policies)](#templated-backends-custom-policies).
+- **A templated Backend can't serve as the upstream.** Its host needs a key that only a custom policy can supply. The API deploys with a `BACKEND_TEMPLATED` warning for the field in `status.warnings`. The requests that use that upstream get `503 Service Unavailable`, unless a custom policy routes them to the Backend with a valid key. Requests that use the API's other upstream aren't affected. For more information, see [Templated Backends (custom policies)](#templated-backends-custom-policies).
 - **The API blocks deletion of the Backend.** While the API is deployed, the gateway refuses to delete the Backend with `409 Conflict`, and the response names the API and `spec.upstream.main.ref`.
 - **A policy can still route elsewhere.** If the API also has the Dynamic Endpoint policy, the target that the policy chooses takes precedence. The Backend receives the requests that the policy leaves on the API's own upstream.
 
@@ -254,7 +254,7 @@ To delete a Backend that a deployed API names, follow these steps:
 
 An API with its own upstream definition of the same name doesn't block the delete, because that API never uses the Backend. On Kubernetes, a deleted `Backend` resource stays in the `Terminating` state until no API names it, and then the operator removes it.
 
-If the gateway can't pass the delete to its policy engine, the delete still succeeds and the gateway logs an error. Requests keep reaching the Backend until the next change to any Backend.
+If the gateway can't pass the delete to its policy engine, the delete still succeeds and the gateway logs an error. Requests keep reaching the Backend until the gateway next sends the policy engine its Backend records: after another change to any Backend, or after a configuration update that changes the Backends the gateway serves.
 
 ### Find a Backend
 

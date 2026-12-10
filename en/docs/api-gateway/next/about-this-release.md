@@ -36,7 +36,7 @@
 
 - **[Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) v1.1:** The `targetUpstream` parameter can also name a gateway-wide Backend when the API has no upstream definition of that name. APIs keep `version: v1`, and the policy has no new parameters.
 
-    **Upgrade note:** Before you upgrade, check APIs that set `targetUpstream` but have no upstream definitions or sandbox upstream. Dynamic Endpoint v1.0 ignores a `targetUpstream` that names nothing the API defines, and sends requests to the API's own upstream. v1.1 treats that name as a Backend and returns `503 Service Unavailable` until a Backend of that name exists. To keep the v1.0 behavior, remove `targetUpstream` from those APIs before you upgrade. To route to a Backend instead, create a Backend of that name.
+    **Upgrade note:** Before you upgrade, check APIs that set `targetUpstream` but have no upstream definitions or sandbox upstream. Dynamic Endpoint v1.0 ignores a `targetUpstream` that names nothing the API defines, and sends requests to the API's own upstream. v1.1 treats that name as a Backend and returns `503 Service Unavailable` until a Backend of that name exists. To keep the v1.0 behavior, remove the Dynamic Endpoint policy from those APIs before you upgrade. The policy has no effect on them in v1.0, and it can't stay without `targetUpstream`, which is required. To route to a Backend instead, create a Backend of that name that isn't templated. Dynamic Endpoint doesn't supply the key that a templated Backend's host needs, so requests to a templated Backend still get `503 Service Unavailable`.
 
 See [Policy Hub](https://wso2.com/api-platform/policy-hub) for policy references.
 
