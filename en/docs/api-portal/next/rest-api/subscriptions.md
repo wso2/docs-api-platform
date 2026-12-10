@@ -14,6 +14,8 @@ content_type: "reference"
 
 # Subscriptions
 
+A token carries the caller's own subscriptions only, unless it has `dp:subscription:admin`, which the admin role grants. With it, listing, reading, updating, deleting and changing the plan apply to every subscription in the organization. A subscription's token is returned only to its owner. Each subscription in a response also carries `artifactName`, `artifactType`, `subscriptionPlanId` and `subscriptionPlanDeprecated`.
+
 ## Create a subscription
 
 <a id="opIdcreateSubscription"></a>
@@ -167,7 +169,7 @@ Lists subscriptions owned by the authenticated user. When `artifactId` is provid
 <aside class="warning">
 This operation requires a <strong>Bearer JWT</strong> access token in the <code>Authorization</code> header.
 
-Required scopes (the token must carry at least one of): `dp:subscription:read`, `dp:subscription:manage`
+Required scopes (the token must carry at least one of): `dp:subscription:read`, `dp:subscription:manage`, `dp:subscription:admin`
 
 </aside>
 
@@ -286,7 +288,7 @@ Retrieves a single subscription by subscription ID.
 <aside class="warning">
 This operation requires a <strong>Bearer JWT</strong> access token in the <code>Authorization</code> header.
 
-Required scopes (the token must carry at least one of): `dp:subscription:read`, `dp:subscription:manage`
+Required scopes (the token must carry at least one of): `dp:subscription:read`, `dp:subscription:manage`, `dp:subscription:admin`
 
 </aside>
 
@@ -375,7 +377,7 @@ Updates the subscription status. Accepts only `ACTIVE` or `INACTIVE`.
 <aside class="warning">
 This operation requires a <strong>Bearer JWT</strong> access token in the <code>Authorization</code> header.
 
-Required scopes (the token must carry at least one of): `dp:subscription:update`, `dp:subscription:manage`
+Required scopes (the token must carry at least one of): `dp:subscription:update`, `dp:subscription:manage`, `dp:subscription:admin`
 
 </aside>
 
@@ -480,7 +482,7 @@ Deletes the subscription and returns a success message.
 <aside class="warning">
 This operation requires a <strong>Bearer JWT</strong> access token in the <code>Authorization</code> header.
 
-Required scopes (the token must carry at least one of): `dp:subscription:delete`, `dp:subscription:manage`
+Required scopes (the token must carry at least one of): `dp:subscription:delete`, `dp:subscription:manage`, `dp:subscription:admin`
 
 </aside>
 
@@ -562,7 +564,7 @@ Changes the subscription plan in-place. The subscription UUID and token remain u
 <aside class="warning">
 This operation requires a <strong>Bearer JWT</strong> access token in the <code>Authorization</code> header.
 
-Required scopes (the token must carry at least one of): `dp:subscription:update`, `dp:subscription:manage`
+Required scopes (the token must carry at least one of): `dp:subscription:update`, `dp:subscription:manage`, `dp:subscription:admin`
 
 </aside>
 

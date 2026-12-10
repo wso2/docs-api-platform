@@ -20,12 +20,12 @@ An API offers subscription plans in two places:
 | API > **Develop** > **Usage Plans** | Choose the plans the API offers, and attach the policies that enforce them. |
 | API > **Publish** > **Configure & Publish** > **Subscription Plans** | Choose which of those plans each API Portal lists. |
 
-Usage Plans is available for REST and GraphQL APIs.
+**Usage Plans** is available for REST and GraphQL APIs.
 
 ## Before you begin
 
 - Create the plans in **Manage** > **Subscription Plans**. See [Create and manage subscription plans](create-subscription-plans.md).
-- You need permission to update the API. Without it, or when the API is managed by a gateway, Usage Plans is read-only.
+- You need permission to update the API. Without it, or when the API is managed by a gateway, **Usage Plans** is read-only.
 
 ## The Usage Plans page
 
@@ -70,7 +70,7 @@ If no active plans exist, the page shows **No subscription plans**, with a point
 | Plan condition | Policy offered |
 |---|---|
 | Any plan, including one with no conditions (unlimited) | `subscription-validation`, which checks that the caller has an active subscription. If the API has none, the console attaches v2, which passes the plan's conditions to the policies after it; an unlimited plan needs nothing more. If the API already has a version, the console keeps it and offers no other: an API with v1 keeps v1 until you migrate it (see below). |
-| Request count, on an API that already has `subscription-validation` v1 | Nothing more. Version 1 enforces only one window of the condition: its first one-unit window, such as *per 1 minute*. If no window is one unit long, it uses the first window counted per one unit, so *1,000 per 2 hours* is enforced as *1,000 per hour*. |
+| Request count, on an API that already has `subscription-validation` v1 | Nothing more. Version 1 enforces only one window of the condition: its first one-unit window, such as per 1 minute. If no window is one unit long, v1 counts the first window per one unit, so it enforces 1,000 per 2 hours as 1,000 per hour. |
 | Request count, with `subscription-validation` v2 | `subscription-request-ratelimit`, which enforces every window. The console offers it in the same dialog as v2. v2 enforces no limit itself, so this policy is mandatory for plans with request limits: until it is attached, the page lists it under **You have not yet attached the following required policies:**, and selecting such a plan offers it. To move an API from v1 to v2, change the version on **Develop** > **Policies**; see [Subscription plan policies](../../../api-gateway/next/policies/subscription-plan-policies.md#migrate-from-subscription-validation-v1). Unlimited plans need only `subscription-validation`. |
 | Custom condition that names its policy | That policy, at the version given in the plan |
 | Custom condition that names no policy | None. The console shows nothing for it: you attach its policy yourself. See [Enforce a custom condition](#enforce-a-custom-condition). |
@@ -99,13 +99,13 @@ Then attach it in one of these two ways, depending on whether the plan names the
 
     If the API already has `subscription-validation` v1, the dialog lists only `region-guard v1`, and the console keeps v1. v1 doesn't pass the plan's conditions to the policies after it, so after you attach the policy, open **Develop** > **Policies**:
 
-    1. Edit `subscription-validation` and change its version to **v2**.
-    2. If the plan has a request count condition, add `subscription-request-ratelimit` v1 after `subscription-validation`. This is mandatory with v2, which enforces no limit itself. Until you add it, **Usage Plans** lists it as a required policy.
+    1. Edit `subscription-validation` and change its version to `v2`.
+    2. If any plan on the API has a request count condition, add `subscription-request-ratelimit` v1 after `subscription-validation`. Without it, v2 enforces no request limit, so the API's other plans lose theirs too. This is mandatory with v2, which enforces no limit itself. Until you add it, **Usage Plans** lists it as a required policy.
     3. Save the policies, and then redeploy the API.
 
     If several custom conditions name the same policy and version, for example `region-limit` and `region-quota` both naming `region-guard` v1, the console attaches the policy once for each condition, each with its own `conditionName`.
 
-    Until `region-guard` is attached, the Usage Plans page lists it under **You have not yet attached the following required policies:**. When you detach the last plan that needs it, the **Remove unused policies?** dialog offers to remove it.
+    Until `region-guard` is attached, the **Usage Plans** page lists it under **You have not yet attached the following required policies:**. When you detach the last plan that needs it, the **Remove unused policies?** dialog offers to remove it.
 
 === "The plan names no policy"
 
@@ -113,23 +113,23 @@ Then attach it in one of these two ways, depending on whether the plan names the
 
     1. On **Develop** > **Usage Plans**, select the plan, and then select **Save changes**.
     2. Open **Develop** > **Policies**:
-        1. Edit `subscription-validation` and change its version to **v2**.
-        2. If the plan has a request count condition, add `subscription-request-ratelimit` v1 after `subscription-validation`. This is mandatory with v2, which enforces no limit itself. Until you add it, **Usage Plans** lists it as a required policy.
+        1. If the API has `subscription-validation`, edit it and change its version to `v2`. If it has none, add `subscription-validation` `v2` to the whole API.
+        2. If any plan on the API has a request count condition, add `subscription-request-ratelimit` v1 after `subscription-validation`. Without it, v2 enforces no request limit, so the API's other plans lose theirs too. This is mandatory with v2, which enforces no limit itself. Until you add it, **Usage Plans** lists it as a required policy.
         3. Add your policy to the API, after `subscription-validation`. Add it to the whole API, so that it runs on every request that `subscription-validation` checks.
         4. Set the policy's `conditionName` parameter to the condition's **Condition name**, for example `region-limit`. The console doesn't set it for you, because the plan doesn't name the policy.
     3. Save the policies, and then redeploy the API.
 
 !!! warning
-    A custom policy needs `subscription-validation` **v2** before it in the chain. Only v2 records the subscriber's plan conditions for the policies after it. With v1, or with the policy placed before it, the policy finds no conditions.
+    A custom policy needs `subscription-validation` `v2` before it in the chain. Only v2 records the subscriber's plan conditions for the policies after it. With v1, or with the policy placed before it, the policy finds no conditions.
 
 For the policies that enforce every window and every kind of condition, see [Subscription plan policies](../../../api-gateway/next/policies/subscription-plan-policies.md).
 
-### When subscription-validation is on the API's resources
+### When `subscription-validation` is on the API's resources
 
 If `subscription-validation` is attached to the API's resources (operations) rather than to the whole API:
 
-- When **every** resource has it, configured the same way, it moves to the API level with the same version and parameters, rather than being added a second time. The **Attach required policies?** dialog marks it **Moved from the API's resources to the API**.
-- When only **some** resources have it, or they configure it differently, nothing is attached. The **Attach the policies on the Policies page** dialog explains why. Select **OK**: the plans stay selected, and you attach the policies on **Develop** > **Policies**, to the resources that have `subscription-validation`.
+- When every resource has it, configured the same way, it moves to the API level with the same version and parameters, rather than being added a second time. The **Attach required policies?** dialog marks it **Moved from the API's resources to the API**.
+- When only some resources have it, or they configure it differently, nothing is attached. The **Attach the policies on the Policies page** dialog explains why. Select **OK**: the plans stay selected, and you attach the policies on **Develop** > **Policies**, to the resources that have `subscription-validation`.
 
 ### Policies that are still missing
 
@@ -137,7 +137,7 @@ While an attached plan needs a policy that the API doesn't have, the page shows 
 
 ## Detach plans
 
-You can detach any plan, also one that an API Portal lists for this API. When you save, the plan is taken out of the API's drafts on every API Portal, since a draft offers only the API's plans. A live listing keeps offering the plan until you publish the API to that portal again, and the subscriptions already on it keep working.
+You can detach any plan, also one that an API Portal lists for this API. When you save, the plan is taken out of the API's drafts on every API Portal, since a draft offers only the API's plans. In the same way, when an API that offered no plans gets its first plans, its drafts keep only those. A live listing keeps offering the plan until you publish the API to that portal again, and the subscriptions already on it keep working.
 
 1. Clear the checkbox of each plan the API should no longer offer. To clear every plan, clear the checkbox in the table header (**Detach all plans**).
 2. If no remaining plan needs some of the API's subscription policies, the **Remove unused policies?** dialog lists them:
@@ -149,7 +149,7 @@ You can detach any plan, also one that an API Portal lists for this API. When yo
 
 1. Open the API, and then select **Publish**. The page lists the API Portals you can publish to.
 2. On the portal's card, select **Configure & Publish**. For an API not yet on that portal, the card has a split button: select the arrow, choose **Configure & Publish**, and then select the button. The publish page for that portal opens. Selecting **Publish** on the split button instead publishes right away, without the publish page: the listing offers the plans attached on **Usage Plans** that are active and not deprecated.
-3. Select the **Subscription Plans** tab. It lists the plans attached on **Usage Plans**, each as a card with its name, its expiry date (**Expires** *date*) under the name when the plan expires, and its description. A long name is cut short; hover over it to read all of it. A summary shows how many are selected, for example **2 of 2 plans selected**.
+3. Select the **Subscription Plans** tab. It lists the plans attached on **Usage Plans**, each as a card with its name, its expiry date (**Expires** _`date`_) under the name when the plan expires, and its description. A long name is cut short; hover over it to read all of it. A summary shows how many are selected, for example **2 of 2 plans selected**.
 
     An attached plan that is inactive or deprecated is greyed, with an **Inactive** or **Deprecated** status chip, and can't be selected. Once the API is published on the portal, a plan the draft or the live listing already selects stays selected until you clear it; once cleared it can't be selected again. Before the first publish, such a plan is cleared from the selection. You can save the draft with it, but you can't publish with a deprecated plan selected, nor with an inactive plan the live listing doesn't already offer: clear it first.
 

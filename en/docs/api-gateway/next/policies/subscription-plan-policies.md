@@ -14,14 +14,14 @@ content_type: "reference"
 
 # Subscription plan policies
 
-A subscription plan limits what each subscriber can use through its **conditions**: request count, MCP tool-call count and LLM token count, each with one or more time windows, and custom conditions. The gateway enforces the built-in conditions with these policies. A custom condition is enforced by a policy you write, which reads the condition from what `subscription-validation` v2 records.
+A subscription plan limits what each subscriber can use through its conditions: request count, MCP tool-call count and LLM token count, each with one or more time windows, and custom conditions. The gateway enforces the built-in conditions with these policies. A custom condition is enforced by a policy you write, which reads the condition from what `subscription-validation` v2 records.
 
 | Policy | Version | What it does |
 |---|---|---|
 | `subscription-validation` | v2 | Checks that the request has an active subscription to the API, and records the subscription, its plan and the plan's conditions for the policies after it. It enforces no limit itself: a plan's request limits need `subscription-request-ratelimit` after it. |
-| `subscription-request-ratelimit` | v1 | Enforces the plan's **request count** condition: each request counts one. |
-| `subscription-tool-ratelimit` | v1 | Enforces the plan's **tool-call count** condition on MCP proxies: each `tools/call` request counts one. Other MCP methods aren't counted. |
-| `subscription-token-ratelimit` | v1 | Enforces the plan's **token count** condition on LLM APIs: the tokens each response reports count against the plan. |
+| `subscription-request-ratelimit` | v1 | Enforces the plan's request count condition: each request counts one. |
+| `subscription-tool-ratelimit` | v1 | Enforces the plan's tool-call count condition on MCP proxies: each `tools/call` request counts one. Other MCP methods aren't counted. |
+| `subscription-token-ratelimit` | v1 | Enforces the plan's token count condition on LLM APIs: the tokens each response reports count against the plan. |
 
 `subscription-validation` v1 is unchanged: it checks the subscription and enforces the plan's single request limit itself.
 
@@ -85,7 +85,7 @@ When no token is sent, the policy uses the application identity that an earlier 
 
 - Every limit of a condition applies, so the strictest window decides. A month is counted as 30 days.
 - Counters are kept per subscription and per condition, and are shared by all the API's operations.
-- When a plan's limits change, the new limits apply at once, with fresh counters.
+- When the limits a gateway holds for a plan change, for example through the gateway's management API or the gateway operator, the new limits apply at once, with fresh counters. A plan managed in the control plane can't change its limits once it has subscribers, and changing a plan sends nothing to gateways. See [How plans reach the gateway](../../../api-control-plane/next/subscription-plans/overview.md#how-plans-reach-the-gateway).
 - A plan with no conditions, or with no condition of a policy's kind, isn't limited by that policy.
 
 | `onExceed` (Block requests when quota is reached) | Response |
@@ -114,10 +114,10 @@ A `429` sent because the limit couldn't be checked (Redis unavailable with `fail
 
 ### Token counting
 
-`subscription-token-ratelimit` reads the token counts from each LLM response, using the provider's template, as `token-based-ratelimit` does. The condition's token type selects **total**, **prompt** or **completion** tokens.
+`subscription-token-ratelimit` reads the token counts from each LLM response, using the provider's template, as `token-based-ratelimit` does. The condition's token type selects total, prompt or completion tokens.
 
 !!! note
-    Tokens are known only when the response arrives. A request is checked against what is left before it runs, and charged afterwards, so the request that uses up the quota can go over it. The next request is rejected.
+    Tokens are known only when the response arrives. A request is checked against what is left before it runs, and charged afterwards, so the request that uses up the quota can go over it. With `onExceed: reject`, the next request is rejected; with `onExceed: allow`, it goes through and is reported as over quota.
 
 ## Analytics
 
@@ -171,7 +171,8 @@ To write the policy:
         conditionName:
           type: string
           description: The Condition name of the custom condition this policy enforces.
-          default: region-limit
+      required:
+        - conditionName
     ```
 
 2. In the request phase, find the condition by that name, and enforce its values. When the subscriber's plan has no such condition, let the request through, as the built-in policies do.
@@ -247,7 +248,7 @@ For more information, see [Building Gateway with Custom Policies](custom-policie
 
 ## Migrate from subscription-validation v1
 
-`subscription-validation` v1 enforces one request limit per plan: the request count condition's first one-unit window, such as *per 1 minute*. Use v2 with the rate-limit policies to enforce every window and every kind of condition.
+`subscription-validation` v1 enforces one request limit per plan: the request count condition's first one-unit window, such as per 1 minute. When no window is one unit long, v1 counts the first window per one unit: a plan with only 5 per 2 minutes is enforced as 5 per minute. Use v2 with the rate-limit policies to enforce every window, as defined, and every kind of condition.
 
 !!! warning "Moving from v1 to v2: add subscription-request-ratelimit"
     `subscription-validation` v1 enforces the plan's request limit itself, and v2 doesn't enforce any limit. So when you move an API from v1 to v2 and its plans have request limits, adding `subscription-request-ratelimit` is mandatory. Without it, those limits stop being enforced, including the limits of plans created before conditions, and subscribers can make unlimited requests.

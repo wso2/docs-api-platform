@@ -86,6 +86,8 @@ Pricing can't be changed once the plan is created. To create a paid plan, set up
 
 Click a plan's name or the pencil icon to edit it, and then click **Save changes**. The **Handle** field is read-only when you edit a plan. Saving with conditions replaces all of the plan's conditions.
 
+Once a plan has subscriptions, only its description can change, so its subscribers keep the name and conditions they subscribed to. The plan's other fields are read-only, and a request that changes them gets `409` with the code `PLAN_SUBSCRIBED`. To offer different limits, create a new plan and move subscribers to it.
+
 Plans aren't deleted. Click a plan's **Deprecate** icon, and then **Deprecate plan**, to stop offering it. A deprecated plan:
 
 - keeps working for its current subscribers, who can still use and regenerate their keys;
@@ -112,6 +114,8 @@ An API refers to a plan by its handle. If you publish or update an API with a ha
 
 Create the plan first, or correct the handle, and publish again. A rejected create stores nothing, and a rejected update leaves the API's existing plans unchanged.
 
+You can take a plan off an API even when it has subscriptions. Its subscribers keep the plan, and the API's page shows it to them as **No longer offered**. New subscriptions and plan changes use only the plans the API offers.
+
 APIs published from the API Control Plane bring the plans their publisher chose. See [Attach subscription plans to an API](../../../api-control-plane/next/subscription-plans/attach-plans-to-an-api.md).
 
 ## Plans created before conditions
@@ -127,4 +131,4 @@ Plans saved by earlier releases keep working after the upgrade:
 Editing only a plan's name or description leaves it stored as it was. Saving its conditions or limits moves it to conditions, and keeps its event and bandwidth limits stored.
 
 !!! warning "PostgreSQL and SQL Server"
-    Before you start the new portal, re-run `schema.postgres.sql` or `schema.sqlserver.sql` on its database. The scripts are safe to run again. Until then, plans keep their request and total token limits, and other conditions are refused with `503`. For more information, see [Upgrade plans created before conditions](../../../api-control-plane/next/subscription-plans/upgrade-existing-plans.md).
+    Before you start the upgraded portal, run its migration script for your database (`postgres.sql` or `sqlserver.sql`, under `portals/api-portal/migrations/storage/`). The schema files don't add columns to an existing database. The script is safe to run again. Until it has run, plans keep their request and total token limits, other conditions are refused with `503`, and deprecating a plan is refused with `503`. For more information, see [Upgrade plans created before conditions](../../../api-control-plane/next/subscription-plans/upgrade-existing-plans.md).

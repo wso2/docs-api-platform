@@ -1195,11 +1195,15 @@ Details of an API key
 
 ```
 
-One condition of a subscription plan. A built-in condition (request-count, tool-call-count,
-token-count) has the id its type fixes (requests, tool-calls, tokens) and
-its limits as params: {"limits": [{"count", "timeAmount", "timeUnit"}], "onExceed", "tokenType"},
-with timeUnit one of MINUTE, HOUR, DAY or MONTH, onExceed reject (the default, 429 once a window is used up) or allow (let requests through and report them as over quota), and tokenType total (the default), prompt or completion, for token-count only.
-A custom condition has an id of its own and key-value pairs as params.
+One condition of a subscription plan. A built-in condition (`request-count`, `tool-call-count`,
+`token-count`) has the `id` its type fixes (`requests`, `tool-calls`, `tokens`), and its limits in `params`:
+`limits` (a list of `count`, `timeAmount` and `timeUnit`), `onExceed` and, for `token-count` only, `tokenType`.
+For example: `{"limits": [{"count": 100, "timeAmount": 1, "timeUnit": "MINUTE"}], "onExceed": "reject"}`.
+`timeUnit` is one of `MINUTE`, `HOUR`, `DAY` or `MONTH`. `onExceed` is `reject` (the default: `429` once a window is used up)
+or `allow` (let requests through and report them as over quota). Both depend on the rate limiter: when it can't count,
+for example while its Redis store is unavailable with the default failure mode, requests pass uncounted and aren't reported as over quota.
+`tokenType` is `total` (the default), `prompt` or `completion`.
+A custom condition has an `id` of its own and key-value pairs as `params`.
 
 #### Properties
 

@@ -96,11 +96,11 @@ What you can change depends on where the plan is offered. Attaching a plan to an
 
 A locked field is read-only in the dialog, with the reason under it, for example **Offered in a portal draft or publication, or has subscriptions, so the name can't change.** To change a locked value, create a new plan, attach it, and move subscribers to it.
 
-A changed plan is sent only to the gateways that serve an API with active subscribers on the plan. Other gateways get a plan with its first subscription. API Portals get the updated plan the next time an API that offers it is published to them.
+Changing a plan sends nothing to gateways. A gateway gets a plan with its subscriptions: when a subscription is made or changed, when an API is deployed, and when the gateway reconnects. See [How plans reach the gateway](overview.md#how-plans-reach-the-gateway). API Portals get the updated plan the next time an API that offers it is published to them.
 
 ## Activate or deactivate a plan
 
-Use the switch in the **Status** column. An inactive plan can't be attached to more APIs or chosen by new subscribers. APIs that already offer it keep it listed on **Usage Plans** as **Inactive**, so you can detach it once no API Portal selects it for that API.
+Use the switch in the **Status** column. An inactive plan can't be attached to more APIs or chosen by new subscribers. APIs that already offer it keep it listed on **Usage Plans** as **Inactive**. You can detach it at any time: it then leaves the API's drafts, and a live listing keeps it until the API is next published to that portal.
 
 ## Deprecate a plan
 

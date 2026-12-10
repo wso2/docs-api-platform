@@ -1393,6 +1393,7 @@ nav:
                 - Manage Views: api-portal/next/admin-settings/manage-views.md
                 - Manage Labels: api-portal/next/admin-settings/manage-labels.md
                 - Subscription Plans: api-portal/next/admin-settings/subscription-plans.md
+                - Manage Subscriptions: api-portal/next/admin-settings/manage-subscriptions.md
             - Content:
                 - Manage APIs: api-portal/next/admin-settings/manage-apis.md
                 - Manage MCP Servers: api-portal/next/admin-settings/manage-mcp-servers.md

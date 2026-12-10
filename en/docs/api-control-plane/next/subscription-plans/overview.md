@@ -13,7 +13,7 @@ content_type: "concept"
 
 # Subscription plans overview
 
-A **subscription plan** is a usage tier that subscribers choose when they subscribe to an API, for example *Bronze*, *Gold* or *Platinum*. A plan says how much a subscriber can use through its **conditions**: how many requests they can make, how many MCP tools they can call, or how many LLM tokens they can consume, in each time window.
+A *subscription plan* is a usage tier that subscribers choose when they subscribe to an API, for example Bronze, Gold or Platinum. A plan says how much a subscriber can use through its conditions: how many requests they can make, how many MCP tools they can call, or how many LLM tokens they can consume, in each time window.
 
 Plans are defined once for the organization. Each API then attaches the plans it offers, and the gateway enforces the subscriber's plan on every request.
 
@@ -29,7 +29,7 @@ Plans are defined once for the organization. Each API then attaches the plans it
 | 6. Enforce | Gateway | Policies on the API | The subscription policies check the subscription and count usage against the plan's conditions. |
 
 !!! note
-    A condition takes effect on an API only when the policy that enforces it is attached to that API. A plan with no conditions is **unlimited**: a subscription is still required, but its usage is not limited.
+    A condition takes effect on an API only when the policy that enforces it is attached to that API. A plan with no conditions is unlimited: a subscription is still required, but its usage is not limited.
 
 ## Conditions
 
@@ -46,14 +46,14 @@ A plan has at most one condition of each built-in type. For details of the enfor
 
 ### Limits and time windows
 
-Each built-in condition has **one to ten limits**. A limit is a count in a time window, for example *100 requests per minute* or *1,000,000 tokens per month*.
+Each built-in condition has one to ten limits. A limit is a count in a time window, for example 100 requests per minute or 1,000,000 tokens per month.
 
-- A window is a number of **minutes**, **hours**, **days** or **months**. A month is counted as 30 days.
-- Two limits of one condition can't cover the same length of time. For example, *60 minutes* and *1 hour* clash.
+- A window is a number of minutes, hours, days or months. A month is counted as 30 days.
+- Two limits of one condition can't cover the same length of time. For example, 60 minutes and 1 hour clash.
 - When a condition has several limits, every limit applies. A subscriber who uses up any of them is limited until that window resets.
 
 !!! example
-    A *Gold* plan with a request count of **100 per minute** and **5,000 per day** lets a subscriber make bursts of up to 100 requests a minute, but no more than 5,000 in a day.
+    A Gold plan with a request count of 100 per minute and 5,000 per day lets a subscriber make bursts of up to 100 requests a minute, but no more than 5,000 in a day.
 
 ### What happens when a limit is reached
 
@@ -62,7 +62,7 @@ Each built-in condition has a **Block requests when quota is reached** setting:
 | Setting | Gateway behaviour | Use it for |
 |---|---|---|
 | **On** (reject) | Requests over the limit get `429 Too Many Requests`, with `Retry-After` and rate-limit headers. | Hard quotas. This is the default. |
-| **Off** (allow) | Requests over the limit go through. The gateway marks each of them as **over quota** in analytics. | Pay-as-you-go plans that charge overage separately. |
+| **Off** (allow) | Requests over the limit go through. The gateway marks each of them as over quota in analytics. | Pay-as-you-go plans that charge overage separately. |
 
 ### Usage reported to analytics
 
@@ -78,16 +78,16 @@ When the rate-limit policies count a request, they record in the request's analy
 
 ### Custom conditions
 
-A custom condition has a **name** (lowercase letters, digits and hyphens, for example `region-limit`) and any key-value pairs, up to 4 KB. The gateway passes them to the policies on the API, so a policy you write can read and enforce them. You can also record the **policy** that enforces the condition, by name and version. The console then offers to attach that policy when the plan is attached to an API.
+A custom condition has a name (lowercase letters, digits and hyphens, for example `region-limit`) and any key-value pairs, up to 4 KB. The gateway passes them to the policies on the API, so a policy you write can read and enforce them. You can also record the policy that enforces the condition, by name and version. The console then offers to attach that policy when the plan is attached to an API.
 
 ## Plans that are in use
 
 Once an API Portal offers a plan, or a subscriber is on it, parts of the plan can't change, because subscribers and API Portals already rely on them:
 
-- the **name** is locked while an API Portal publication draft or publication offers the plan, or it has subscribers;
-- the **conditions** and **expiry** are locked while an API Portal publication offers the plan, or it has subscribers.
+- the name is locked while an API Portal publication draft or publication offers the plan, or it has subscribers;
+- the conditions and expiry are locked while an API Portal publication offers the plan, or it has subscribers.
 
-Attaching a plan to an API locks nothing. The description and status can always change, and pricing never changes. To change what a plan allows, create a new plan, attach it, and move subscribers to it. For the full rules, see [Edit a plan](create-subscription-plans.md#edit-a-plan).
+Attaching a plan to an API locks nothing. A current plan's description and status can always change; a deprecated plan can't change at all. Pricing never changes. To change what a plan allows, create a new plan, attach it, and move subscribers to it. For the full rules, see [Edit a plan](create-subscription-plans.md#edit-a-plan).
 
 Plans aren't deleted: a plan you no longer offer is deprecated, and its subscribers keep it. See [Deprecate a plan](create-subscription-plans.md#deprecate-a-plan).
 

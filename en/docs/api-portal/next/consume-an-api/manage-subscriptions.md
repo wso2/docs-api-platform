@@ -66,8 +66,10 @@ To move to a different plan on an API you're already subscribed to:
 
 Your subscription token stays the same, so nothing you've already configured breaks. What changes is the limits the new plan sets, from the next request.
 
+If the API stops offering your plan, or the plan is deprecated, you keep it and it keeps working. The API's page shows it to you as **No longer offered**, with **View subscription**. **Switch plan** lists only the plans the API offers now, and you can't move back to a plan it no longer offers.
+
 !!! note
-    A paid plan can only be changed by unsubscribing first.
+    To switch to or from a paid plan, unsubscribe first, and then subscribe to the new plan, through checkout for a paid plan.
 
 ## Cancel a subscription
 

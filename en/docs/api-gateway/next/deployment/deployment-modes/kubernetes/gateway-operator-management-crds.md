@@ -584,9 +584,9 @@ curl --request GET \
   -k
 ```
 
-### Define a Plan with Conditions
+### Define a plan with conditions
 
-Instead of a single throttle limit, a `SubscriptionPlan` can list **conditions**. Each condition is one kind of usage the plan limits. A built-in condition (`request-count`, `tool-call-count`, `token-count`) has one or more time windows; a custom condition has the key-value pairs its policy reads:
+Instead of a single throttle limit, a `SubscriptionPlan` can list conditions. Each condition is one kind of usage the plan limits. A built-in condition (`request-count`, `tool-call-count`, `token-count`) has one or more time windows; a custom condition has the key-value pairs its policy reads:
 
 | Type | Fixed `id` | Counts | Enforced by |
 |---|---|---|---|
@@ -594,6 +594,8 @@ Instead of a single throttle limit, a `SubscriptionPlan` can list **conditions**
 | `tool-call-count` | `tool-calls` | MCP `tools/call` requests | `subscription-tool-ratelimit` |
 | `token-count` | `tokens` | LLM tokens (`total`, `prompt` or `completion`) | `subscription-token-ratelimit` |
 | `custom` | your own | Anything a policy you write reads | Your policy |
+
+The rate-limit policies, and a custom condition's policy, read what `subscription-validation` v2 records, so the API needs `subscription-validation` v2 before them in its policy chain. With v1, the API gets only v1's single request window. See [Subscription plan policies](../../../policies/subscription-plan-policies.md#attach-the-policies).
 
 ```yaml
 apiVersion: gateway.api-platform.wso2.com/v1
@@ -631,7 +633,7 @@ spec:
 ```
 
 - A window is `count` per `timeAmount` (default `1`) `timeUnit` (`MINUTE`, `HOUR`, `DAY` or `MONTH`). A built-in condition has 1 to 10 windows, and no two can cover the same length of time. A custom condition has no windows.
-- `onExceed: reject` (the default) answers `429 Too Many Requests` once a window is used up. `onExceed: allow` lets requests through and reports them to analytics as over the quota, so overage can be charged.
+- `onExceed: reject` (the default) answers `429 Too Many Requests` once a window is used up. `onExceed: allow` lets requests through and reports them to analytics as over the quota, so overage can be charged. Both depend on the rate limiter: when its Redis store is unavailable, the default `failure_mode` lets requests through uncounted, so they are neither rejected nor reported as overage. See [Configure counting](../../../policies/subscription-plan-policies.md#configure-counting).
 - A plan with no conditions is unlimited.
 - The API server refuses, at `kubectl apply`, an unknown `type`, more than 20 conditions, a custom condition without an `id`, and `conditions` together with `throttleLimitCount` or `throttleLimitUnit`. The gateway checks the rest (for example one condition of each built-in type and the window rules), and the operator reports its error on the resource.
 - Updating a plan to leave out `conditions` and the throttle fields removes its conditions from the gateway.
