@@ -14,7 +14,7 @@ content_type: "how-to"
 
 # Subscription plans
 
-A **subscription plan** is a named usage tier, such as *Bronze*, *Gold* or *Platinum*, that developers choose when they subscribe to an API or MCP server. A plan's **conditions** say how much a subscriber can use: how many requests, MCP tool calls or LLM tokens in each time window. You attach one or more plans to each API you publish.
+A *subscription plan* is a named usage tier, such as Bronze, Gold or Platinum, that developers choose when they subscribe to an API or MCP server. A plan's conditions say how much a subscriber can use: how many requests, MCP tool calls or LLM tokens in each time window. You attach one or more plans to each API you publish.
 
 Plans created in the API Control Plane appear here when an API that offers them is published to the portal. Plans created here are sent to the control plane.
 
@@ -36,7 +36,7 @@ Navigate to **Settings** and select the **Subscription Plans** tab under **ORGAN
     | **Name** | Required. The name shown to developers on the plan card, for example `Gold`. |
     | **Handle** | Optional. The identifier developers and API definitions use to refer to the plan, for example `gold`. Use letters, numbers, hyphens and underscores, up to 40 characters. It fills in from the name as you type; clear it before saving to get a generated UUID instead. It can't be changed after the plan is created. |
     | **Description** | Optional. What subscribers get on this plan. Developers see it on the plan card. |
-    | **External reference ID** | Optional universally unique identifier (UUID) linking this plan to an external billing or quota system. It has no effect inside the portal. |
+    | **External reference ID** | Optional. The plan's reference in the API Control Plane: the handle of the matching control-plane plan. It defaults to this plan's handle. When the portal is connected to the API Control Plane, the portal sends it as the plan's handle in subscription events, so it must match a plan there. |
 
 3. Under **Conditions**, choose a condition type. To add more, click **+ Add condition**.
 
@@ -53,7 +53,7 @@ Navigate to **Settings** and select the **Subscription Plans** tab under **ORGAN
 
     - Enter the count and its window, for example `100` per `1` **Minute**. Windows are in minutes, hours, days or months. A month is counted as 30 days.
     - Click **+ Add limit** for another window, for example `5000` per `1` **Day**. A condition has one to ten limits, and no two can cover the same length of time.
-    - Turn **Block requests when quota is reached** on to reject requests over the limit with `429`. Turn it off to let them through and count them as overage, which can then be charged.
+    - Turn **Block requests when quota is reached** on to reject requests over the limit with `429`. Turn it off to let them through and count them as overage, which can then be charged. A token count is known only when the response arrives, so the request that uses up a token limit can go over it; blocking applies from the next request.
     - For a token count, choose **Tokens counted**: total, prompt or completion tokens.
 
 5. For a custom condition, enter:
@@ -74,7 +74,7 @@ A plan carries three separate identifiers:
 
 - **Plan handle**: the id used in Management API paths and in the `subscriptionPlans` references on an API. Set it in the **Handle** field, or supply it as `id` when creating a plan through the [Management API](../rest-api/subscription-plans.md). A plan created without one gets a generated UUID as its handle.
 - **Database UUID**: the portal's own internal key. It is never exposed in the API.
-- **External reference ID**: the optional link to a billing or quota system, set in the form.
+- **External reference ID**: the plan's handle in the API Control Plane, set in the form. It defaults to the plan handle.
 
 ### Pricing
 

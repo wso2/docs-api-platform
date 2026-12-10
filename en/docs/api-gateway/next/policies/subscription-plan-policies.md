@@ -177,6 +177,8 @@ To write the policy:
 
 2. In the request phase, find the condition by that name, and enforce its values. When the subscriber's plan has no such condition, let the request through, as the built-in policies do.
 
+    The snippet shows the request phase only. A complete policy also imports `context`, `encoding/json`, `slices` and the SDK's `policy` package, declares the `RegionGuard` type, and implements the other methods a policy needs. See [Writing a Custom Policy](custom-policies/writing-a-custom-policy.md).
+
     ```go
     func (p *RegionGuard) OnRequestHeaders(ctx context.Context, reqCtx *policy.RequestHeaderContext,
         params map[string]interface{}) policy.RequestHeaderAction {
@@ -193,7 +195,7 @@ To write the policy:
         for _, c := range conditions {
             if c.Type == "custom" && c.ID == name {
                 zone, _ := c.Params["zone"].(string)
-                if zone != "" && reqCtx.Headers.Get("X-Zone") != zone {
+                if zone != "" && !slices.Contains(reqCtx.Headers.Get("X-Zone"), zone) {
                     return &policy.ImmediateResponse{StatusCode: 403,
                         Body: []byte(`{"error":"not allowed in this zone"}`)}
                 }
@@ -214,7 +216,7 @@ The rate-limit policies share the `[policy_configurations.ratelimit_v1]` section
 |---|---|---|
 | `algorithm` | `fixed-window` | `fixed-window` (a counter per window) or `gcra` (smooth limiting). |
 | `backend` | `memory` | `memory` counts per gateway replica. `redis` counts exactly across replicas. `redis-local-async` counts locally and reconciles with Redis in the background. |
-| `redis` | (none) | Redis connection settings. With `failure_mode = "open"` (the default), requests pass when Redis is unavailable. With `closed`, requests whose condition rejects at the limit are rejected with `429`; requests whose condition lets them through still pass. |
+| `redis` | (none) | Redis connection settings. With `failure_mode = "open"` (the default), requests pass when Redis is unavailable. With `closed`, when the limiter can't reach Redis, requests whose condition uses `onExceed: reject` are rejected with `429`; requests whose condition lets them through still pass. |
 
 ```toml
 [policy_configurations.ratelimit_v1]

@@ -14,11 +14,11 @@ content_type: "how-to"
 
 # Upgrade plans created before conditions
 
-Earlier releases gave each subscription plan a single request limit, such as 1,000 requests per hour. This release stores a plan's limits as [conditions](overview.md#conditions). Plans created before the upgrade keep working with no data migration: subscribers keep the same request and token limits, and nothing has to be recreated. API Portal event and bandwidth limits, which earlier releases didn't enforce on gateways either, stay stored without effect.
+Earlier releases gave a control-plane plan a single request limit, such as 1,000 requests per hour, and an API Portal plan one or more request limits and a total token limit. This release stores a plan's limits as [conditions](overview.md#conditions). Plans created before the upgrade keep working with no data migration: subscribers keep the same request and token limits, and nothing has to be recreated. API Portal event and bandwidth limits, which earlier releases didn't enforce on gateways either, stay stored without effect.
 
 ## Upgrade the databases
 
-The control plane (Platform API), the API Portal and the gateway each store plans in their own database. Upgrade each one before you start the component's upgraded release.
+The control plane (Platform API), the API Portal and the gateway each store plans in their own database. For PostgreSQL and SQL Server, upgrade each database before you start the component's upgraded release. SQLite needs no separate step: the component upgrades it when it starts.
 
 | Component | SQLite | PostgreSQL and SQL Server |
 |---|---|---|
@@ -34,7 +34,7 @@ Each component has a `postgres.sql` and a `sqlserver.sql` script per release. Th
 - Keep the table that holds the plan limits of earlier releases (`subscription_plan_limits`). Plans that haven't been saved since the upgrade are still read from it, and new installations create it too.
 
 !!! warning "If you start the upgraded release before running the migration script"
-    Plans keep working, and request limits can still be saved. Until the script has run, the Platform API refuses any other condition with `409` and the code `SUBSCRIPTION_PLAN_CONDITIONS_UNSUPPORTED`. It also refuses a plan description and deprecating a plan. The API Portal refuses with `503` any condition its earlier storage can't hold. Those are tool-call and custom conditions, prompt or completion token counts, and limits that let requests through. Nothing is lost: run the migration script, then save the plan again.
+    Plans keep working, and request limits that stop requests at the limit can still be saved. Until the script has run, the Platform API refuses any other condition with `409` and the code `SUBSCRIPTION_PLAN_CONDITIONS_UNSUPPORTED`. It also refuses a plan description and deprecating a plan. The API Portal refuses with `503` any condition its earlier storage can't hold. Those are tool-call and custom conditions, prompt or completion token counts, and limits that let requests through. Nothing is lost: run the migration script, then save the plan again.
 
 ## How plans from earlier releases are read
 

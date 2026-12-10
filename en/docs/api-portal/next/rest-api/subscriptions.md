@@ -162,7 +162,7 @@ curl -X GET https://localhost:9543/api-portal/api/v0.9/subscriptions \
 
 ```
 
-Lists subscriptions owned by the authenticated user. When `artifactId` is provided, results are additionally filtered by the API ID.
+Lists subscriptions owned by the authenticated user, or every subscription in the organization when the token has `dp:subscription:admin`. When `artifactId` is provided, results are additionally filtered by the API ID.
 
 ### Authentication
 
@@ -245,7 +245,7 @@ Status Code **200**
 |» list|[[SubscriptionResponse](schemas.md#schemasubscriptionresponse)]|false|none|[Subscription payload.]|
 |»» subscriptionId|string|false|none|none|
 |»» artifactId|string|false|none|API ID.|
-|»» subscriptionToken|string¦null|false|none|Plaintext subscription token, decrypted on every read (not just on create). Null if decryption fails (e.g. the encryption key changed since the token was stored).|
+|»» subscriptionToken|string¦null|false|none|Plaintext subscription token, decrypted on every read (not just on create). Null if decryption fails (e.g. the encryption key changed since the token was stored), and on a subscription the caller doesn't own, such as an administrator's read of another user's subscription.|
 |»» subscriptionPlanName|string|false|none|none|
 |»» status|string|false|none|none|
 |»» createdBy|string|false|none|Identity of the user who created the subscription, or `deleted_user` if that user's IDP reference no longer exists. Present on single-resource GET responses and list items.|

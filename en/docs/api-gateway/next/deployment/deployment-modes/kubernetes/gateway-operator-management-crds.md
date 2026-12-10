@@ -632,18 +632,20 @@ spec:
         zone: eu
 ```
 
+The `region` condition is enforced by a custom policy that reads `zone`. Attach that policy to the API separately, with its `conditionName` set to `region`. See [Write a policy for a custom condition](../../../policies/subscription-plan-policies.md#write-a-policy-for-a-custom-condition).
+
 - A window is `count` per `timeAmount` (default `1`) `timeUnit` (`MINUTE`, `HOUR`, `DAY` or `MONTH`). A built-in condition has 1 to 10 windows, and no two can cover the same length of time. A custom condition has no windows.
 - `onExceed: reject` (the default) answers `429 Too Many Requests` once a window is used up. `onExceed: allow` lets requests through and reports them to analytics as over the quota, so overage can be charged. Both depend on the rate limiter: when its Redis store is unavailable, the default `failure_mode` lets requests through uncounted, so they are neither rejected nor reported as overage. See [Configure counting](../../../policies/subscription-plan-policies.md#configure-counting).
 - A plan with no conditions is unlimited.
 - The API server refuses, at `kubectl apply`, an unknown `type`, more than 20 conditions, a custom condition without an `id`, and `conditions` together with `throttleLimitCount` or `throttleLimitUnit`. The gateway checks the rest (for example one condition of each built-in type and the window rules), and the operator reports its error on the resource.
 - Updating a plan to leave out `conditions` and the throttle fields removes its conditions from the gateway.
-- `throttleLimitCount` and `throttleLimitUnit` are kept for plans created before conditions. Use `conditions` for new plans. A plan that has conditions can't be changed back to the throttle fields: the API server refuses that update at `kubectl apply`. A plan that uses the throttle fields can move to `conditions` at any time.
+- `throttleLimitCount` and `throttleLimitUnit` are kept for plans created before conditions. Use `conditions` for plans you create from now on. A plan that has conditions can't be changed back to the throttle fields: the API server refuses that update at `kubectl apply`. A plan that uses the throttle fields can move to `conditions` at any time.
 
 !!! note "Gateways without plan conditions"
     A gateway release that predates plan conditions ignores `conditions`. The operator notices that the gateway did not keep them, does not mark the plan **Programmed**, and reports that the plan needs a gateway release that supports subscription plan conditions. Plans that use `throttleLimitCount` and `throttleLimitUnit` keep working on every gateway release.
 
 !!! warning "Upgrading the operator with Helm"
-    `helm upgrade` does not update the CRDs in the chart's `crds/` directory. Apply the new `SubscriptionPlan` CRD to an existing cluster before you use `conditions`. Download the chart version you install, and apply the CRD from it:
+    `helm upgrade` does not update the CRDs in the chart's `crds/` directory. Apply the `SubscriptionPlan` CRD of the chart version you install to the cluster before you use `conditions`. Download the chart version you install, and apply the CRD from it:
 
     ```sh
     helm pull oci://ghcr.io/wso2/api-platform/helm-charts/gateway-operator --version <chart-version> --untar

@@ -51,7 +51,7 @@ If no active plans exist, the page shows **No subscription plans**, with a point
 
 2. If the plans need policies the API doesn't have yet, the **Attach required policies?** dialog lists each one with its Policy Hub name, identifier and version, for example **Subscription Validation**, `subscription-validation`, `v2`:
 
-    - Select **Attach policies** to add them to the API's global policies. `subscription-validation` is placed first, because the other subscription policies read what it records.
+    - Select **Attach policies** to add them to the API's global policies. `subscription-validation` is placed ahead of the other subscription policies, because they read what it records. If the API has an authentication policy that records the caller's application, keep that policy before `subscription-validation`, so that a request without `Subscription-Key` can be matched to its subscription through its application.
     - Select **Skip** to attach the plans without them. You can add the policies later on **Develop** > **Policies**.
 
     After you attach them, the page confirms: **Policies attached. Save and deploy the API to apply them.**
@@ -140,7 +140,7 @@ While an attached plan needs a policy that the API doesn't have, the page shows 
 You can detach any plan, also one that an API Portal lists for this API. When you save, the plan is taken out of the API's drafts on every API Portal, since a draft offers only the API's plans. In the same way, when an API that offered no plans gets its first plans, its drafts keep only those. A live listing keeps offering the plan until you publish the API to that portal again, and the subscriptions already on it keep working.
 
 1. Clear the checkbox of each plan the API should no longer offer. To clear every plan, clear the checkbox in the table header (**Detach all plans**).
-2. If no remaining plan needs some of the API's subscription policies, the **Remove unused policies?** dialog lists them:
+2. If no remaining plan needs some of the API's subscription policies, the **Remove unused policies?** dialog lists them. A detached plan's subscribers keep using the API, so keep a policy that their plan still needs, such as `subscription-request-ratelimit`, until those subscriptions end:
     - Select **Remove policies** to remove them from the API's global policies when you save.
     - Select **Keep** to leave them on the API.
 3. Select **Save changes**, and then redeploy the API.

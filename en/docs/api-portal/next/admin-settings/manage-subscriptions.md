@@ -45,7 +45,7 @@ To narrow the list:
 1. On the subscription's row, select **Change plan**.
 2. Choose the new plan, and then select **Change plan**.
 
-The subscription token stays the same, and the new plan's limits apply from the next request.
+The subscription token stays the same. The new plan's limits apply once the change reaches the gateways, usually within seconds.
 
 Only free plans that the API offers are listed, and a paid subscription can't be moved. To move to or from a paid plan, the subscriber unsubscribes and then subscribes again, through checkout for a paid plan. See [Switch to a different plan](../consume-an-api/manage-subscriptions.md#switch-to-a-different-plan).
 
@@ -61,7 +61,7 @@ A suspended subscription's token stops working at the gateways until you resume 
 1. On the subscription's row, select **Unsubscribe**.
 2. Confirm.
 
-The subscription's token stops working at the gateways, and the subscription is removed. This can't be undone. A paid subscription is cancelled with the billing provider: a plan charged a flat fee stays active until the end of the period already paid for, and a plan charged by usage ends right away.
+A free subscription is removed, and its token stops working at the gateways. This can't be undone. A paid subscription is cancelled with the billing provider: on a plan charged a flat fee it stays active, and its token keeps working, until the end of the period already paid for; on a plan charged by usage it ends right away.
 
 ## Use the REST API
 

@@ -969,7 +969,7 @@ continued
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|eventCount|any|false|none|Legacy YAML shorthand paired with `type: eventcount`. Use -1 for unlimited.|
+|eventCount|any|false|none|Legacy YAML shorthand paired with `type: eventcount`. It is accepted but not read, so the event limit is dropped. Describe the plan's limits in `conditions` instead.|
 
 oneOf
 

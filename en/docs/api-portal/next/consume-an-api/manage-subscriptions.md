@@ -64,7 +64,7 @@ To move to a different plan on an API you're already subscribed to:
 2. Click **Switch plan** in the header.
 3. In the dialog, your plan is marked **Current plan**. Select the plan to move to, and then click **Switch plan**.
 
-Your subscription token stays the same, so nothing you've already configured breaks. What changes is the limits the new plan sets, from the next request.
+Your subscription token stays the same, so nothing you've already configured breaks. What changes is the limits the new plan sets, once the change reaches the gateways, usually within seconds.
 
 If the API stops offering your plan, or the plan is deprecated, you keep it and it keeps working. The API's page shows it to you as **No longer offered**, with **View subscription**. **Switch plan** lists only the plans the API offers now, and you can't move back to a plan it no longer offers.
 

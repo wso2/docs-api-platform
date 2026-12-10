@@ -61,7 +61,7 @@ Each built-in condition has a **Block requests when quota is reached** setting:
 
 | Setting | Gateway behaviour | Use it for |
 |---|---|---|
-| **On** (reject) | Requests over the limit get `429 Too Many Requests`, with `Retry-After` and rate-limit headers. | Hard quotas. This is the default. |
+| **On** (reject) | Requests over the limit get `429 Too Many Requests`, with `Retry-After` and rate-limit headers. A `429` sent because the limit couldn't be checked, with the rate limiter's Redis store unavailable and its `failure_mode` set to `closed`, carries no rate-limit headers. | Hard quotas. This is the default. |
 | **Off** (allow) | Requests over the limit go through. The gateway marks each of them as over quota in analytics. | Pay-as-you-go plans that charge overage separately. |
 
 ### Usage reported to analytics
