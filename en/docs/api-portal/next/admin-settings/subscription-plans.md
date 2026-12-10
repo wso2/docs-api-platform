@@ -8,7 +8,7 @@ tags:
   - api-portal
   - subscription-plans
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-11-16
+last_updated: 2026-12-10
 content_type: "how-to"
 ---
 
@@ -34,6 +34,7 @@ Navigate to **Settings** and select the **Subscription Plans** tab under **ORGAN
     | Field | Description |
     |---|---|
     | **Name** | Required. The name shown to developers on the plan card, for example `Gold`. |
+    | **Handle** | Optional. The identifier developers and API definitions use to refer to the plan, for example `gold`. Use letters, numbers, hyphens and underscores, up to 40 characters. It fills in from the name as you type; clear it before saving to get a generated UUID instead. It can't be changed after the plan is created. |
     | **Description** | Optional. What subscribers get on this plan. Developers see it on the plan card. |
     | **External reference ID** | Optional universally unique identifier (UUID) linking this plan to an external billing or quota system. It has no effect inside the portal. |
 
@@ -71,7 +72,7 @@ Navigate to **Settings** and select the **Subscription Plans** tab under **ORGAN
 
 A plan carries three separate identifiers:
 
-- **Plan handle**: the id used in Management API paths and in the `subscriptionPlans` references on an API. Supply it as `id` when creating a plan through the [Management API](../rest-api/subscription-plans.md). Plans created in this form get a generated UUID as their handle.
+- **Plan handle**: the id used in Management API paths and in the `subscriptionPlans` references on an API. Set it in the **Handle** field, or supply it as `id` when creating a plan through the [Management API](../rest-api/subscription-plans.md). A plan created without one gets a generated UUID as its handle.
 - **Database UUID**: the portal's own internal key. It is never exposed in the API.
 - **External reference ID**: the optional link to a billing or quota system, set in the form.
 
@@ -83,7 +84,7 @@ Pricing can't be changed once the plan is created. To create a paid plan, set up
 
 ## Edit or deprecate a plan
 
-Click a plan's name or the pencil icon to edit it, and then click **Save changes**. Saving with conditions replaces all of the plan's conditions.
+Click a plan's name or the pencil icon to edit it, and then click **Save changes**. The **Handle** field is read-only when you edit a plan. Saving with conditions replaces all of the plan's conditions.
 
 Plans aren't deleted. Click a plan's **Deprecate** icon, and then **Deprecate plan**, to stop offering it. A deprecated plan:
 
@@ -97,6 +98,19 @@ Deprecating can't be undone. When the portal is connected to the API Control Pla
 ## Attach plans to an API
 
 Subscription plans aren't available on every API automatically. When creating or editing an API in [Manage APIs](manage-apis.md), select which plans apply under **Applicable Subscription Plans**. If no plans are attached, the API is accessible without a subscription plan.
+
+An API refers to a plan by its handle. If you publish or update an API with a handle that doesn't match any plan in your organization, the portal rejects the request with `400 Bad Request` and names the unknown handle:
+
+```json
+{
+  "status": "error",
+  "code": "COMMON_VALIDATION_ERROR",
+  "message": "Bad Request",
+  "errors": [{ "message": "Subscription plans not found: small." }]
+}
+```
+
+Create the plan first, or correct the handle, and publish again. A rejected create stores nothing, and a rejected update leaves the API's existing plans unchanged.
 
 APIs published from the API Control Plane bring the plans their publisher chose. See [Attach subscription plans to an API](../../../api-control-plane/next/subscription-plans/attach-plans-to-an-api.md).
 
