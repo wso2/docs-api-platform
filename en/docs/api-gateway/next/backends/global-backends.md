@@ -74,7 +74,7 @@ A Backend supports the following fields:
 | Field | Required | Description |
 | :--- | :--- | :--- |
 | `metadata.name` | Yes | The name that APIs use to refer to the Backend. Use 3 to 40 lowercase letters and digits, with single hyphens between them. You can't rename a Backend. |
-| `metadata.labels` | No | Labels for organizing Backends, for example `team: orders`. Routing doesn't read them. On Kubernetes, the labels of a `Backend` resource also choose the gateways that the operator deploys it to. |
+| `metadata.labels` | No | Labels for organizing Backends, for example `team: orders`. Routing by name, through an upstream `ref` or `targetUpstream`, doesn't read them, but a custom policy can read them to choose a Backend. On Kubernetes, the labels of a `Backend` resource also choose the gateways that the operator deploys it to. |
 | `spec.displayName` | No | A human-readable name of up to 253 characters. |
 | `spec.description` | No | A description of up to 1023 characters. |
 | `spec.basePath` | No | The path that the gateway puts in front of each request it routes to the Backend. It must start with `/` and can't end with `/`. It's optional: omit it to forward the API-relative path, the part of the request path below the API context, as it is. |
@@ -188,9 +188,9 @@ A templated Backend follows these rules:
 
 - You name the placeholder: a lowercase letter, then up to 31 lowercase letters, digits, or underscores, in braces, such as `{env}`, `{tenant}`, or `{region}`.
 - A templated Backend has exactly one endpoint, with exactly one placeholder in the first label of the host and at least one fixed label after it. The gateway rejects any other template with `400 Bad Request`.
-- The key must be one lowercase DNS label: letters, digits, and inner hyphens. The fixed text around the placeholder and the key together must fit in 63 characters, the limit of a DNS label. Every host the Backend reaches therefore ends in the fixed domain of the template.
-- If the gateway restricts the destinations that artifacts can reach, it checks the template when you save the Backend, and the host that each key expands to at request time. A refused request gets `503 Service Unavailable` and never reaches the host.
-- The gateway keeps the resolved hosts of all templated Backends in one DNS cache. The `max_hosts` and `host_ttl_ms` settings under `[router.upstream.backend_dns_cache]` in the gateway configuration size it.
+- The key must be one lowercase DNS label: letters, digits, and inner hyphens. The fixed text around the placeholder and the key together must fit in 63 characters, the limit of a DNS label, and the whole host in 253 characters. A request whose key makes the host longer gets `503 Service Unavailable`. Every host the Backend reaches therefore ends in the fixed domain of the template.
+- If the gateway restricts the destinations that artifacts can reach, it checks the template when you save the Backend, and the host that each key expands to at request time. A refused request gets `503 Service Unavailable` and never reaches the host. The gateway never connects to an address that these rules refuse. When a later DNS refresh of a host returns only refused addresses, the gateway may keep using the host's earlier permitted address.
+- The gateway keeps the resolved hosts of all templated Backends in one DNS cache. The `max_hosts` and `host_ttl_ms` settings under `[router.upstream.backend_dns_cache]` in the gateway configuration size it. An entry that no request has used for `host_ttl_ms` is removed at its next DNS refresh, not at exactly that time.
 
 ## Secure the connection with TLS
 
