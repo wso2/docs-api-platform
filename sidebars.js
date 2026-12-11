@@ -97,6 +97,7 @@ const sidebars = {
         doc("api-gateway/observability/overview", "Overview"),
         doc("api-gateway/observability/logging", "Gateway Logging"),
         doc("api-gateway/observability/tracing", "Gateway Tracing"),
+        doc("api-gateway/observability/audit-logging", "Audit Logging"),
       ]),
       // doc("api-gateway/insights", "Insights"),
     ]),
