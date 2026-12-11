@@ -14,6 +14,8 @@ content_type: "reference"
 
 # Subscriptions
 
+A token carries the caller's own subscriptions only, unless it has `dp:subscription:admin`, which the admin role grants. With it, listing, reading, updating, deleting and changing the plan apply to every subscription in the organization. A subscription's token is returned only to its owner. Each subscription in a response also carries `artifactName`, `artifactType`, `subscriptionPlanId` and `subscriptionPlanDeprecated`.
+
 ## Create a subscription
 
 <a id="opIdcreateSubscription"></a>
@@ -160,14 +162,14 @@ curl -X GET https://localhost:9543/api-portal/api/v0.9/subscriptions \
 
 ```
 
-Lists subscriptions owned by the authenticated user. When `artifactId` is provided, results are additionally filtered by the API ID.
+Lists subscriptions owned by the authenticated user, or every subscription in the organization when the token has `dp:subscription:admin`. When `artifactId` is provided, results are additionally filtered by the API ID.
 
 ### Authentication
 
 <aside class="warning">
 This operation requires a <strong>Bearer JWT</strong> access token in the <code>Authorization</code> header.
 
-Required scopes (the token must carry at least one of): `dp:subscription:read`, `dp:subscription:manage`
+Required scopes (the token must carry at least one of): `dp:subscription:read`, `dp:subscription:manage`, `dp:subscription:admin`
 
 </aside>
 
@@ -243,7 +245,7 @@ Status Code **200**
 |» list|[[SubscriptionResponse](schemas.md#schemasubscriptionresponse)]|false|none|[Subscription payload.]|
 |»» subscriptionId|string|false|none|none|
 |»» artifactId|string|false|none|API ID.|
-|»» subscriptionToken|string¦null|false|none|Plaintext subscription token, decrypted on every read (not just on create). Null if decryption fails (e.g. the encryption key changed since the token was stored).|
+|»» subscriptionToken|string¦null|false|none|Plaintext subscription token, decrypted on every read (not just on create). Null if decryption fails (e.g. the encryption key changed since the token was stored), and on a subscription the caller doesn't own, such as an administrator's read of another user's subscription.|
 |»» subscriptionPlanName|string|false|none|none|
 |»» status|string|false|none|none|
 |»» createdBy|string|false|none|Identity of the user who created the subscription, or `deleted_user` if that user's IDP reference no longer exists. Present on single-resource GET responses and list items.|
@@ -286,7 +288,7 @@ Retrieves a single subscription by subscription ID.
 <aside class="warning">
 This operation requires a <strong>Bearer JWT</strong> access token in the <code>Authorization</code> header.
 
-Required scopes (the token must carry at least one of): `dp:subscription:read`, `dp:subscription:manage`
+Required scopes (the token must carry at least one of): `dp:subscription:read`, `dp:subscription:manage`, `dp:subscription:admin`
 
 </aside>
 
@@ -375,7 +377,7 @@ Updates the subscription status. Accepts only `ACTIVE` or `INACTIVE`.
 <aside class="warning">
 This operation requires a <strong>Bearer JWT</strong> access token in the <code>Authorization</code> header.
 
-Required scopes (the token must carry at least one of): `dp:subscription:update`, `dp:subscription:manage`
+Required scopes (the token must carry at least one of): `dp:subscription:update`, `dp:subscription:manage`, `dp:subscription:admin`
 
 </aside>
 
@@ -480,7 +482,7 @@ Deletes the subscription and returns a success message.
 <aside class="warning">
 This operation requires a <strong>Bearer JWT</strong> access token in the <code>Authorization</code> header.
 
-Required scopes (the token must carry at least one of): `dp:subscription:delete`, `dp:subscription:manage`
+Required scopes (the token must carry at least one of): `dp:subscription:delete`, `dp:subscription:manage`, `dp:subscription:admin`
 
 </aside>
 
@@ -562,7 +564,7 @@ Changes the subscription plan in-place. The subscription UUID and token remain u
 <aside class="warning">
 This operation requires a <strong>Bearer JWT</strong> access token in the <code>Authorization</code> header.
 
-Required scopes (the token must carry at least one of): `dp:subscription:update`, `dp:subscription:manage`
+Required scopes (the token must carry at least one of): `dp:subscription:update`, `dp:subscription:manage`, `dp:subscription:admin`
 
 </aside>
 
