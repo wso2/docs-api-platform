@@ -14,7 +14,7 @@ content_type: "how-to"
 
 # Upgrade plans created before conditions
 
-Earlier releases gave a control-plane plan a single request limit, such as 1,000 requests per hour, and an API Portal plan one or more request limits and a total token limit. This release stores a plan's limits as [conditions](overview.md#conditions). Plans created before the upgrade keep working with no data migration: their request and token limits are kept, and nothing has to be recreated. While the components run different releases, an earlier Platform API can set a plan with several request windows back to its first window; see [Mixed versions during the upgrade](#mixed-versions-during-the-upgrade). API Portal event and bandwidth limits, which earlier releases didn't enforce on gateways either, stay stored without effect.
+Earlier releases gave a control-plane plan a single request limit, such as 1,000 requests per hour, and an API Portal plan one or more request limits and a total token limit. This release stores a plan's limits as [conditions](overview.md#conditions). Plans created before the upgrade keep working with no data migration: their request and token limits are kept, and nothing has to be recreated. While the components run different releases, an earlier Platform API can set a plan with several request windows back to its first window; see [Mixed versions during the upgrade](#mixed-versions-during-the-upgrade). To avoid that, upgrade the Platform API before the API Portal, or don't publish APIs that offer such a plan to the portal until the Platform API is upgraded. API Portal event and bandwidth limits, which earlier releases didn't enforce on gateways either, stay stored without effect.
 
 ## Upgrade the databases
 
