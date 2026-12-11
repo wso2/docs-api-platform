@@ -45,6 +45,8 @@ For an MCP server that offers plans, the client configuration on its page alread
 
 The subscription token is not a substitute for authentication. Most APIs also expect an API key or an OAuth2 access token, and you send both headers together. See [Consume an API](overview.md) for which credentials an API expects and how to tell.
 
+When you reach a limit of your plan, the gateway rejects further calls with `429`, unless the plan lets calls over the limit through and counts them as overage. A token limit is counted when the response arrives. The call that uses up a token limit can therefore go over it, and blocking starts from the next call.
+
 ## View and manage a subscription
 
 Every subscription you hold is listed under **Subscriptions** in the sidebar, in a table showing each API or MCP server, its type, your plan, the subscription type, the date you subscribed, and the status. Click the **Manage subscription** button on a row to open the manage dialog. The same dialog opens from **View subscription** in the API's header.

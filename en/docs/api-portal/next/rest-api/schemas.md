@@ -950,7 +950,7 @@ OAuth client ID mapping entry attached to an application.
 |» limitCount|integer|true|none|Use -1 for unlimited, otherwise a positive number.|
 |» timeUnit|string¦null|false|none|Omit for a limit with no time window.|
 |» timeAmount|integer|false|none|Size of the time window, in `timeUnit` units.|
-|type|string|false|none|Legacy shorthand accepted only via SubscriptionPlan/SubscriptionPlanList YAML upload (`multipart/form-data`); converted into `limits` before storage. Ignored for JSON requests — use `limits` instead.|
+|type|string|false|none|Legacy shorthand accepted only via SubscriptionPlan/SubscriptionPlanList YAML upload (`multipart/form-data`). `requestcount` is converted into a per-minute request-count condition before storage. `eventcount` is accepted, but its `eventCount` is not read, so the event limit is dropped. Ignored for JSON requests: use `conditions` instead.|
 |requestCount|any|false|none|Legacy YAML shorthand paired with `type: requestcount`. Use -1 for unlimited.|
 
 oneOf

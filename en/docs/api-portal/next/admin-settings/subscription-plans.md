@@ -36,7 +36,7 @@ Navigate to **Settings** and select the **Subscription Plans** tab under **ORGAN
     | **Name** | Required. The name shown to developers on the plan card, for example `Gold`. |
     | **Handle** | Optional. The identifier developers and API definitions use to refer to the plan, for example `gold`. Use letters, numbers, hyphens and underscores, up to 40 characters. It fills in from the name as you type; clear it before saving to get a generated UUID instead. It can't be changed after the plan is created. |
     | **Description** | Optional. What subscribers get on this plan. Developers see it on the plan card. |
-    | **External reference ID** | Optional. The plan's reference in the API Control Plane: the handle of the matching control-plane plan. It defaults to this plan's handle. When the portal is connected to the API Control Plane, the portal sends it as the plan's handle in subscription events, so it must match a plan there. |
+    | **External reference ID** | Optional. The plan's reference in the API Control Plane: the handle of the matching control-plane plan. It defaults to this plan's handle. When the portal is connected to the API Control Plane, the portal sends it as the plan's handle in subscription events, so it must match a plan there. If it doesn't, the API Control Plane can't find the plan, the subscription never reaches the gateway, and calls with its token are refused. |
 
 3. Under **Conditions**, choose a condition type. To add more, click **+ Add condition**.
 
