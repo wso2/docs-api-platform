@@ -7,10 +7,6 @@ Audit logging records the changes made through a self-hosted gateway's managemen
 
 Changes that the API Control Plane sends to the gateway, such as deploying an API from the console, aren't recorded by the gateway.
 
-:::info
-Audit logging is available from gateway **update level 1.2.0.13** onwards. Update levels are available with a WSO2 subscription. The public `1.2.0` images that the [setting up guide](../self-hosted-gateways/setting-up.md) installs don't include it.
-:::
-
 ## Enable audit logging
 
 ### Docker Compose
@@ -228,7 +224,7 @@ The chart stores `config_toml` in a ConfigMap, so never write a credential in it
 
 | Symptom | Fix |
 |---------|-----|
-| No records at all. | Check that `enabled` is `true`, and that the gateway runs update level 1.2.0.13 or later. Changes that the API Control Plane sends to the gateway aren't recorded. |
+| No records at all. | Check that `enabled` is `true`. Changes that the API Control Plane sends to the gateway aren't recorded. |
 | The gateway controller doesn't start after you change the audit configuration. | The startup error names the setting to fix, such as a missing `file.path`, `endpoint`, or credential. |
 | The gateway runtime doesn't start: `config interpolation failed`. | Add an empty default to the credential token: `{{ env "NAME" "" }}`. |
 | Records don't reach the log receiver. | Look for `Failed to deliver audit records` in the gateway controller log. The message includes the reason, such as the HTTP status. |
