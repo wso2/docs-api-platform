@@ -950,7 +950,7 @@ OAuth client ID mapping entry attached to an application.
 |» limitCount|integer|true|none|Use -1 for unlimited, otherwise a positive number.|
 |» timeUnit|string¦null|false|none|Omit for a limit with no time window.|
 |» timeAmount|integer|false|none|Size of the time window, in `timeUnit` units.|
-|type|string|false|none|Legacy shorthand accepted only via SubscriptionPlan/SubscriptionPlanList YAML upload (`multipart/form-data`). `requestcount` is converted into a per-minute request-count condition before storage. `eventcount` is accepted, but its `eventCount` is not read, so the event limit is dropped. Ignored for JSON requests: use `conditions` instead.|
+|type|string|false|none|Legacy shorthand accepted only via `SubscriptionPlan`/`SubscriptionPlanList` YAML upload (`multipart/form-data`). `requestcount` is converted into a per-minute request-count condition before storage. `eventcount` is accepted, but its `eventCount` is not read, so the event limit is dropped. Ignored for JSON requests: use `conditions` instead.|
 |requestCount|any|false|none|Legacy YAML shorthand paired with `type: requestcount`. Use -1 for unlimited.|
 
 oneOf
@@ -969,7 +969,7 @@ continued
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|eventCount|any|false|none|Legacy YAML shorthand paired with `type: eventcount`. It is accepted but not read, so the event limit is dropped. Describe the plan's limits in `conditions` instead.|
+|eventCount|any|false|none|Legacy YAML shorthand paired with `type: eventcount`. It is accepted but not read, so the event limit is dropped. Describe the plan's limits in `conditions` instead. No built-in condition counts events: to limit events, use a custom condition with a gateway policy that enforces it.|
 
 oneOf
 

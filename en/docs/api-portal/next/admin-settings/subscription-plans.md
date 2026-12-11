@@ -14,7 +14,7 @@ content_type: "how-to"
 
 # Subscription plans
 
-A *subscription plan* is a named usage tier, such as Bronze, Gold or Platinum, that developers choose when they subscribe to an API or MCP server. A plan's conditions say how much a subscriber can use: how many requests, MCP tool calls or LLM tokens in each time window. You attach one or more plans to each API you publish.
+A *subscription plan* is a named usage tier, such as Bronze, Gold or Platinum, that developers choose when they subscribe to an API or MCP server. A plan's conditions say how much a subscriber can use: how many requests, MCP tool calls or LLM tokens in each time window. Plans are optional: you can attach one or more to an API you publish, or none.
 
 Plans created in the API Control Plane appear here when an API that offers them is published to the portal. Plans created here are sent to the control plane.
 
@@ -53,7 +53,7 @@ Navigate to **Settings** and select the **Subscription Plans** tab under **ORGAN
 
     - Enter the count and its window, for example `100` per `1` **Minute**. Windows are in minutes, hours, days or months. A month is counted as 30 days.
     - Click **+ Add limit** for another window, for example `5000` per `1` **Day**. A condition has one to ten limits, and no two can cover the same length of time.
-    - Turn **Block requests when quota is reached** on to reject requests over the limit with `429`. Turn it off to let them through and count them as overage, which can then be charged. A token count is known only when the response arrives, so the request that uses up a token limit can go over it; blocking applies from the next request.
+    - Turn **Block requests when quota is reached** on to reject requests over the limit with `429`. Turn it off to let them through and count them as overage, which can then be charged. A token count is known only when the response arrives, so the request that uses up a token limit can go over it. With blocking on, requests are rejected from the next one.
     - For a token count, choose **Tokens counted**: total, prompt or completion tokens.
 
 5. For a custom condition, enter:

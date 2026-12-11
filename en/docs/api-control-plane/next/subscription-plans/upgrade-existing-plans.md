@@ -14,7 +14,7 @@ content_type: "how-to"
 
 # Upgrade plans created before conditions
 
-Earlier releases gave a control-plane plan a single request limit, such as 1,000 requests per hour, and an API Portal plan one or more request limits and a total token limit. This release stores a plan's limits as [conditions](overview.md#conditions). Plans created before the upgrade keep working with no data migration: subscribers keep the same request and token limits, and nothing has to be recreated. API Portal event and bandwidth limits, which earlier releases didn't enforce on gateways either, stay stored without effect.
+Earlier releases gave a control-plane plan a single request limit, such as 1,000 requests per hour, and an API Portal plan one or more request limits and a total token limit. This release stores a plan's limits as [conditions](overview.md#conditions). Plans created before the upgrade keep working with no data migration: their request and token limits are kept, and nothing has to be recreated. While the components run different releases, an earlier Platform API can set a plan with several request windows back to its first window; see [Mixed versions during the upgrade](#mixed-versions-during-the-upgrade). API Portal event and bandwidth limits, which earlier releases didn't enforce on gateways either, stay stored without effect.
 
 ## Upgrade the databases
 
@@ -81,7 +81,7 @@ You can upgrade the components one at a time. Each one keeps working with the ea
 
 `subscription-validation` v1 enforces a single limit per plan: the condition's first window of one unit, such as per 1 minute. When there is none, v1 takes the first window and counts it per one unit, so it enforces 1,000 per 2 hours as 1,000 per hour.
 
-To enforce every window of a condition, use `subscription-validation` v2 with `subscription-request-ratelimit`. See [Migrate from subscription-validation v1](../../../api-gateway/next/policies/subscription-plan-policies.md#migrate-from-subscription-validation-v1).
+To enforce every window of a condition, use `subscription-validation` v2 with `subscription-request-ratelimit`. A token count condition is enforced only where `subscription-token-ratelimit` v1 is attached, so add it to each LLM API whose plans limit tokens. Add `subscription-tool-ratelimit` v1 to each MCP proxy whose plans limit tool calls. See [Migrate from subscription-validation v1](../../../api-gateway/next/policies/subscription-plan-policies.md#migrate-from-subscription-validation-v1).
 
 ## Plans keep conditions once they have them
 

@@ -205,6 +205,9 @@ To write the policy:
     }
     ```
 
+    !!! warning
+        The example reads the zone from the client's `X-Zone` header to stay short, so a client could send any zone. In a real policy, take the zone from a source the client can't set, such as a header that a trusted proxy in front of the gateway removes from the request and sets itself.
+
 3. Build the policy into your gateway. See [Add the policies to the gateway build](#add-the-policies-to-the-gateway-build), and [Writing a Custom Policy](custom-policies/writing-a-custom-policy.md).
 4. Attach it to the API, after `subscription-validation` v2. See [Enforce a custom condition](../../../api-control-plane/next/subscription-plans/attach-plans-to-an-api.md#enforce-a-custom-condition).
 

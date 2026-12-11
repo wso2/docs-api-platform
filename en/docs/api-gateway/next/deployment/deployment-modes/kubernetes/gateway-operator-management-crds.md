@@ -639,7 +639,7 @@ The `region` condition is enforced by a custom policy that reads `zone`. Attach 
 - A plan with no conditions is unlimited.
 - The API server refuses, at `kubectl apply`, an unknown `type`, more than 20 conditions, a custom condition without an `id`, and `conditions` together with `throttleLimitCount` or `throttleLimitUnit`. The gateway checks the rest (for example one condition of each built-in type and the window rules), and the operator reports its error on the resource.
 - Updating a plan to leave out `conditions` and the throttle fields removes its conditions from the gateway.
-- `throttleLimitCount` and `throttleLimitUnit` are kept for plans created before conditions. Use `conditions` for plans you create from now on. A plan that has conditions can't be changed back to the throttle fields: the API server refuses that update at `kubectl apply`. A plan that uses the throttle fields can move to `conditions` at any time.
+- `throttleLimitCount` and `throttleLimitUnit` are kept for plans created before conditions. Use `conditions` when you create a plan. A plan that has conditions can't be changed back to the throttle fields: the API server refuses that update at `kubectl apply`. A plan that uses the throttle fields can move to `conditions` at any time.
 
 !!! note "Gateways without plan conditions"
     A gateway release that predates plan conditions ignores `conditions`. The operator notices that the gateway did not keep them, does not mark the plan **Programmed**, and reports that the plan needs a gateway release that supports subscription plan conditions. Plans that use `throttleLimitCount` and `throttleLimitUnit` keep working on every gateway release.
