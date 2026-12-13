@@ -7,7 +7,7 @@ tags:
   - ai-gateway
   - installation
   - deployment
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-17
 content_type: "how-to"
 ---
@@ -20,7 +20,7 @@ This page installs a gateway and starts it, and nothing else. For a walkthrough 
 
 The commands below use version `2026.10.0`. The PowerShell commands require PowerShell 7.3 or later.
 
-You also need WSO2 subscription credentials to pull the gateway images from the WSO2 private registry (`registry.wso2.com`).
+You also need Choreo subscription credentials to pull the gateway images from the Choreo private registry (`registry.wso2.com`).
 
 ## Install and start the gateway
 
@@ -34,7 +34,7 @@ Select the context you're installing in, then follow the steps in that tab.
 
     **Step 1: Download the distribution**
 
-    Download the distribution from the [WSO2 downloads page]({{ sts_downloads_page }}), or download [`wso2apip-ai-gateway-stsrelease-2026.10.0.zip`](../../../assets/files/gateway/2026.10.0/wso2apip-ai-gateway-stsrelease-2026.10.0.zip) directly. Then unzip it:
+    Download the distribution from the [Choreo downloads page]({{ sts_downloads_page }}), or download [`wso2apip-ai-gateway-stsrelease-2026.10.0.zip`](../../../assets/files/gateway/2026.10.0/wso2apip-ai-gateway-stsrelease-2026.10.0.zip) directly. Then unzip it:
 
     ```bash
     # Unzip the downloaded distribution.
@@ -84,7 +84,7 @@ Select the context you're installing in, then follow the steps in that tab.
     **Step 4: Start the gateway and verify it answers**
 
     ```bash
-    # Log in to the WSO2 private registry with your WSO2 subscription credentials.
+    # Log in to the Choreo private registry with your Choreo subscription credentials.
     docker login registry.wso2.com
 
     # Start the complete stack in the background
@@ -106,7 +106,7 @@ Select the context you're installing in, then follow the steps in that tab.
 
     **Step 1: Download the distribution**
 
-    Download the distribution from the [WSO2 downloads page]({{ sts_downloads_page }}), or download [`wso2apip-ai-gateway-stsrelease-2026.10.0.zip`](../../../assets/files/gateway/2026.10.0/wso2apip-ai-gateway-stsrelease-2026.10.0.zip) directly, and copy it to the VM. Then unzip it:
+    Download the distribution from the [Choreo downloads page]({{ sts_downloads_page }}), or download [`wso2apip-ai-gateway-stsrelease-2026.10.0.zip`](../../../assets/files/gateway/2026.10.0/wso2apip-ai-gateway-stsrelease-2026.10.0.zip) directly, and copy it to the VM. Then unzip it:
 
     ```bash
     # Unzip the downloaded distribution.
@@ -156,7 +156,7 @@ Select the context you're installing in, then follow the steps in that tab.
     **Step 4: Start the gateway and verify it answers**
 
     ```bash
-    # Log in to the WSO2 private registry with your WSO2 subscription credentials.
+    # Log in to the Choreo private registry with your Choreo subscription credentials.
     docker login registry.wso2.com
 
     # Start the complete stack in the background
@@ -171,7 +171,7 @@ Select the context you're installing in, then follow the steps in that tab.
     Two things differ from a local install:
 
     - **Reachability.** Clients reach the gateway over the VM's network address rather than `localhost`, so open the router's listener ports on the VM and any firewall in front of it. For the ports involved, see [Default ports](../reference/default-ports.md).
-    - **Control plane registration.** If the gateway reports to AI Workspace, add `APIP_GW_CONTROLLER_CONTROLPLANE_HOST` and `APIP_GW_CONTROLLER_CONTROLPLANE_TOKEN` to `api-platform.env` before Step 4. Both default to empty, which runs the gateway standalone. See [Delivering environment values](configuration.md#delivering-environment-values) for how the file is loaded, and [Connect the gateway to AI Workspace](../ai-workspace/connect-the-gateway.md) for obtaining the token.
+    - **Control plane registration.** If the gateway reports to AI & Agent Control Plane, add `APIP_GW_CONTROLLER_CONTROLPLANE_HOST` and `APIP_GW_CONTROLLER_CONTROLPLANE_TOKEN` to `api-platform.env` before Step 4. Both default to empty, which runs the gateway standalone. See [Delivering environment values](configuration.md#delivering-environment-values) for how the file is loaded, and [Connect the gateway to AI & Agent Control Plane](../ai-workspace/connect-the-gateway.md) for obtaining the token.
 
 === "Docker"
 
@@ -181,7 +181,7 @@ Select the context you're installing in, then follow the steps in that tab.
 
     **Step 1: Download the distribution**
 
-    Download the distribution from the [WSO2 downloads page]({{ sts_downloads_page }}), or download [`wso2apip-ai-gateway-stsrelease-2026.10.0.zip`](../../../assets/files/gateway/2026.10.0/wso2apip-ai-gateway-stsrelease-2026.10.0.zip) directly. Then unzip it:
+    Download the distribution from the [Choreo downloads page]({{ sts_downloads_page }}), or download [`wso2apip-ai-gateway-stsrelease-2026.10.0.zip`](../../../assets/files/gateway/2026.10.0/wso2apip-ai-gateway-stsrelease-2026.10.0.zip) directly. Then unzip it:
 
     ```bash
     # Unzip the downloaded distribution.
@@ -231,7 +231,7 @@ Select the context you're installing in, then follow the steps in that tab.
     **Step 4: Start the gateway and verify it answers**
 
     ```bash
-    # Log in to the WSO2 private registry with your WSO2 subscription credentials.
+    # Log in to the Choreo private registry with your Choreo subscription credentials.
     docker login registry.wso2.com
 
     # Start the complete stack in the background
@@ -245,7 +245,7 @@ Select the context you're installing in, then follow the steps in that tab.
 
     Beyond a local evaluation, two things apply:
 
-    - **Control plane registration.** Add the two `APIP_GW_CONTROLLER_CONTROLPLANE_*` variables to `api-platform.env` if the gateway reports to AI Workspace. See [Connect the gateway to AI Workspace](../ai-workspace/connect-the-gateway.md).
+    - **Control plane registration.** Add the two `APIP_GW_CONTROLLER_CONTROLPLANE_*` variables to `api-platform.env` if the gateway reports to AI & Agent Control Plane. See [Connect the gateway to AI & Agent Control Plane](../ai-workspace/connect-the-gateway.md).
     - **Persistence and secrets.** The setup script generates the at-rest encryption key, the listener certificate, and the admin credentials once. Keep them with the deployment rather than regenerating them, and see [Gateway configuration and environment interpolation](configuration.md) for how the gateway reads them.
 
 === "Kubernetes"
@@ -288,4 +288,4 @@ The setup script (`setup.sh`, or `setup.ps1` on Windows) writes `api-platform.en
 - Connect an upstream LLM service: [Create and configure an LLM provider](../gateway-artifacts/llm-provider/create-and-configure-an-llm-provider.md)
 - Expose that provider to applications: [Create and configure an LLM proxy](../gateway-artifacts/llm-proxy.md)
 - Expose an MCP server through the gateway: [MCP proxy](../gateway-artifacts/mcp-proxy.md)
-- Govern this gateway from the control plane: [Connect the gateway to AI Workspace](../ai-workspace/connect-the-gateway.md)
+- Govern this gateway from the control plane: [Connect the gateway to AI & Agent Control Plane](../ai-workspace/connect-the-gateway.md)
