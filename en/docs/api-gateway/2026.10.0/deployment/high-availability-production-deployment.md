@@ -115,7 +115,7 @@ If you are using the [bottom-up deployment](./deploying-apis/bottom-up-api-deplo
 
 ### Start with the Base Values File
 
-Export the default `values.yaml` for the gateway Helm chart and use it as the starting point for your production configuration. All steps in this guide reference fields within this file. The chart comes from the Choreo private registry, so log Helm in with your Choreo subscription credentials first.
+Export the default `values.yaml` for the gateway Helm chart and use it as the starting point for your production configuration. All steps in this guide reference fields within this file. The chart comes from the Choreo Labs private registry, so log Helm in with your Choreo Labs subscription credentials first.
 
 ```bash
 helm registry login registry.wso2.com
@@ -142,9 +142,9 @@ gateway:
 !!! note
     It is strongly recommended to use the same version tag for both the controller and runtime components to ensure compatibility and avoid unexpected behavior.
 
-### Choreo Subscription Users
+### Choreo Labs Subscription Users
 
-The gateway images are pulled from the Choreo private registry (`registry.wso2.com`), so the cluster needs your Choreo subscription credentials to pull them.
+The gateway images are pulled from the Choreo Labs private registry (`registry.wso2.com`), so the cluster needs your Choreo Labs subscription credentials to pull them.
 
 **Step 1 — Create the image pull secret**
 

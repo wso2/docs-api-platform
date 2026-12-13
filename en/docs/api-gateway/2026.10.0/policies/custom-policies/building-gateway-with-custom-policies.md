@@ -149,7 +149,7 @@ policies:
 
 ### Overriding the Base Images
 
-`ap gateway image build` resolves three images during a build: the **builder** image that performs the build, and the **controller** and **runtime** base images that the produced images extend. In the gateway package, `build.yaml` already sets all three to the Choreo private registry (`registry.wso2.com`):
+`ap gateway image build` resolves three images during a build: the **builder** image that performs the build, and the **controller** and **runtime** base images that the produced images extend. In the gateway package, `build.yaml` already sets all three to the Choreo Labs private registry (`registry.wso2.com`):
 
 ```yaml
 version: v1
@@ -166,7 +166,7 @@ policies:
 
 Keep the `images` block when you edit `build.yaml`. You can point any of the three keys at another registry, such as an internal mirror. The resolved images are printed at the start of the build under **Resolved images**, so you can confirm which ones were used.
 
-The `ap` CLI uses your local Docker installation to pull and build images, so log in to the Choreo private registry with your Choreo subscription credentials first:
+The `ap` CLI uses your local Docker installation to pull and build images, so log in to the Choreo Labs private registry with your Choreo Labs subscription credentials first:
 
 ```bash
 docker login registry.wso2.com

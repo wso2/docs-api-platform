@@ -39,7 +39,7 @@ Chart reference:
 - Helm `3.14+`
 - `kubectl`
 - `cert-manager` (required for cert-manager-backed TLS flows)
-- Choreo subscription credentials to pull the chart and images from the Choreo private registry (`registry.wso2.com`)
+- Choreo Labs subscription credentials to pull the chart and images from the Choreo Labs private registry (`registry.wso2.com`)
 
 ## Install cert-manager
 
@@ -59,7 +59,7 @@ Verify:
 kubectl get pods -n cert-manager
 ```
 
-## Log in to the Choreo private registry
+## Log in to the Choreo Labs private registry
 
 Log Helm in to the registry so it can pull the chart:
 
