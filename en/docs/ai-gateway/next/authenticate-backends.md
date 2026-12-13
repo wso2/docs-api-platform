@@ -10,7 +10,7 @@ tags:
   - oauth2
   - api-key
   - upstream
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-09-03
 content_type: "how-to"
 ---
