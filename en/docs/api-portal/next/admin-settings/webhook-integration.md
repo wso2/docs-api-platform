@@ -1,5 +1,5 @@
 ---
-title: "Configure webhooks in the API Portal & MCP Hub"
+title: "Configure webhooks in the API Portal & AI Hub"
 description: "Register endpoints to receive signed, real-time notifications when applications, API keys, or subscriptions change."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/webhook-integration/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/webhook-integration.md
@@ -7,14 +7,14 @@ tags:
   - cloud
   - api-portal
   - webhooks
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-13
 content_type: "how-to"
 ---
 
 # Webhooks
 
-The API Portal & MCP Hub doesn't talk to a gateway directly. Instead it publishes a signed HTTP POST to every endpoint you register whenever an application, API key, or subscription changes. Each delivery is signed when the subscriber has a secret; without one it arrives unsigned. Whatever is behind that endpoint decides what to do next. Most deployments register the Platform API control plane, which persists the change and propagates it to the gateways the API is deployed to, but a gateway or a handler of your own can subscribe just as well.
+The API Portal & AI Hub doesn't talk to a gateway directly. Instead it publishes a signed HTTP POST to every endpoint you register whenever an application, API key, or subscription changes. Each delivery is signed when the subscriber has a secret; without one it arrives unsigned. Whatever is behind that endpoint decides what to do next. Most deployments register the Platform API control plane, which persists the change and propagates it to the gateways the API is deployed to, but a gateway or a handler of your own can subscribe just as well.
 
 Enforcement is not immediate, and delivery alone doesn't guarantee it. It happens only once the subscriber accepts the event and acts on it. A timeout or a `non-2xx` response is terminal—there's no retry—so the change stays unenforced, and any queueing on the subscriber's side adds delay.
 

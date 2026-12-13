@@ -1,6 +1,6 @@
 ---
 title: "Security Hardening"
-description: "Harden a production API Portal & MCP Hub deployment on any platform: secrets, TLS, identity-provider login, scopes, and try-it proxy and upload limits."
+description: "Harden a production API Portal & AI Hub deployment on any platform: secrets, TLS, identity-provider login, scopes, and try-it proxy and upload limits."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/security-hardening/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/security-hardening.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - api-portal
   - deployment
   - security
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---

@@ -1,5 +1,5 @@
 ---
-title: "Configure subscription plans in the API Portal & MCP Hub"
+title: "Configure subscription plans in the API Portal & AI Hub"
 description: "Define the rate and quota tiers that applications can subscribe to, and attach them to your published APIs."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/subscription-plans/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/subscription-plans.md
@@ -7,7 +7,7 @@ tags:
   - cloud
   - api-portal
   - subscription-plans
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-12-07
 content_type: "how-to"
 ---

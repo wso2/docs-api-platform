@@ -1,6 +1,6 @@
 ---
 title: "Set up ThunderID as a key manager"
-description: "Connect ThunderID to the API Portal & MCP Hub so the portal can register OAuth2 applications for developers over Dynamic Client Registration."
+description: "Connect ThunderID to the API Portal & AI Hub so the portal can register OAuth2 applications for developers over Dynamic Client Registration."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/key-manager-thunder/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/key-manager-thunder.md
 tags:
@@ -8,14 +8,14 @@ tags:
   - api-portal
   - key-manager
   - thunder
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-01
 content_type: "how-to"
 ---
 
 # Set up ThunderID as a key manager
 
-ThunderID speaks [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591) Dynamic Client Registration with [RFC 7592](https://datatracker.ietf.org/doc/html/rfc7592) read, update and delete, so the API Portal & MCP Hub can create OAuth2 applications on a developer's behalf and manage them afterwards.
+ThunderID speaks [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591) Dynamic Client Registration with [RFC 7592](https://datatracker.ietf.org/doc/html/rfc7592) read, update and delete, so the API Portal & AI Hub can create OAuth2 applications on a developer's behalf and manage them afterwards.
 
 This page covers what ThunderID needs, then how to register it in the portal — from the UI or from the configuration file.
 

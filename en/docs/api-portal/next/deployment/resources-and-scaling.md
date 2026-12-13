@@ -1,6 +1,6 @@
 ---
 title: "Resources & Scaling"
-description: "Size and scale a replicated API Portal & MCP Hub deployment on any platform: instance count, resources, spreading across failure domains, and health checks."
+description: "Size and scale a replicated API Portal & AI Hub deployment on any platform: instance count, resources, spreading across failure domains, and health checks."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/resources-and-scaling/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/resources-and-scaling.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - api-portal
   - deployment
   - kubernetes
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-20
 content_type: "how-to"
 ---

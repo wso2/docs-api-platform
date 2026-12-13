@@ -9,14 +9,14 @@ tags:
   - tls
   - security
   - post-quantum-cryptography
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-23
 content_type: "how-to"
 ---
 
 # TLS and post-quantum cryptography
 
-This page is for operators who run the API Portal & MCP Hub. It covers the Transport Layer Security (TLS) protocol versions, cipher suites, and key-exchange groups the portal uses, and how to turn on post-quantum key exchange.
+This page is for operators who run the API Portal & AI Hub. It covers the Transport Layer Security (TLS) protocol versions, cipher suites, and key-exchange groups the portal uses, and how to turn on post-quantum key exchange.
 
 ## Where the settings apply
 

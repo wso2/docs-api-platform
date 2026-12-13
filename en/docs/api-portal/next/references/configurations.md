@@ -1,20 +1,20 @@
 ---
 title: "API Portal configuration reference"
-description: "How the API Portal & MCP Hub loads config.toml, injects environment values through interpolation tokens, and the full reference of every supported configuration key."
+description: "How the API Portal & AI Hub loads config.toml, injects environment values through interpolation tokens, and the full reference of every supported configuration key."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/references/configurations/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/references/configurations.md
 tags:
   - cloud
   - api-portal
   - configuration
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-13
 content_type: "reference"
 ---
 
 # Configurations
 
-The API Portal & MCP Hub reads its configuration from `configs/config.toml`, layered over built-in defaults (`src/config/configDefaults.js`). This page is the full reference of every supported key.
+The API Portal & AI Hub reads its configuration from `configs/config.toml`, layered over built-in defaults (`src/config/configDefaults.js`). This page is the full reference of every supported key.
 
 For how that file is loaded, how environment values and mounted files are injected through interpolation tokens, and how to keep sensitive values out of the file, see [Configuration and environment interpolation](../setting-up/configuration.md).
 

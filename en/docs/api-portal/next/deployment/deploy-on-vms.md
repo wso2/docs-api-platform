@@ -1,6 +1,6 @@
 ---
 title: "Deploy on VMs"
-description: "Deploy the API Portal & MCP Hub in production on virtual machines with Docker Compose: secrets, TLS, identity provider, database, and load balancing."
+description: "Deploy the API Portal & AI Hub in production on virtual machines with Docker Compose: secrets, TLS, identity provider, database, and load balancing."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/deploy-on-vms/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/deploy-on-vms.md
 tags:
@@ -9,14 +9,14 @@ tags:
   - deployment
   - docker
   - devops
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-20
 content_type: "how-to"
 ---
 
 # Deploy on VMs
 
-This guide deploys the API Portal & MCP Hub in production on virtual machines, with the Compose distribution on each VM and a load balancer in front of them. It covers every step from the prerequisites to upgrades, with the configuration for each one.
+This guide deploys the API Portal & AI Hub in production on virtual machines, with the Compose distribution on each VM and a load balancer in front of them. It covers every step from the prerequisites to upgrades, with the configuration for each one.
 
 For what each step requires and why, independent of where you run the portal, see the [Overview](overview.md) and the Production Readiness pages: [Security Hardening](security-hardening.md), [Database Configuration](database-configuration.md), [Resources & Scaling](resources-and-scaling.md), and [Control Plane Connection](control-plane-connection.md).
 

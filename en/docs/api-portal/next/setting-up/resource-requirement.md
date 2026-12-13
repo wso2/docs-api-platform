@@ -7,7 +7,7 @@ tags:
   - api-portal
   - setup
   - resources
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-03
 content_type: "reference"
 ---
@@ -34,4 +34,4 @@ The deployment guide provides this baseline request and limit for the API Portal
 ## Related
 
 - [Resources and scaling](../deployment/resources-and-scaling.md)
-- [API Portal and MCP Hub quick start guide](../quickstart-guide.md)
+- [API Portal & AI Hub quick start guide](../quickstart-guide.md)

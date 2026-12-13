@@ -1,6 +1,6 @@
 ---
 title: "Control Plane Connection"
-description: "How a standalone API Portal & MCP Hub deployment reaches gateways: registering a webhook subscriber against an existing Platform API, and the local-auth connection it does not need in production."
+description: "How a standalone API Portal & AI Hub deployment reaches gateways: registering a webhook subscriber against an existing Platform API, and the local-auth connection it does not need in production."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/control-plane-connection/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/control-plane-connection.md
 tags:
@@ -8,14 +8,14 @@ tags:
   - api-portal
   - deployment
   - platform-api
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---
 
 # Control Plane Connection
 
-The API Portal & MCP Hub is a standalone product. It has no runtime dependency on a control plane: it stores its own catalog, authenticates against your identity provider, and reaches gateways by emitting signed events to an endpoint you register.
+The API Portal & AI Hub is a standalone product. It has no runtime dependency on a control plane: it stores its own catalog, authenticates against your identity provider, and reaches gateways by emitting signed events to an endpoint you register.
 
 There are exactly two places a Platform API can enter the picture, and in a production deployment only the second one usually applies:
 
