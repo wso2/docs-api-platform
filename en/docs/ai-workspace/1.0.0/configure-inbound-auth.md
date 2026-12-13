@@ -7,7 +7,7 @@ tags:
   - cloud
   - ai-workspace
   - authentication
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-07
 content_type: "how-to"
 ---
@@ -22,7 +22,7 @@ The **Security** tab on both LLM providers and App LLM proxies controls how clie
 
 When a provider or proxy is deployed, the gateway enforces inbound authentication on every incoming request. Clients must include a valid API key in the request header, under the name you configure in the Security tab.
 
-The AI Workspace generates the API key and shows it once, at creation. Keys generated this way expire 90 days later. A key you create directly through the Platform API doesn't expire unless you supply an `expiresAt` timestamp on the request. The Security tab controls **which header name** the client must use to send it.
+The AI & Agent Control Plane generates the API key and shows it once, at creation. Keys generated this way expire 90 days later. A key you create directly through the Platform API doesn't expire unless you supply an `expiresAt` timestamp on the request. The Security tab controls **which header name** the client must use to send it.
 
 ## Security tab fields
 

@@ -8,7 +8,7 @@ tags:
   - production
   - security
   - hardening
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---
@@ -27,7 +27,7 @@ For the configuration on each platform, see [Deploy on VMs](deploy-on-vms.md#har
 
 Set `audience` to the client ID so a token minted for a different application in the same tenant is rejected. Leaving it empty skips that check.
 
-Register AI Workspace as a **confidential** client, not a single-page application. The BFF exchanges the authorization code on the back channel with a client secret, and a public-client registration is refused at the token endpoint. For the full walkthrough, including claim mappings and scope registration, see [Connect an identity provider to AI Workspace](../setting-up/authentication/connect-an-identity-provider.md).
+Register AI & Agent Control Plane as a **confidential** client, not a single-page application. The BFF exchanges the authorization code on the back channel with a client secret, and a public-client registration is refused at the token endpoint. For the full walkthrough, including claim mappings and scope registration, see [Connect an identity provider to AI & Agent Control Plane](../setting-up/authentication/connect-an-identity-provider.md).
 
 ## Step 2: Keep authorization enforced and matched
 
@@ -62,7 +62,7 @@ For the configuration on each platform, see [Deploy on VMs](deploy-on-vms.md#har
 
 ## Step 5: Restrict what each service can reach
 
-The Platform API accepts connections from exactly two sources: the AI Workspace BFF, and your AI gateways. Nothing else needs to reach it.
+The Platform API accepts connections from exactly two sources: the AI & Agent Control Plane BFF, and your AI gateways. Nothing else needs to reach it.
 
 For the configuration on each platform, see [Deploy on VMs](deploy-on-vms.md#harden-step-5-restrict-what-each-service-can-reach), [Deploy on Kubernetes](deploy-on-kubernetes.md#harden-step-5-restrict-what-each-service-can-reach), and [Deploy on OpenShift](openshift.md#openshift-harden-step-5-restrict-what-each-service-can-reach).
 
@@ -92,7 +92,7 @@ For the configuration on each platform, see [Deploy on VMs](deploy-on-vms.md#har
 
 ## Related
 
-- [Connect an identity provider to AI Workspace](../setting-up/authentication/connect-an-identity-provider.md): the full OIDC setup this page switches on
-- [Authentication in AI Workspace](../setting-up/authentication/overview.md): how the two authentication modes differ
+- [Connect an identity provider to AI & Agent Control Plane](../setting-up/authentication/connect-an-identity-provider.md): the full OIDC setup this page switches on
+- [Authentication in AI & Agent Control Plane](../setting-up/authentication/overview.md): how the two authentication modes differ
 - [Provision secrets and keys](secrets-and-keys.md): the credentials behind these settings
 - [Deploy on VMs](deploy-on-vms.md), [Deploy on Kubernetes](deploy-on-kubernetes.md), and [Deploy on OpenShift](openshift.md): where this page fits in the full deployment sequence

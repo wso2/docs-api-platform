@@ -1,6 +1,6 @@
 ---
 title: "Deploy on VMs"
-description: "Deploy AI Workspace in production as a Docker Compose stack on virtual machines: database, identity provider, secrets, TLS, scaling, and gateways."
+description: "Deploy AI & Agent Control Plane in production as a Docker Compose stack on virtual machines: database, identity provider, secrets, TLS, scaling, and gateways."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/deploy-on-vms/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/deploy-on-vms.md
 tags:
@@ -8,16 +8,16 @@ tags:
   - production
   - deployment
   - docker
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-23
 content_type: "how-to"
 ---
 
 # Deploy on VMs
 
-This guide deploys AI Workspace in production as a Docker Compose stack on one or more virtual machines. It takes you from an empty host to a production AI Workspace that people sign in to and gateways connect to, with the full virtual machine configuration for each area. Follow the steps in order, because each one depends on the one before it.
+This guide deploys AI & Agent Control Plane in production as a Docker Compose stack on one or more virtual machines. It takes you from an empty host to a production AI & Agent Control Plane that people sign in to and gateways connect to, with the full virtual machine configuration for each area. Follow the steps in order, because each one depends on the one before it.
 
-For the architecture and the decisions to make first, see the [Production deployment overview](overview.md). For what each area requires and why, independent of where you run AI Workspace, see the Production Readiness pages: [Provision secrets and keys](secrets-and-keys.md), [Secure traffic with TLS](tls.md), [Expose AI Workspace](expose-the-workspace.md), [Run in high availability](high-availability.md), [Harden the deployment](harden.md), [Connect AI gateways in production](connect-gateways.md), and [Operate the deployment](operate.md). To deploy on Kubernetes instead, see [Deploy on Kubernetes](deploy-on-kubernetes.md).
+For the architecture and the decisions to make first, see the [Production deployment overview](overview.md). For what each area requires and why, independent of where you run AI & Agent Control Plane, see the Production Readiness pages: [Provision secrets and keys](secrets-and-keys.md), [Secure traffic with TLS](tls.md), [Expose AI & Agent Control Plane](expose-the-workspace.md), [Run in high availability](high-availability.md), [Harden the deployment](harden.md), [Connect AI gateways in production](connect-gateways.md), and [Operate the deployment](operate.md). To deploy on Kubernetes instead, see [Deploy on Kubernetes](deploy-on-kubernetes.md).
 
 ## Before you start { #before-you-start }
 
@@ -36,7 +36,7 @@ Run the Docker Compose stack from the release distribution on a Linux host with 
 - **You supply configuration through:** `configs/config.toml`, a single file holding both services' tables, plus the `api-platform.env` file that Compose loads.
 - **Scaling:** run the stack on several hosts behind a load balancer, all pointing at one database server.
 - **You operate:** the host, the container runtime, the reverse proxy, certificate renewal, and backups.
-- **Splitting across hosts:** each service sits behind its own Compose profile, so you can run the Platform API on one host and AI Workspace on another.
+- **Splitting across hosts:** each service sits behind its own Compose profile, so you can run the Platform API on one host and AI & Agent Control Plane on another.
 
 Every service names only its own profile, which means enabling one never starts a sibling. `COMPOSE_PROFILES` in the stack's `.env` file decides what comes up on a given host, and `./scripts/setup.sh` writes `ai-workspace,platform-api` there by default.
 
@@ -56,9 +56,9 @@ A split like this changes three settings on the workspace host, because the Comp
 
 - `[ai_workspace.control_plane] url` becomes the control plane host's address rather than `https://platform-api:9243`.
 - `[ai_workspace.control_plane] ca_file` has to trust the certificate that host presents.
-- `[ai_workspace.gateway] controlplane_host` becomes the address your gateways reach, which is a separate decision from the address AI Workspace uses.
+- `[ai_workspace.gateway] controlplane_host` becomes the address your gateways reach, which is a separate decision from the address AI & Agent Control Plane uses.
 
-The encryption key and the database connection belong to the Platform API, so they stay on the control plane host alone. See [Change the ports AI Workspace uses](../setting-up/ports.md) for the difference between those two control plane addresses.
+The encryption key and the database connection belong to the Platform API, so they stay on the control plane host alone. See [Change the ports AI & Agent Control Plane uses](../setting-up/ports.md) for the difference between those two control plane addresses.
 
 ## Step 1: Collect the values you'll need
 
@@ -86,11 +86,11 @@ Run the database itself in high availability. A single database server leaves th
 
 You point the Platform API at the database in the config file in [Step 6](#step-6-write-the-configuration).
 
-## Step 3: Register AI Workspace with your identity provider
+## Step 3: Register AI & Agent Control Plane with your identity provider { #step-3-register-ai-workspace-with-your-identity-provider }
 
 File-based authentication is for the quickstart. Production delegates login to your provider.
 
-Register AI Workspace as a **confidential** web application, not a single-page application. The BFF exchanges the authorization code on the back channel using a client secret, and a public-client registration is refused at the token endpoint.
+Register AI & Agent Control Plane as a **confidential** web application, not a single-page application. The BFF exchanges the authorization code on the back channel using a client secret, and a public-client registration is refused at the token endpoint.
 
 On the application, configure:
 
@@ -102,7 +102,7 @@ On the application, configure:
 
 Then decide how privileges reach the token. If your provider can register the platform's `ap:*` scopes, use scope-based authorization. If it can't, use role-based authorization and a shared role-to-scope mapping file, as shown in [Step 11](#harden-step-2-keep-authorization-enforced-and-matched).
 
-For the full walkthrough, including claim mappings and the scope registration script, see [Connect an identity provider to AI Workspace](../setting-up/authentication/connect-an-identity-provider.md).
+For the full walkthrough, including claim mappings and the scope registration script, see [Connect an identity provider to AI & Agent Control Plane](../setting-up/authentication/connect-an-identity-provider.md).
 
 **Before you continue:** copy the client ID and client secret into your secret manager.
 
@@ -161,7 +161,7 @@ services:
       - ./secrets/oidc_client_secret:/secrets/ai-workspace/oidc_client_secret:ro
 ```
 
-A `file` token reads only from an allowed directory: `/etc/platform-api` and `/secrets/platform-api` for the Platform API, `/etc/ai-workspace` and `/secrets/ai-workspace` for AI Workspace. Set `APIP_CONFIG_FILE_SOURCE_ALLOWLIST` to a comma-separated list to replace those defaults.
+A `file` token reads only from an allowed directory: `/etc/platform-api` and `/secrets/platform-api` for the Platform API, `/etc/ai-workspace` and `/secrets/ai-workspace` for AI & Agent Control Plane. Set `APIP_CONFIG_FILE_SOURCE_ALLOWLIST` to a comma-separated list to replace those defaults.
 
 You confirm that every secret resolves when you start the stack in [Step 7](#step-7-start-the-deployment). For rotation and external secret managers, see [Provision secrets and keys](secrets-and-keys.md).
 
@@ -249,7 +249,7 @@ Three values in this step are worth getting right the first time, because each f
 - **The Platform API's validator has to match the tokens it receives.** In `idp` mode, set the JWKS URL and issuer to your provider's. Left on another mode, login works and every proxied call fails with an authentication error, because the workspace and the control plane disagree about who validates the token.
 - **`[ai_workspace.control_plane] ca_file`** has to cover the issuer of the Platform API's certificate, as in [Step 5](#tls-step-3-make-the-bff-verify-the-platform-api). When it doesn't, the workspace returns `502` and mentions certificate verification. Point it at the correct CA bundle. Setting `tls_skip_verify` instead removes the check that makes the hop trustworthy.
 
-The distribution ships a single `configs/config.toml` holding both services' settings. Each service reads only its own root table: the Platform API reads `[platform_api.*]`, and AI Workspace reads `[ai_workspace.*]`. The shipped `docker-compose.yaml` mounts that one file into both containers.
+The distribution ships a single `configs/config.toml` holding both services' settings. Each service reads only its own root table: the Platform API reads `[platform_api.*]`, and AI & Agent Control Plane reads `[ai_workspace.*]`. The shipped `docker-compose.yaml` mounts that one file into both containers.
 
 Start with the Platform API's tables. This is the control plane's database, identity provider, and listener:
 
@@ -297,7 +297,7 @@ cert_file = "/app/data/certs/cert.pem"
 key_file  = "/app/data/certs/key.pem"
 ```
 
-Then, in the same file, point AI Workspace at that control plane and at the same identity provider:
+Then, in the same file, point AI & Agent Control Plane at that control plane and at the same identity provider:
 
 ```toml
 # configs/config.toml, continued
@@ -387,13 +387,13 @@ curl -fsk https://localhost:9643/healthz
 
 These two checks use `-k`, which skips certificate verification, because the certificate names your public hostname rather than `localhost`. That's acceptable for a liveness check on the host itself. Don't carry `-k` into anything that crosses a network, and don't take it as a precedent for the service-to-service hops, which verify properly. Step 8 checks the same endpoints through the public hostname with verification on.
 
-## Step 8: Expose AI Workspace { #expose }
+## Step 8: Expose AI & Agent Control Plane { #expose }
 
 The services are running but nothing outside can reach them. Put your reverse proxy or ingress in front, and forward the `/ai-workspace` path prefix untouched. A rewrite rule anywhere in the path produces a page that loads while every asset returns `404`, so check the proxy, the ingress, and any load balancer in front of them.
 
 ### Publish the workspace URL { #expose-step-1-publish-the-workspace-url }
 
-This nginx server block terminates TLS and proxies to the AI Workspace HTTPS listener. It has a generous read timeout and no response buffering, so streaming LLM responses work:
+This nginx server block terminates TLS and proxies to the AI & Agent Control Plane HTTPS listener. It has a generous read timeout and no response buffering, so streaming LLM responses work:
 
 ```nginx
 server {
@@ -447,7 +447,7 @@ Publish the Platform API to your gateways on its own hostname, restricted to the
 
 The workspace shows this address in its gateway setup instructions, from `[ai_workspace.gateway] controlplane_host` in the config file. Use `platform-api.example.com:443` when a proxy serves the hostname on the standard port, and `platform-api.example.com:9243` when you publish the Platform API port directly.
 
-For the reasoning behind each setting, see [Expose AI Workspace](expose-the-workspace.md).
+For the reasoning behind each setting, see [Expose AI & Agent Control Plane](expose-the-workspace.md).
 
 ## Step 9: Sign in
 
@@ -624,7 +624,7 @@ For the reasoning behind each setting, see [Harden the deployment](harden.md).
 
 ## Step 12: Connect AI gateways { #gateways }
 
-The control plane is ready for a data plane. Create a gateway in AI Workspace under **AI Gateways**, copy its registration token, and install the gateway runtime against the control plane address from step 1. The workspace shows that address to gateways from `[ai_workspace.gateway] controlplane_host`, which you set in [Step 6](#step-6-write-the-configuration) and exposed in [Step 8](#expose-step-2-expose-the-control-plane-for-gateways).
+The control plane is ready for a data plane. Create a gateway in AI & Agent Control Plane under **AI Gateways**, copy its registration token, and install the gateway runtime against the control plane address from step 1. The workspace shows that address to gateways from `[ai_workspace.gateway] controlplane_host`, which you set in [Step 6](#step-6-write-the-configuration) and exposed in [Step 8](#expose-step-2-expose-the-control-plane-for-gateways).
 
 The registration token is the gateway token the commands below ask for. Paste it at the `Registration token:` prompt, which keeps it in the `GW_TOKEN` shell variable only until it's written to a file.
 
@@ -754,7 +754,7 @@ For the reasoning behind each practice, see [Operate the deployment](operate.md)
 
 ## Optional: add the API Portal { #optional-add-the-api-portal }
 
-The API Portal is a separate product that shares this same Platform API control plane. It's off by default, and you can add it after AI Workspace is running without reinstalling anything. See [Optional: add the API Portal](overview.md#optional-add-the-api-portal).
+The API Portal is a separate product that shares this same Platform API control plane. It's off by default, and you can add it after AI & Agent Control Plane is running without reinstalling anything. See [Optional: add the API Portal](overview.md#optional-add-the-api-portal).
 
 The distribution ships the API Portal as a Compose profile named `api-portal`. Start that profile alongside the services you already run. It listens on port `9543`:
 
@@ -768,11 +768,11 @@ To make that the default for every `docker compose up`, set the profile list in 
 COMPOSE_PROFILES=platform-api,ai-workspace,api-portal
 ```
 
-The API Portal needs two secrets of its own: an at-rest encryption key and a session secret. `./scripts/setup.sh` generates both into `resources/keys/`. Provision them as managed secrets for production, the same way you handle the [AI Workspace keys](secrets-and-keys.md).
+The API Portal needs two secrets of its own: an at-rest encryption key and a session secret. `./scripts/setup.sh` generates both into `resources/keys/`. Provision them as managed secrets for production, the same way you handle the [AI & Agent Control Plane keys](secrets-and-keys.md).
 
 ## Related
 
 - [Production deployment overview](overview.md): the architecture behind these steps, and the decisions to make first
-- [Connect an identity provider to AI Workspace](../setting-up/authentication/connect-an-identity-provider.md): step 3 in full
+- [Connect an identity provider to AI & Agent Control Plane](../setting-up/authentication/connect-an-identity-provider.md): step 3 in full
 - [Connect a database to the Platform API](../setting-up/database.md): step 2 in full
-- [AI Workspace configuration and environment interpolation](../setting-up/configuration.md): how the tokens in step 6 resolve
+- [AI & Agent Control Plane configuration and environment interpolation](../setting-up/configuration.md): how the tokens in step 6 resolve

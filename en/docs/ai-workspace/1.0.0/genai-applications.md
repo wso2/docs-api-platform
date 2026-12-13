@@ -7,16 +7,16 @@ tags:
   - cloud
   - ai-workspace
   - genai-applications
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-06-22
 content_type: "concept"
 ---
 
 # GenAI applications
 
-A GenAI application represents a real AI application inside AI Workspace, with the API keys it uses attached to it. This gives you application-level visibility and control instead of tracking usage only at the individual key level.
+A GenAI application represents a real AI application inside AI & Agent Control Plane, with the API keys it uses attached to it. This gives you application-level visibility and control instead of tracking usage only at the individual key level.
 
-Without GenAI applications, usage is tied only to the API keys generated for large language model (LLM) providers or App LLM proxies. AI Workspace then tracks three metrics—models, tokens, and cost—against each key rather than against an application. That makes attribution hard when several developers generate keys for the same project.
+Without GenAI applications, usage is tied only to the API keys generated for large language model (LLM) providers or App LLM proxies. AI & Agent Control Plane then tracks three metrics—models, tokens, and cost—against each key rather than against an application. That makes attribution hard when several developers generate keys for the same project.
 
 With a GenAI application, you can:
 
@@ -40,7 +40,7 @@ Examples include customer support copilots, internal knowledge assistants, docum
 The typical flow is:
 
 1. Generate one or more API keys for an LLM provider or App LLM proxy.
-2. Create a GenAI application in the AI Workspace.
+2. Create a GenAI application in the AI & Agent Control Plane.
 3. Attach the generated API keys to that application.
 4. Invoke the gateway using those mapped keys.
 5. View analytics and usage for that application in Insights.
@@ -51,11 +51,11 @@ The same application can have multiple API keys mapped to it. This is useful whe
 
 - At least one configured [LLM provider](llm-providers/configure-provider.md) or [App LLM proxy](llm-proxies/configure-proxy.md)
 - At least one generated API key
-- Access to the AI Workspace project that holds the GenAI application
+- Access to the AI & Agent Control Plane project that holds the GenAI application
 
 ## Create a GenAI application
 
-1. Navigate to **AI Workspace** in your API Platform dashboard.
+1. Navigate to **AI & Agent Control Plane** in your API Management dashboard.
 2. Open **GenAI Applications** from the left navigation menu.
 3. Click **+ Create Application**.
 4. Provide the application details:

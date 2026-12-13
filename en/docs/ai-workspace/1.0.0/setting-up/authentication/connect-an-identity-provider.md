@@ -1,6 +1,6 @@
 ---
-title: "Connect an identity provider to AI Workspace"
-description: "Configure AI Workspace and the Platform API to delegate login to an OIDC identity provider: client registration, claim mappings, and authorization."
+title: "Connect an identity provider to AI & Agent Control Plane"
+description: "Configure AI & Agent Control Plane and the Platform API to delegate login to an OIDC identity provider: client registration, claim mappings, and authorization."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/setting-up/authentication/connect-an-identity-provider/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/setting-up/authentication/connect-an-identity-provider.md
 tags:
@@ -8,25 +8,25 @@ tags:
   - ai-workspace
   - authentication
   - oidc
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-31
 content_type: "how-to"
 ---
 
-# Connect an identity provider to AI Workspace
+# Connect an identity provider to AI & Agent Control Plane
 
-AI Workspace delegates user login to any identity provider (IdP) that speaks OpenID Connect (OIDC). This guide is written for the administrator who deploys AI Workspace, and it covers the configuration every IdP needs. For an example of these steps applied to one specific IdP, see [Set up Asgardeo as your identity provider](asgardeo-setup.md).
+AI & Agent Control Plane delegates user login to any identity provider (IdP) that speaks OpenID Connect (OIDC). This guide is written for the administrator who deploys AI & Agent Control Plane, and it covers the configuration every IdP needs. For an example of these steps applied to one specific IdP, see [Set up Asgardeo as your identity provider](asgardeo-setup.md).
 
 ## How OIDC login works here
 
-AI Workspace is served by a Backend-for-Frontend (BFF), and the BFF is the OIDC client — not the browser. It runs the whole authorization code exchange server-side, keeps the resulting tokens in a server-side session, and gives the browser only an `HttpOnly` cookie. Register AI Workspace as a **confidential** client, not a public or single-page application client.
+AI & Agent Control Plane is served by a Backend-for-Frontend (BFF), and the BFF is the OIDC client — not the browser. It runs the whole authorization code exchange server-side, keeps the resulting tokens in a server-side session, and gives the browser only an `HttpOnly` cookie. Register AI & Agent Control Plane as a **confidential** client, not a public or single-page application client.
 
 Two services need configuring, and they must agree:
 
-- **AI Workspace** sends users to the IdP and reads identity claims out of the returned token.
+- **AI & Agent Control Plane** sends users to the IdP and reads identity claims out of the returned token.
 - **Platform API** verifies every token against the IdP's JWKS endpoint and authorizes each request from the token's privileges.
 
-Both read the same `configs/config.toml` — AI Workspace from the `[ai_workspace.*]` tables, the Platform API from the `[platform_api.*]` tables.
+Both read the same `configs/config.toml` — AI & Agent Control Plane from the `[ai_workspace.*]` tables, the Platform API from the `[platform_api.*]` tables.
 
 ## What your identity provider must support
 
@@ -34,23 +34,23 @@ Check your IdP against these requirements before you start:
 
 | Requirement | Details |
 |-------------|---------|
-| OIDC discovery | Serves `/.well-known/openid-configuration` at its authority URL. AI Workspace discovers every endpoint from there, so you configure the authority and nothing else. |
+| OIDC discovery | Serves `/.well-known/openid-configuration` at its authority URL. AI & Agent Control Plane discovers every endpoint from there, so you configure the authority and nothing else. |
 | JWT access tokens | Access tokens are signed JWTs. The Platform API reads claims out of the token directly, so opaque tokens don't work. |
 | JWKS endpoint | Publishes the signing keys the Platform API verifies token signatures against. |
 | Confidential client | Issues a client secret. |
 | Authorization code and refresh token grants | Both enabled on the application. |
 | Custom claims | Emits organization identity in the token. Claim names are configurable, the claims themselves are required. |
 
-## Step 1: Register AI Workspace as a confidential client
+## Step 1: Register AI & Agent Control Plane as a confidential client
 
-In your IdP, create a confidential OIDC application with these settings. Replace `<your-domain>` with the address users reach AI Workspace at, including the port when it isn't 443—`localhost:9643` for the Docker Compose quickstart.
+In your IdP, create a confidential OIDC application with these settings. Replace `<your-domain>` with the address users reach AI & Agent Control Plane at, including the port when it isn't 443—`localhost:9643` for the Docker Compose quickstart.
 
 1. Set the authorized redirect URL to `https://<your-domain>/api/auth/callback`. This is the BFF's own server-side callback route, not a page in the app.
 2. Set the post-logout redirect URL to `https://<your-domain>/login`.
 3. Enable the **Authorization Code** and **Refresh Token** grants.
 4. Record the client ID and client secret.
 
-## Step 2: Emit the claims AI Workspace expects
+## Step 2: Emit the claims AI & Agent Control Plane expects
 
 Both services read user and organization identity out of the access token by claim name. The defaults are listed here; you can either configure your IdP to emit these names, or keep your IdP's names and map them in Step 4.
 
@@ -65,7 +65,7 @@ Both services read user and organization identity out of the access token by cla
 | `scope` | Space-separated scope string |
 | `roles` | The user's roles |
 
-The organization claims matter beyond display: AI Workspace creates an organization on a user's first login from them, and assigns it the region set in `[ai_workspace] default_org_region`.
+The organization claims matter beyond display: AI & Agent Control Plane creates an organization on a user's first login from them, and assigns it the region set in `[ai_workspace] default_org_region`.
 
 ## Step 3: Choose how privileges reach the token
 
@@ -125,9 +125,9 @@ roles        = "roles"
 
 Each value is either a flat top-level claim name or a dot-separated path into a nested claim. That path syntax is what accommodates providers that nest their claims — Keycloak puts roles under `realm_access.roles`, for example.
 
-## Step 5: Configure AI Workspace
+## Step 5: Configure AI & Agent Control Plane
 
-In the same file, point AI Workspace at the IdP:
+In the same file, point AI & Agent Control Plane at the IdP:
 
 {% raw %}
 
@@ -166,10 +166,10 @@ roles        = "roles"
 
 Four things to get right:
 
-- **`[ai_workspace.auth.authorization]`** needs the same `mode` as `[platform_api.auth.authorization]`. In role mode, mount the same mapping file into the `ai-workspace` container. The UI gates every action on the scopes `/api/session` reports, and AI Workspace derives those scopes from the token. In role mode it expands the `roles` claim through the mapping file. Omit this table, and the UI blocks operations the Platform API would authorize.
+- **`[ai_workspace.auth.authorization]`** needs the same `mode` as `[platform_api.auth.authorization]`. In role mode, mount the same mapping file into the `ai-workspace` container. The UI gates every action on the scopes `/api/session` reports, and AI & Agent Control Plane derives those scopes from the token. In role mode it expands the `roles` claim through the mapping file. Omit this table, and the UI blocks operations the Platform API would authorize.
 - **`authority`** is the issuer URL. Endpoints are discovered from it, so it must be the URL whose `/.well-known/openid-configuration` describes your IdP.
 - **`redirect_url`** must match the URL registered in Step 1 exactly, character for character.
-- **`[ai_workspace.auth.claim_mappings]`** must give every key it shares with `[platform_api.auth.claim_mappings]` the same value. Both services read the same token, so a mismatch means one of them reads the wrong claim. AI Workspace uses `username` and `email` to render the signed-in user, so they matter here as much as the organization claims. The table has no `user_id` key — only the Platform API maps that claim.
+- **`[ai_workspace.auth.claim_mappings]`** must give every key it shares with `[platform_api.auth.claim_mappings]` the same value. Both services read the same token, so a mismatch means one of them reads the wrong claim. AI & Agent Control Plane uses `username` and `email` to render the signed-in user, so they matter here as much as the organization claims. The table has no `user_id` key — only the Platform API maps that claim.
 
 Every `[ai_workspace.auth.oidc]` key except `scope` defaults to empty. In OIDC mode the server refuses to start until each one is set, so a misconfiguration fails at startup rather than at a user's first login.
 
@@ -193,7 +193,7 @@ Restart both services so they reload the configuration:
 docker compose up --force-recreate
 ```
 
-Open AI Workspace. Instead of the username and password form, you're redirected to your IdP's hosted login page, and land back in the workspace after signing in.
+Open AI & Agent Control Plane. Instead of the username and password form, you're redirected to your IdP's hosted login page, and land back in the workspace after signing in.
 
 If sign-in fails, the mismatch is usually in one of these:
 
@@ -218,5 +218,5 @@ The roles claim is the one that most often differs. These paths are known to wor
 
 - [Set up Asgardeo as your identity provider](asgardeo-setup.md): an example of these steps applied to Asgardeo, including scope registration
 - [Set up Microsoft Entra ID as your identity provider](entra-id-setup.md): these steps applied to Entra ID, where authorization runs on app roles rather than scope-based authorization, and an API access scope such as `api://<CLIENT_ID>/access` is still required to acquire a token
-- [Authentication in AI Workspace](overview.md): how identity provider authentication compares with file-based authentication
-- [AI Workspace configuration](../configuration.md): how interpolation tokens deliver values into `config.toml`
+- [Authentication in AI & Agent Control Plane](overview.md): how identity provider authentication compares with file-based authentication
+- [AI & Agent Control Plane configuration](../configuration.md): how interpolation tokens deliver values into `config.toml`

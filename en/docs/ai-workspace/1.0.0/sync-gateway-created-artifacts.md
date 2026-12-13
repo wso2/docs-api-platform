@@ -1,18 +1,18 @@
 ---
-title: "Manage gateway-deployed AI artifacts in AI Workspace"
-description: "Create an LLM provider template, LLM provider, LLM proxy, or MCP proxy on the AI Gateway and view the read-only copy that syncs up to AI Workspace."
+title: "Manage gateway-deployed AI artifacts in AI & Agent Control Plane"
+description: "Create an LLM provider template, LLM provider, LLM proxy, or MCP proxy on the AI Gateway and view the read-only copy that syncs up to AI & Agent Control Plane."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/sync-gateway-created-artifacts/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/sync-gateway-created-artifacts.md
 tags:
   - cloud
   - ai-workspace
   - ai-gateway
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-31
 content_type: "how-to"
 ---
 
-# Manage gateway-deployed AI artifacts in AI Workspace
+# Manage gateway-deployed AI artifacts in AI & Agent Control Plane
 
 You can create four kinds of AI artifact directly on the AI Gateway:
 
@@ -21,26 +21,26 @@ You can create four kinds of AI artifact directly on the AI Gateway:
 - **LLM Proxy**
 - **Model Context Protocol (MCP) Proxy**
 
-Each one syncs up to **AI Workspace** automatically, where it appears as a copy the gateway owns. The deployment fields the gateway runs the artifact from are **read-only**. Runtime-neutral details stay editable, such as the description, documentation, OpenAPI definitions, and template connection details. For the full breakdown, see [What you can and can't change in AI Workspace](#what-you-can-and-cant-change-in-ai-workspace).
+Each one syncs up to **AI & Agent Control Plane** automatically, where it appears as a copy the gateway owns. The deployment fields the gateway runs the artifact from are **read-only**. Runtime-neutral details stay editable, such as the description, documentation, OpenAPI definitions, and template connection details. For the full breakdown, see [What you can and can't change in AI & Agent Control Plane](#what-you-can-and-cant-change-in-ai-workspace).
 
 This is the reverse of the usual top-down flow:
 
-| | You create it in… | The AI Workspace copy is… |
+| | You create it in… | The AI & Agent Control Plane copy is… |
 |---|---|---|
-| **Top-down** | AI Workspace, then it's pushed to the gateway | editable—you own it |
-| **This guide (bottom-up)** | the gateway, then it's synced up to AI Workspace | read-only for deployment fields—the gateway owns them; runtime-neutral details stay editable |
+| **Top-down** | AI & Agent Control Plane, then it's pushed to the gateway | editable—you own it |
+| **This guide (bottom-up)** | the gateway, then it's synced up to AI & Agent Control Plane | read-only for deployment fields—the gateway owns them; runtime-neutral details stay editable |
 
-Because the gateway owns these artifacts, they keep serving traffic even if AI Workspace is temporarily unavailable, and any change you make on the gateway is synced up automatically.
+Because the gateway owns these artifacts, they keep serving traffic even if AI & Agent Control Plane is temporarily unavailable, and any change you make on the gateway is synced up automatically.
 
 ## Prerequisites
 
-- A gateway that's registered with, and can reach, your AI Workspace.
+- A gateway that's registered with, and can reach, your AI & Agent Control Plane.
 - Syncing enabled on the gateway. See [Enable the sync](#enable-the-sync); it's on by default.
-- For **LLM Proxies** and **MCP Proxies**, which belong to a project: the project they reference must already exist in your organization in AI Workspace.
+- For **LLM Proxies** and **MCP Proxies**, which belong to a project: the project they reference must already exist in your organization in AI & Agent Control Plane.
 
 ## Enable the sync
 
-Syncing is controlled by a single gateway setting, `deployment_sync_enabled`, which is **on by default**. It controls syncing in both directions between the gateway and AI Workspace.
+Syncing is controlled by a single gateway setting, `deployment_sync_enabled`, which is **on by default**. It controls syncing in both directions between the gateway and AI & Agent Control Plane.
 
 **File:** `config.toml`
 
@@ -53,9 +53,9 @@ insecure_skip_verify = false
 deployment_sync_enabled = true
 ```
 
-Set `insecure_skip_verify = true` only for local development against a known self-signed certificate. It disables verification of the AI Workspace TLS certificate, so never enable it in production.
+Set `insecure_skip_verify = true` only for local development against a known self-signed certificate. It disables verification of the AI & Agent Control Plane TLS certificate, so never enable it in production.
 
-Restart the gateway after changing the setting. When it's turned off, the gateway neither syncs its artifacts up nor receives artifacts from AI Workspace.
+Restart the gateway after changing the setting. When it's turned off, the gateway neither syncs its artifacts up nor receives artifacts from AI & Agent Control Plane.
 
 ## How the sync works
 
@@ -68,13 +68,13 @@ Create on the gateway ─┬─▶ takes effect immediately (starts serving traf
 
 The sync happens automatically in the background—you don't trigger it. A few things to know:
 
-- **Matched by name.** Each artifact is identified by the name you give it (`metadata.name`). Re-creating an artifact with the same name on the gateway updates the same AI Workspace copy instead of creating a duplicate.
+- **Matched by name.** Each artifact is identified by the name you give it (`metadata.name`). Re-creating an artifact with the same name on the gateway updates the same AI & Agent Control Plane copy instead of creating a duplicate.
 - **References use names.** An LLM provider names its template, and an LLM proxy names its provider. Create them in order — the template, then the provider, then the proxy — so each reference resolves. MCP proxies stand on their own.
-- **Most recent deployment wins.** If the same artifact is deployed on more than one gateway, AI Workspace shows the version from the most recent deployment.
+- **Most recent deployment wins.** If the same artifact is deployed on more than one gateway, AI & Agent Control Plane shows the version from the most recent deployment.
 
 ## Supported artifacts
 
-Four AI artifact kinds sync from the gateway to AI Workspace. You create them through the gateway's management API, under the base path `/api/management/v1` (default port `9090`):
+Four AI artifact kinds sync from the gateway to AI & Agent Control Plane. You create them through the gateway's management API, under the base path `/api/management/v1` (default port `9090`):
 
 | Kind | Management API endpoint | Belongs to a project? |
 |------|-------------------------|-----------------------|
@@ -107,7 +107,7 @@ The examples below use these conventions:
 
 ## Create the artifacts on the gateway
 
-This walkthrough builds a complete **LLM Proxy** together with the two artifacts it depends on: an **LLM Provider Template** and an **LLM Provider**. It then adds a standalone **MCP Proxy**. Each `curl` creates the artifact on the gateway. The artifact starts serving immediately and syncs to AI Workspace.
+This walkthrough builds a complete **LLM Proxy** together with the two artifacts it depends on: an **LLM Provider Template** and an **LLM Provider**. It then adds a standalone **MCP Proxy**. Each `curl` creates the artifact on the gateway. The artifact starts serving immediately and syncs to AI & Agent Control Plane.
 
 Create them in dependency order so each reference resolves:
 
@@ -116,7 +116,7 @@ LlmProviderTemplate ──(spec.template)──▶ LlmProvider ──(spec.provi
 ```
 
 !!! note
-    The LLM proxy and MCP proxy reference the project `default`. Make sure that project exists in your organization in AI Workspace first.
+    The LLM proxy and MCP proxy reference the project `default`. Make sure that project exists in your organization in AI & Agent Control Plane first.
 
 ### Step 1: Create the LLM provider template
 
@@ -245,45 +245,45 @@ yq '.spec.upstream.url = strenv(MCP_SERVER_URL) |
     --data-binary '@-'
 ```
 
-## View them in AI Workspace
+## View them in AI & Agent Control Plane
 
-The gateway syncs each artifact up automatically. Shortly after you create them, all four appear in AI Workspace as **read-only** copies, each keeping the name you gave it on the gateway.
+The gateway syncs each artifact up automatically. Shortly after you create them, all four appear in AI & Agent Control Plane as **read-only** copies, each keeping the name you gave it on the gateway.
 
-Open **AI Workspace** for the organization your gateway is registered with, then find each artifact in its section of the sidebar.
+Open **AI & Agent Control Plane** for the organization your gateway is registered with, then find each artifact in its section of the sidebar.
 
 ### LLM provider template
 
 The template appears under **Settings** > **LLM Provider Templates**:
 
-![LLM provider template synced from the gateway to AI Workspace](../../assets/img/ai-workspace/bottom-up/dp-to-cp-llm-provider-template.png)
+![LLM provider template synced from the gateway to AI & Agent Control Plane](../../assets/img/ai-workspace/bottom-up/dp-to-cp-llm-provider-template.png)
 
 ### LLM provider
 
 The provider appears under **LLM** > **LLM Providers**:
 
-![LLM provider synced from the gateway to AI Workspace](../../assets/img/ai-workspace/bottom-up/dp-to-cp-llm-provider.png)
+![LLM provider synced from the gateway to AI & Agent Control Plane](../../assets/img/ai-workspace/bottom-up/dp-to-cp-llm-provider.png)
 
 ### LLM proxy
 
 The proxy appears under **LLM** > **App LLM Proxies**, in the **Default** project:
 
-![LLM proxy synced from the gateway to AI Workspace](../../assets/img/ai-workspace/bottom-up/dp-to-cp-llm-proxy.png)
+![LLM proxy synced from the gateway to AI & Agent Control Plane](../../assets/img/ai-workspace/bottom-up/dp-to-cp-llm-proxy.png)
 
 ### MCP proxy
 
 The MCP proxy appears under **MCP** > **MCP Proxies**, in the **Default** project:
 
-![MCP proxy synced from the gateway to AI Workspace](../../assets/img/ai-workspace/bottom-up/dp-to-cp-mcp-proxy.png)
+![MCP proxy synced from the gateway to AI & Agent Control Plane](../../assets/img/ai-workspace/bottom-up/dp-to-cp-mcp-proxy.png)
 
 Open any of them to browse the full configuration. It opens in a read-only view — the edit and deploy actions are unavailable because the gateway owns the artifact.
 
 If an artifact hasn't appeared after a short wait, see [Troubleshooting](#troubleshooting).
 
-## What you can and can't change in AI Workspace
+## What you can and can't change in AI & Agent Control Plane { #what-you-can-and-cant-change-in-ai-workspace }
 
-A gateway-created artifact is **read-only** in AI Workspace because the gateway owns it. "Read-only" applies to anything the gateway uses to run the artifact — everything else stays editable.
+A gateway-created artifact is **read-only** in AI & Agent Control Plane because the gateway owns it. "Read-only" applies to anything the gateway uses to run the artifact — everything else stays editable.
 
-**You _can_ change things that don't affect how the gateway runs the artifact** (these stay in AI Workspace only):
+**You _can_ change things that don't affect how the gateway runs the artifact** (these stay in AI & Agent Control Plane only):
 
 - Its description and display name
 - Documentation and API (OpenAPI) definitions
@@ -305,20 +305,20 @@ A gateway-created artifact is **read-only** in AI Workspace because the gateway 
 
 - Deleting it while it's still deployed on a gateway (undeploy it from all gateways first)
 
-AI Workspace doesn't offer the actions it can't perform, and it declines an edit that would change how the gateway runs the artifact.
+AI & Agent Control Plane doesn't offer the actions it can't perform, and it declines an edit that would change how the gateway runs the artifact.
 
 ## Update and delete artifacts
 
-| On the gateway you… | In AI Workspace… |
+| On the gateway you… | In AI & Agent Control Plane… |
 |---------------------|----------------------|
 | **Update** the artifact | the read-only copy refreshes automatically |
 | **Delete** the artifact | the copy is kept (not removed) and shown as no longer deployed on that gateway, preserving a record of it |
 
 To re-sync an artifact after a hiccup, re-apply it on the gateway with the same definition.
 
-## If AI Workspace is temporarily unavailable
+## If AI & Agent Control Plane is temporarily unavailable
 
-Syncing is resilient. If AI Workspace can't be reached when you create or change an artifact:
+Syncing is resilient. If AI & Agent Control Plane can't be reached when you create or change an artifact:
 
 - The artifact still takes effect on the gateway and keeps serving traffic.
 - The gateway retries the sync automatically.
@@ -330,14 +330,14 @@ You can create artifacts on a gateway while it's disconnected, and they reconcil
 
 Some gateways run in **immutable** mode, where artifacts are loaded from on-disk configuration at startup rather than created through the management API (see [Immutable Gateway](../../ai-gateway/1.0.0/deployment/deployment-modes/immutable-gateway.md)).
 
-The sync behaves exactly the same for these gateways: artifacts loaded from files are synced up to AI Workspace just like ones created through the management API, with the same read-only copies and the same automatic reconciliation — no extra configuration. An immutable, file-driven gateway is still fully visible in AI Workspace.
+The sync behaves exactly the same for these gateways: artifacts loaded from files are synced up to AI & Agent Control Plane just like ones created through the management API, with the same read-only copies and the same automatic reconciliation — no extra configuration. An immutable, file-driven gateway is still fully visible in AI & Agent Control Plane.
 
 ## Troubleshooting
 
-### An artifact I created on the gateway doesn't appear in AI Workspace
+### An artifact I created on the gateway doesn't appear in AI & Agent Control Plane
 
 - **Syncing is turned off.** Set `deployment_sync_enabled = true` in the gateway's `config.toml` and restart the gateway.
-- **The AI Workspace can't be reached.** The artifact still works on the gateway; the sync retries automatically and catches up once the connection is restored. Check that the gateway is connected to AI Workspace.
+- **The AI & Agent Control Plane can't be reached.** The artifact still works on the gateway; the sync retries automatically and catches up once the connection is restored. Check that the gateway is connected to AI & Agent Control Plane.
 - **The project doesn't exist** (LLM proxy or MCP proxy). These belong to a project. Create the project named in the artifact's `project-id` annotation in your organization, then re-apply the artifact on the gateway:
 
     ```yaml
@@ -348,12 +348,12 @@ The sync behaves exactly the same for these gateways: artifacts loaded from file
 
 - **A referenced artifact isn't there yet.** An LLM provider needs its template, and an LLM proxy needs its provider. Create them in order: the template, then the provider, then the proxy. The dependent artifact catches up on its own once the artifact it references has synced.
 
-### I can't edit, deploy, or delete a gateway-created artifact in AI Workspace
+### I can't edit, deploy, or delete a gateway-created artifact in AI & Agent Control Plane
 
-This is expected—the gateway owns the artifact, so its deployment fields are read-only in AI Workspace.
+This is expected—the gateway owns the artifact, so its deployment fields are read-only in AI & Agent Control Plane.
 
 - Make configuration and deployment changes on the **gateway**; they sync up automatically.
 - You can still edit runtime-neutral details: the description, display name, documentation, OpenAPI definitions, and, for an LLM provider template, its connection details and logo.
-- To delete it from AI Workspace, first undeploy it from **all** gateways it was deployed to, then delete.
+- To delete it from AI & Agent Control Plane, first undeploy it from **all** gateways it was deployed to, then delete.
 
 See [What you can and can't change](#what-you-can-and-cant-change-in-ai-workspace) for the full list.

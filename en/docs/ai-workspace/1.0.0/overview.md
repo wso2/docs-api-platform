@@ -1,5 +1,5 @@
 ---
-title: "AI Workspace overview"
+title: "AI & Agent Control Plane overview"
 description: "Centrally manage AI gateways, LLM providers, proxies, policies, and secrets from a single control plane."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/overview/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/overview.md
@@ -7,14 +7,14 @@ tags:
   - cloud
   - ai-workspace
   - overview
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-01
 content_type: "overview"
 ---
 
-# AI Workspace overview
+# AI & Agent Control Plane overview
 
-AI Workspace is the control plane for managing how your applications access AI services. It's intended for platform teams and developers who govern large language model (LLM) traffic across an organization.
+AI & Agent Control Plane is the control plane for managing how your applications access AI services. It's intended for platform teams and developers who govern large language model (LLM) traffic across an organization.
 
 From one console, you can do the following:
 
@@ -24,11 +24,11 @@ From one console, you can do the following:
 - Manage credentials.
 - Deploy these configurations to your gateways.
 
-Instead of configuring each gateway or application separately, AI Workspace gives you a central place to manage and govern AI traffic across your organization.
+Instead of configuring each gateway or application separately, AI & Agent Control Plane gives you a central place to manage and govern AI traffic across your organization.
 
-## How AI Workspace works
+## How AI & Agent Control Plane works
 
-AI Workspace manages your AI configuration, and the AI Gateway processes requests. The following diagram shows how the two relate:
+AI & Agent Control Plane manages your AI configuration, and the AI Gateway processes requests. The following diagram shows how the two relate:
 
 ```text
                          AI Workspace
@@ -47,21 +47,21 @@ Applications ────────► AI Gateway ────────► 
 
 A typical workflow has these steps:
 
-1. Connect an AI Gateway to AI Workspace.
+1. Connect an AI Gateway to AI & Agent Control Plane.
 2. Configure AI artifacts, such as LLM providers, App LLM proxies, and Model Context Protocol (MCP) proxies.
 3. Apply policies such as guardrails and rate limits.
 4. Deploy the configuration to one or more gateways.
 5. Send application traffic through the deployed gateway.
 
-Changes you make in AI Workspace don't affect live traffic until you deploy them to a gateway.
+Changes you make in AI & Agent Control Plane don't affect live traffic until you deploy them to a gateway.
 
 ## What you can manage
 
 ### AI gateways
 
-Connect and manage the AI Gateway runtimes that process your AI traffic. In AI Workspace, you can do the following:
+Connect and manage the AI Gateway runtimes that process your AI traffic. In AI & Agent Control Plane, you can do the following:
 
-- Register gateways with AI Workspace.
+- Register gateways with AI & Agent Control Plane.
 - Deploy artifacts to one or more gateways.
 - Monitor gateway status.
 - View where artifacts are deployed.
@@ -106,9 +106,9 @@ To store and reference a credential, see [Secrets management](secrets-management
 
 ## Control plane and data plane
 
-AI Workspace and AI Gateway work together as the control plane and the data plane. The following table compares their roles:
+AI & Agent Control Plane and AI Gateway work together as the control plane and the data plane. The following table compares their roles:
 
-| | AI Workspace | AI Gateway |
+| | AI & Agent Control Plane | AI Gateway |
 |---|---|---|
 | **Role** | Control plane | Data plane |
 | **Purpose** | Manage AI configurations and policies | Process AI traffic |
@@ -119,28 +119,28 @@ The workspace tracks which artifacts are deployed to which gateways. For example
 
 To configure and operate the gateway runtime directly, see the [AI Gateway documentation](../../ai-gateway/1.2.0/overview.md).
 
-## Configure AI Workspace
+## Configure AI & Agent Control Plane
 
-Before you create AI artifacts, you can configure how AI Workspace runs. The following table lists the available configuration topics:
+Before you create AI artifacts, you can configure how AI & Agent Control Plane runs. The following table lists the available configuration topics:
 
 | Topic | Description |
 |---|---|
 | [Configuration and interpolation](setting-up/configuration.md) | Configure services using `config.toml`, environment variables, and mounted files |
-| [Ports](setting-up/ports.md) | Configure the ports that AI Workspace uses |
+| [Ports](setting-up/ports.md) | Configure the ports that AI & Agent Control Plane uses |
 | [Database](setting-up/database.md) | Configure PostgreSQL or SQL Server for artifact storage |
 | [Authentication](setting-up/authentication/overview.md) | Configure local authentication or an OpenID Connect (OIDC) identity provider |
 
 ## Create and deploy artifacts
 
-AI Workspace supports several ways to create and manage artifacts. The following table lists the available methods:
+AI & Agent Control Plane supports several ways to create and manage artifacts. The following table lists the available methods:
 
 | Method | Description |
 |---|---|
-| AI Workspace | Create and manage artifacts from the AI Workspace console |
+| AI & Agent Control Plane | Create and manage artifacts from the AI & Agent Control Plane console |
 | AI Gateway | Create artifacts through the gateway management API or configuration files |
 | Continuous integration and continuous delivery (CI/CD) | Manage artifacts as files in source control and deploy them using the `ap` CLI |
 
-To set up a Git-based workflow, see [AI Workspace CI/CD](ci-cd/overview.md). To bring artifacts that a gateway created back into the workspace, see [Sync gateway-created artifacts](sync-gateway-created-artifacts.md).
+To set up a Git-based workflow, see [AI & Agent Control Plane CI/CD](ci-cd/overview.md). To bring artifacts that a gateway created back into the workspace, see [Sync gateway-created artifacts](sync-gateway-created-artifacts.md).
 
 ## Monitor AI traffic
 
@@ -155,7 +155,7 @@ To view this information and understand AI usage across applications and consume
 
 ## Where to start
 
-If you haven't used AI Workspace before, follow [Get started with AI Workspace](getting-started.md). It walks you through running AI Workspace locally, connecting your first AI Gateway, and configuring an LLM provider.
+If you haven't used AI & Agent Control Plane before, follow [Get started with AI & Agent Control Plane](getting-started.md). It walks you through running AI & Agent Control Plane locally, connecting your first AI Gateway, and configuring an LLM provider.
 
 Otherwise, choose the path that matches what you want to do:
 

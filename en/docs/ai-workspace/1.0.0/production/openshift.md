@@ -1,6 +1,6 @@
 ---
-title: "Deploy AI Workspace on OpenShift"
-description: "Deploy AI Workspace and the Platform API on Red Hat OpenShift with the ai-workspace Helm chart, exposed through OpenShift Routes."
+title: "Deploy AI & Agent Control Plane on OpenShift"
+description: "Deploy AI & Agent Control Plane and the Platform API on Red Hat OpenShift with the ai-workspace Helm chart, exposed through OpenShift Routes."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/openshift/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/openshift.md
 tags:
@@ -9,17 +9,17 @@ tags:
   - deployment
   - kubernetes
   - helm
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-24
 content_type: "how-to"
 ---
 
-# Deploy AI Workspace on OpenShift
+# Deploy AI & Agent Control Plane on OpenShift
 
-This guide is for cluster operators who deploy AI Workspace on Red Hat OpenShift. You install it with the `ai-workspace` Helm chart, which deploys two components:
+This guide is for cluster operators who deploy AI & Agent Control Plane on Red Hat OpenShift. You install it with the `ai-workspace` Helm chart, which deploys two components:
 
 - The Platform API, the shared control plane.
-- The AI Workspace UI, a web app served by a backend for frontend (BFF).
+- The AI & Agent Control Plane UI, a web app served by a backend for frontend (BFF).
 
 The charts are the same ones you use on standard Kubernetes, and the configuration model is identical. On OpenShift, Security Context Constraints (SCCs) decide which user ID (UID) and group IDs a pod runs with. Depending on the SCC, OpenShift assigns a random UID from the project's range or runs the UID that the pod requests. Both components write only to mounted volumes, so the released images run under either model without changes. The charts expose the security contexts as values, so you can match them to the SCC that your cluster applies, as described in [OpenShift security context](#security-context).
 
@@ -32,7 +32,7 @@ Each component creates an OpenShift **Route** for external access, so you don't 
     2. **cert-manager or your own TLS Secrets**: they provide the HTTPS certificates of both components.
     3. **A StorageClass**: the Platform API stores its SQLite database in a PersistentVolumeClaim (PVC). The cluster needs a default StorageClass, or you set one explicitly.
     4. **Chart 1.0.1 or later**: earlier charts have no OpenShift values, so they create no Routes and report no error.
-    5. **Images at update level 0.16.0.4 (Platform API) and 1.0.0.6 (AI Workspace) or later**: you set them in [Step 6](#step-6). Update levels are available with a WSO2 subscription.
+    5. **Images at update level 0.16.0.4 (Platform API) and 1.0.0.6 (AI & Agent Control Plane) or later**: you set them in [Step 6](#step-6). Update levels are available with a Choreo Labs subscription.
 
 ## Step 1: Install the required tools { #step-1 }
 
@@ -133,9 +133,9 @@ The script does the following:
 - Prints the **generated admin password once**. Store it right away. There's no `admin/admin` default.
 - Writes `values-secrets.yaml`, which holds only the Secret names and is safe to commit.
 
-The AI Workspace UI needs its own Secret only for OpenID Connect (OIDC) login. For that and the other optional inputs, see the [AI Workspace chart README](https://github.com/wso2/api-platform/blob/main/kubernetes/helm/ai-workspace-helm-chart/README.md#step-1-generate-the-secrets). For what each secret protects, see [Provision secrets and keys](secrets-and-keys.md).
+The AI & Agent Control Plane UI needs its own Secret only for OpenID Connect (OIDC) login. For that and the other optional inputs, see the [AI & Agent Control Plane chart README](https://github.com/wso2/api-platform/blob/main/kubernetes/helm/ai-workspace-helm-chart/README.md#step-1-generate-the-secrets). For what each secret protects, see [Provision secrets and keys](secrets-and-keys.md).
 
-## Step 6: Deploy AI Workspace { #step-6 }
+## Step 6: Deploy AI & Agent Control Plane { #step-6 }
 
 1. Get your cluster's apps domain. OpenShift uses it to generate Route hosts:
 
@@ -167,7 +167,7 @@ The AI Workspace UI needs its own Secret only for OpenID Connect (OIDC) login. F
         enabled: true
     ```
 
-    To use your own hostnames, set `ai-workspace-ui.openshift.routes.aiWorkspace.hostname` and `platform-api.openshift.routes.platformApi.hostname`. Use the AI Workspace hostname in `domain`, and the Platform API hostname with port `443` in `controlplaneHost`.
+    To use your own hostnames, set `ai-workspace-ui.openshift.routes.aiWorkspace.hostname` and `platform-api.openshift.routes.platformApi.hostname`. Use the AI & Agent Control Plane hostname in `domain`, and the Platform API hostname with port `443` in `controlplaneHost`.
 
     **Platform API certificate**: the BFF calls the Platform API in the cluster at `https://ai-workspace-platform-api:9243` and verifies its certificate. The chart's default certificate is self-signed and issued for `platform-api.localhost`, so verification fails. Choose one of the following:
 
@@ -188,8 +188,8 @@ The AI Workspace UI needs its own Secret only for OpenID Connect (OIDC) login. F
 
     **Images**: use the update-level images.
 
-    !!! note "Use Platform API 0.16.0.4 and AI Workspace 1.0.0.6 or later"
-        These update levels are verified on OpenShift. With a WSO2 subscription, create the registry pull Secret in the project, as described in [WSO2 Subscription Users](../../../api-gateway/1.2.0/deployment/high-availability-production-deployment.md#wso2-subscription-users), and set it in `global.wso2.subscription.imagePullSecret`. The chart then pulls from `registry.wso2.com/wso2-api-platform/`, but it keeps the default tags, so set the update-level tags too:
+    !!! note "Use Platform API 0.16.0.4 and AI & Agent Control Plane 1.0.0.6 or later"
+        These update levels are verified on OpenShift. With a Choreo Labs subscription, create the registry pull Secret in the project, as described in [Choreo Labs Subscription Users](../../../api-gateway/1.2.0/deployment/high-availability-production-deployment.md#wso2-subscription-users), and set it in `global.wso2.subscription.imagePullSecret`. The chart then pulls from `registry.wso2.com/wso2-api-platform/`, but it keeps the default tags, so set the update-level tags too:
 
         ```yaml
         global:
@@ -251,9 +251,9 @@ ai-workspace-platform-api   ai-workspace-platform-api-<PROJECT-NAME>.<APPS_DOMAI
 
 The Service ports are named `http`, but they serve HTTPS. The Routes pass the TLS connections through to the components. To change the hostnames or the TLS termination, see [Route configuration](#routes).
 
-## Step 8: Sign in to AI Workspace { #step-8 }
+## Step 8: Sign in to AI & Agent Control Plane { #step-8 }
 
-1. Get the AI Workspace URL and open it in a browser:
+1. Get the AI & Agent Control Plane URL and open it in a browser:
 
     ```bash
     echo "https://$(oc get route ai-workspace-ai-workspace -n <PROJECT-NAME> -o jsonpath='{.spec.host}')/ai-workspace/"
@@ -265,7 +265,7 @@ To connect AI gateways to the Platform API Route, see [Connect AI gateways](conn
 
 ## Production configuration { #production-configuration }
 
-Steps 1 to 8 install AI Workspace with the chart's defaults, which suit an evaluation. This section takes it to production on OpenShift. OpenShift uses the same charts and values as the [Kubernetes deployment guide](deploy-on-kubernetes.md), with `oc` in place of `kubectl`. Apply each values change with the same `helm upgrade --install` command as in [Step 6](#step-6).
+Steps 1 to 8 install AI & Agent Control Plane with the chart's defaults, which suit an evaluation. This section takes it to production on OpenShift. OpenShift uses the same charts and values as the [Kubernetes deployment guide](deploy-on-kubernetes.md), with `oc` in place of `kubectl`. Apply each values change with the same `helm upgrade --install` command as in [Step 6](#step-6).
 
 !!! note "On OpenShift"
     Keep the `openshift` blocks from [Step 6](#step-6), which create the Routes, and add the security context values for your SCC from [OpenShift security context](#security-context).
@@ -296,11 +296,11 @@ Run the database itself in high availability. A single database server leaves th
 
 You point the Platform API at the database in the values file in [Step 6](#production-step-6).
 
-### Step 3: Register AI Workspace with your identity provider
+### Step 3: Register AI & Agent Control Plane with your identity provider
 
 File-based authentication is for the quickstart. Production delegates login to your provider.
 
-Register AI Workspace as a **confidential** web application, not a single-page application. The BFF exchanges the authorization code on the back channel using a client secret, and a public-client registration is refused at the token endpoint.
+Register AI & Agent Control Plane as a **confidential** web application, not a single-page application. The BFF exchanges the authorization code on the back channel using a client secret, and a public-client registration is refused at the token endpoint.
 
 On the application, configure:
 
@@ -312,7 +312,7 @@ On the application, configure:
 
 Then decide how privileges reach the token. If your provider can register the platform's `ap:*` scopes, use scope-based authorization. If it can't, use role-based authorization and a shared role-to-scope mapping file, as shown in [Step 8](#openshift-harden-step-2-keep-authorization-enforced-and-matched).
 
-For the full walkthrough, including claim mappings and the scope registration script, see [Connect an identity provider to AI Workspace](../setting-up/authentication/connect-an-identity-provider.md).
+For the full walkthrough, including claim mappings and the scope registration script, see [Connect an identity provider to AI & Agent Control Plane](../setting-up/authentication/connect-an-identity-provider.md).
 
 **Before you continue:** copy the client ID and client secret into your secret manager.
 
@@ -634,7 +634,7 @@ ai-workspace-ui:
 
 A few notes on that file:
 
-- The Routes publish AI Workspace and the Platform API on the hostnames you set, so you don't need an Ingress. Use the AI Workspace hostname in `domain` and the redirect URLs, and the Platform API hostname in `controlplaneHost`, and create DNS records that point them at the cluster's router.
+- The Routes publish AI & Agent Control Plane and the Platform API on the hostnames you set, so you don't need an Ingress. Use the AI & Agent Control Plane hostname in `domain` and the redirect URLs, and the Platform API hostname in `controlplaneHost`, and create DNS records that point them at the cluster's router.
 - The Platform API's Route passes TLS through, so one certificate serves both the BFF, which calls the Service name `ai-workspace-platform-api`, and the gateways, which call `platform-api.example.com`. The values list both names. A public CA can't issue for the Service name, so use a CA that the BFF and your gateways both trust, as in [Step 5](#openshift-tls-step-3-make-the-bff-verify-the-platform-api). To give gateways a publicly trusted certificate instead, switch the Platform API's Route to `reencrypt`, as described in [Route configuration](#routes).
 - The connection keys sit under `config.database.postgres` whatever driver you set, so use that same block for SQL Server.
 - `sslRootCert` names the CA that signed your database server's certificate, not the CA of the Platform API's own certificate. The chart doesn't mount that file, so `platform-api.deployment` mounts it from a ConfigMap. Create the ConfigMap before you install:
@@ -682,7 +682,7 @@ oc -n <PROJECT-NAME> logs deploy/ai-workspace-platform-api | grep -i -E 'error|f
 
 #### Sign in { #production-sign-in }
 
-Open `https://workspace.example.com/ai-workspace`, the AI Workspace Route's host, and sign in through your identity provider. This is the first end-to-end test, and it exercises the certificate, the Route, the identity provider registration, and the BFF's connection to the Platform API at once.
+Open `https://workspace.example.com/ai-workspace`, the AI & Agent Control Plane Route's host, and sign in through your identity provider. This is the first end-to-end test, and it exercises the certificate, the Route, the identity provider registration, and the BFF's connection to the Platform API at once.
 
 Then confirm authorization works, not just authentication. Sign in as a user with a read-only role and check that management actions are unavailable. Login succeeding while every action returns `403` means the token carries no `ap:*` privileges, or the two services disagree on the authorization mode.
 
@@ -878,7 +878,7 @@ ai-workspace-ui:
         readOnly: true
 ```
 
-Configure both services with the same `mode` and the same role-to-scope mapping. The Platform API chart renders the `roles` list into its `<release-name>-platform-api-config` ConfigMap and mounts it at the path above. The AI Workspace chart has no `roles` setting and mounts no mapping file, so mount the same ConfigMap key into the AI Workspace pod, as shown. Without the file, AI Workspace stops at startup with `role_to_scope_mapping file … could not be read`.
+Configure both services with the same `mode` and the same role-to-scope mapping. The Platform API chart renders the `roles` list into its `<release-name>-platform-api-config` ConfigMap and mounts it at the path above. The AI & Agent Control Plane chart has no `roles` setting and mounts no mapping file, so mount the same ConfigMap key into the AI & Agent Control Plane pod, as shown. Without the file, AI & Agent Control Plane stops at startup with `role_to_scope_mapping file … could not be read`.
 
 A scope the Platform API doesn't declare fails startup, so a typo surfaces at install. Both services read the mapping only at startup, so restart both after you change the roles.
 
@@ -982,7 +982,7 @@ ai-workspace-ui:
     pullPolicy: IfNotPresent
 ```
 
-With a WSO2 subscription, set the pull secret once. The chart attaches it to every pod and rewrites the default image repositories to the subscription registry:
+With a Choreo Labs subscription, set the pull secret once. The chart attaches it to every pod and rewrites the default image repositories to the subscription registry:
 
 ```yaml
 global:
@@ -1004,7 +1004,7 @@ For the reasoning behind each setting, see [Harden the deployment](harden.md).
 
 ### Step 9: Connect AI gateways { #openshift-gateways }
 
-The control plane is ready for a data plane. Create a gateway in AI Workspace under **AI Gateways**, copy its registration token, and install the gateway runtime against the control plane address you collected in Step 1 of [Production configuration](#production-configuration). The workspace shows that address to gateways from `ai-workspace-ui.config.gateway.controlplaneHost`, which the values file in [Step 6](#production-step-6) sets to the Platform API Route's hostname on port `443`.
+The control plane is ready for a data plane. Create a gateway in AI & Agent Control Plane under **AI Gateways**, copy its registration token, and install the gateway runtime against the control plane address you collected in Step 1 of [Production configuration](#production-configuration). The workspace shows that address to gateways from `ai-workspace-ui.config.gateway.controlplaneHost`, which the values file in [Step 6](#production-step-6) sets to the Platform API Route's hostname on port `443`.
 
 The registration token is the gateway token the commands below ask for. Paste it at the `Registration token:` prompt, which keeps it in the `GW_TOKEN` shell variable only until it's written to a file.
 
@@ -1250,7 +1250,7 @@ The following table describes the Route properties:
 |---|---|
 | `<component>.openshift.enabled` | Renders the component's Route. |
 | `platform-api.openshift.routes.platformApi.enabled` | Creates the Platform API Route. Gateways outside the cluster reach the Platform API through it. Turn it off to keep the Platform API internal. |
-| `ai-workspace-ui.openshift.routes.aiWorkspace.enabled` | Creates the AI Workspace Route. |
+| `ai-workspace-ui.openshift.routes.aiWorkspace.enabled` | Creates the AI & Agent Control Plane Route. |
 | `<component>.openshift.routes.<route>.hostname` | The Route host. If it's empty, OpenShift generates one. |
 | `<component>.openshift.routes.<route>.annotations` and `labels` | Extra metadata, such as router timeouts. |
 | `<component>.openshift.routes.tls.termination` | `passthrough` or `reencrypt`. The Services serve HTTPS only, so the chart rejects `edge` at install time. |
@@ -1310,13 +1310,13 @@ The following samples show each termination type:
               -----END CERTIFICATE-----
     ```
 
-For where TLS terminates in general, see [Secure traffic with TLS](tls.md). For the public hostnames and redirect URLs, see [Expose AI Workspace](expose-the-workspace.md).
+For where TLS terminates in general, see [Secure traffic with TLS](tls.md). For the public hostnames and redirect URLs, see [Expose AI & Agent Control Plane](expose-the-workspace.md).
 
 ### Storage { #storage }
 
 The Platform API stores its SQLite database in a PVC. The chart keeps the PVC after `helm uninstall` (`helm.sh/resource-policy: keep`). The pod's `fsGroup` makes the volume writable. Depending on the SCC, OpenShift assigns the `fsGroup` or you set it in the security context values (see [OpenShift security context](#security-context)).
 
-Set `platform-api.persistence.storageClass` to choose a StorageClass. The AI Workspace UI is stateless and needs no storage.
+Set `platform-api.persistence.storageClass` to choose a StorageClass. The AI & Agent Control Plane UI is stateless and needs no storage.
 
 ## Troubleshooting
 
@@ -1360,7 +1360,7 @@ Set `platform-api.persistence.storageClass` to choose a StorageClass. The AI Wor
 
 ### Sign-in fails with a certificate error
 
-**Symptom:** Sign-in fails with `login failed`. The AI Workspace logs contain `tls: failed to verify certificate: x509: certificate is valid for platform-api.localhost, ...` or `certificate signed by unknown authority` for the Platform API.
+**Symptom:** Sign-in fails with `login failed`. The AI & Agent Control Plane logs contain `tls: failed to verify certificate: x509: certificate is valid for platform-api.localhost, ...` or `certificate signed by unknown authority` for the Platform API.
 
 **Cause:** The BFF can't verify the Platform API's certificate.
 
@@ -1368,7 +1368,7 @@ Set `platform-api.persistence.storageClass` to choose a StorageClass. The AI Wor
 
 ### The Service stays pending with no external IP
 
-**Symptom:** `oc get svc -n <PROJECT-NAME>` shows the AI Workspace Service as `LoadBalancer`, with `EXTERNAL-IP` set to `<pending>`.
+**Symptom:** `oc get svc -n <PROJECT-NAME>` shows the AI & Agent Control Plane Service as `LoadBalancer`, with `EXTERNAL-IP` set to `<pending>`.
 
 **Fix:** Set `ai-workspace-ui.service.type: ClusterIP`. The Route doesn't need a `LoadBalancer` Service.
 

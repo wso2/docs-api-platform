@@ -1,28 +1,28 @@
 ---
-title: "AI Workspace configuration and environment interpolation"
-description: "How AI Workspace and the Platform API load config.toml, inject environment values and mounted files through interpolation tokens, and keep secrets out of it."
+title: "AI & Agent Control Plane configuration and environment interpolation"
+description: "How AI & Agent Control Plane and the Platform API load config.toml, inject environment values and mounted files through interpolation tokens, and keep secrets out of it."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/setting-up/configuration/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/setting-up/configuration.md
 tags:
   - ai-workspace
   - configuration
   - interpolation
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-31
 content_type: "reference"
 ---
 
-# AI Workspace configuration and environment interpolation
+# AI & Agent Control Plane configuration and environment interpolation
 
-The AI Workspace stack has two services: the AI Workspace Backend-for-Frontend (BFF) and the Platform API it proxies to. Each reads its configuration from a TOML file (`config.toml`) layered over built-in defaults.
+The AI & Agent Control Plane stack has two services: the AI & Agent Control Plane Backend-for-Frontend (BFF) and the Platform API it proxies to. Each reads its configuration from a TOML file (`config.toml`) layered over built-in defaults.
 
-This page explains how each service loads its config file. It also covers how environment values and mounted files are injected through interpolation tokens, how to keep sensitive values out of the file, and how to provision or rotate the credentials those tokens resolve to. For first-time setup, see [Get started with AI Workspace](../getting-started.md).
+This page explains how each service loads its config file. It also covers how environment values and mounted files are injected through interpolation tokens, how to keep sensitive values out of the file, and how to provision or rotate the credentials those tokens resolve to. For first-time setup, see [Get started with AI & Agent Control Plane](../getting-started.md).
 
 ## How configuration is loaded
 
 Each service reads a TOML file mounted into its container, layered over that service's built-in defaults:
 
-- **AI Workspace (BFF)** — `/etc/ai-workspace/config.toml`; every key lives under the `[ai_workspace]` table.
+- **AI & Agent Control Plane (BFF)** — `/etc/ai-workspace/config.toml`; every key lives under the `[ai_workspace]` table.
 - **Platform API** — `/etc/platform-api/config.toml`; every key lives under the `[platform_api]` table.
 
 The per-service namespacing (`[ai_workspace]`, `[platform_api]`, `[api_portal]`) lets one `config.toml` hold multiple services' sections side by side without their keys colliding—each service reads only its own table.
@@ -41,7 +41,7 @@ Two functions are available inside `config.toml`:
 | `{{ env "NAME" "default" }}` | Substitutes the value of environment variable `NAME`. If the variable is unset **or set-but-empty**, the `default` is used. If no default is given, an unset variable fails startup. |
 | `{{ file "PATH" }}` | Reads a secret value from a mounted file at `PATH` — for injecting secrets from a mounted volume rather than an environment variable. A trailing newline is trimmed. |
 
-An example from the shipped AI Workspace `config.toml`:
+An example from the shipped AI & Agent Control Plane `config.toml`:
 
 ```toml
 [ai_workspace.control_plane]
@@ -56,17 +56,17 @@ mode = '{{ env "APIP_AIW_AUTH_MODE" "basic" }}'
 Most tokens in the shipped config carry a default, so an unset variable keeps the built-in value. A token written without a default names a required secret, and startup fails when that variable isn't set.
 
 !!! note "The variable name is a naming convention, not a prefix override"
-    By convention each token names the key's dotted path, uppercased with dots as underscores, behind a per-service prefix. The prefixes are `APIP_AIW_` for AI Workspace, `APIP_CP_` for the Platform API, and `APIP_AP_` for the API Portal. For example, `[ai_workspace.control_plane] url` becomes `APIP_AIW_CONTROL_PLANE_URL`. The loader doesn't interpret the prefix — the name is only the literal string you pass to the interpolation function. You can rename any variable, as long as you edit the matching token in `config.toml` to agree.
+    By convention each token names the key's dotted path, uppercased with dots as underscores, behind a per-service prefix. The prefixes are `APIP_AIW_` for AI & Agent Control Plane, `APIP_CP_` for the Platform API, and `APIP_AP_` for the API Portal. For example, `[ai_workspace.control_plane] url` becomes `APIP_AIW_CONTROL_PLANE_URL`. The loader doesn't interpret the prefix — the name is only the literal string you pass to the interpolation function. You can rename any variable, as long as you edit the matching token in `config.toml` to agree.
 
 ### Which variables your deployment reads
 
 Because the variable names live in `config.toml`, the config file is the authoritative list for your deployment — not this page. To see which settings your stack injects from the environment, search the mounted `config.toml` for {% raw %}`{{ env`{% endraw %} and read the name out of each token.
 
-For every configurable option and the tokens the shipped files carry, refer to the config templates: [AI Workspace](https://github.com/wso2/api-platform/blob/main/portals/ai-workspace/configs/config-template.toml) and [Platform API](https://github.com/wso2/api-platform/blob/main/platform-api/config/config-template.toml).
+For every configurable option and the tokens the shipped files carry, refer to the config templates: [AI & Agent Control Plane](https://github.com/wso2/api-platform/blob/main/portals/ai-workspace/configs/config-template.toml) and [Platform API](https://github.com/wso2/api-platform/blob/main/platform-api/config/config-template.toml).
 
 ## Sensitive values in `config.toml`
 
-This section covers credentials the services need to start — database passwords, the OpenID Connect (OIDC) client secret, and the at-rest encryption key. It's a separate mechanism from the [AI Workspace secrets](../secrets-management.md) feature, which stores encrypted credentials you reference from artifacts.
+This section covers credentials the services need to start — database passwords, the OpenID Connect (OIDC) client secret, and the at-rest encryption key. It's a separate mechanism from the [AI & Agent Control Plane secrets](../secrets-management.md) feature, which stores encrypted credentials you reference from artifacts.
 
 Never write a sensitive value as a literal in `config.toml`, and never hardcode one in `docker-compose.yaml`. Reference each with an interpolation token—from an environment variable or, preferably, from a mounted file:
 
@@ -104,11 +104,11 @@ By default, rerunning `./scripts/setup.sh` is safe: it fills in only what's miss
 To rotate a single value by hand, delete it from `api-platform.env`, or delete the file under `resources/certificates` or `resources/keys`, and rerun the script. Don't delete `resources/keys/encryption.key` or `resources/keys/api-portal-encryption.key` this way. Rerunning the script regenerates a missing encryption key without warning, which makes data encrypted under the old key unreadable. To rotate either encryption key, use `--rotate-encryption-key` and read the warning below first.
 
 !!! warning "Rotating an encryption key destroys encrypted data"
-    `--rotate-encryption-key` replaces both encryption keys, which makes everything encrypted under the old keys permanently unreadable. That covers stored [AI Workspace secrets](../secrets-management.md) and subscription tokens held by the Platform API. It also covers the API Portal's subscription secrets and webhook secrets. At an interactive terminal the script asks you to type `rotate` to confirm; in a non-interactive run, passing the flag is itself the confirmation. Rotating the JWT keypair with `--force` is milder. It only invalidates issued login tokens, so everyone signs in again.
+    `--rotate-encryption-key` replaces both encryption keys, which makes everything encrypted under the old keys permanently unreadable. That covers stored [AI & Agent Control Plane secrets](../secrets-management.md) and subscription tokens held by the Platform API. It also covers the API Portal's subscription secrets and webhook secrets. At an interactive terminal the script asks you to type `rotate` to confirm; in a non-interactive run, passing the flag is itself the confirmation. Rotating the JWT keypair with `--force` is milder. It only invalidates issued login tokens, so everyone signs in again.
 
 ## Provision the at-rest encryption key manually
 
-If you don't run `setup.sh`, provision the at-rest encryption key yourself before the first start. It protects [AI Workspace secrets](../secrets-management.md) and subscription tokens, and the Platform API refuses to start if it's missing or malformed. Keep it stable across restarts and replicas.
+If you don't run `setup.sh`, provision the at-rest encryption key yourself before the first start. It protects [AI & Agent Control Plane secrets](../secrets-management.md) and subscription tokens, and the Platform API refuses to start if it's missing or malformed. Keep it stable across restarts and replicas.
 
 This covers a self-managed Docker Compose setup. For a virtual machine (VM) or Kubernetes production deployment, where you provision this key alongside the database password and OIDC client secret, see [Provision secrets and keys](../production/secrets-and-keys.md) instead.
 
@@ -136,7 +136,7 @@ To use the environment variable form instead, switch the token to {% raw %}`{{ e
 
 ## Change environment values after setup
 
-`api-platform.env` holds the values the containers read at startup. Those are the admin credentials the setup script wrote, plus anything else your `config.toml` pulls in through an {% raw %}`{{ env }}`{% endraw %} token. Edit that file to change a setting, for example to switch the AI Workspace login mode or point at a different control plane. Then restart the stack.
+`api-platform.env` holds the values the containers read at startup. Those are the admin credentials the setup script wrote, plus anything else your `config.toml` pulls in through an {% raw %}`{{ env }}`{% endraw %} token. Edit that file to change a setting, for example to switch the AI & Agent Control Plane login mode or point at a different control plane. Then restart the stack.
 
 The sample `docker-compose.yaml` loads the file with the `env_file:` directive. It sets `format: raw` so that the `$` characters in a bcrypt password hash aren't treated as Compose interpolation:
 
@@ -153,7 +153,7 @@ Keep `api-platform.env` out of source control. It's git-ignored in the distribut
 
 ## Related
 
-- [Get started with AI Workspace](../getting-started.md): download AI Workspace, run the setup script for the first time, and deploy the stack
-- [Change the ports AI Workspace uses](ports.md): move the stack off its default ports
+- [Get started with AI & Agent Control Plane](../getting-started.md): download AI & Agent Control Plane, run the setup script for the first time, and deploy the stack
+- [Change the ports AI & Agent Control Plane uses](ports.md): move the stack off its default ports
 - [Provision secrets and keys](../production/secrets-and-keys.md): the VM and Kubernetes equivalent of manually provisioning the encryption key, alongside the database password and OIDC client secret
-- [Troubleshoot AI Workspace](../troubleshooting.md): fixes for common setup problems
+- [Troubleshoot AI & Agent Control Plane](../troubleshooting.md): fixes for common setup problems
