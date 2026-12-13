@@ -1,28 +1,28 @@
 ---
 title: "About this release"
-description: "What's included in API Portal & MCP Hub 1.0.0: the API and MCP catalog, API workflows, MCP registry, applications, authentication, theming, and the admin UI."
+description: "What's included in API Portal & AI Hub 1.0.0: the API and MCP catalog, API workflows, MCP registry, applications, authentication, theming, and the admin UI."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/about-this-release/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/about-this-release.md
 tags:
   - cloud
   - api-portal
   - release-notes
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-04
 content_type: "release-notes"
 ---
 
 # About this release
 
-The API Portal & MCP Hub is a web application that serves a catalog of APIs, Model Context Protocol (MCP) servers, and API workflows. Publishers register artifacts in it, and developers browse them, subscribe to plans, generate credentials, and call the APIs. It is a standalone product: it runs as its own distribution, keeps its own database, authenticates against your identity provider, and reaches gateways through signed webhook events rather than a fixed control-plane binding.
+The API Portal & AI Hub is a web application that serves a catalog of APIs, Model Context Protocol (MCP) servers, and API workflows. Publishers register artifacts in it, and developers browse them, subscribe to plans, generate credentials, and call the APIs. It is a standalone product: it runs as its own distribution, keeps its own database, authenticates against your identity provider, and reaches gateways through signed webhook events rather than a fixed control-plane binding.
 
-**API Portal & MCP Hub 1.0.0** is the first **API Portal & MCP Hub release**. Every capability listed below is available for the first time, so there is no predecessor to upgrade from.
+**API Portal & AI Hub 1.0.0** is the first **API Portal & AI Hub release**. Every capability listed below is available for the first time, so there is no predecessor to upgrade from.
 
-For more information on the API Portal & MCP Hub, see the [overview](overview.md).
+For more information on the API Portal & AI Hub, see the [overview](overview.md).
 
 ## Downloads
 
-Download the standalone distribution from the WSO2 API Platform release page:
+Download the standalone distribution from the Choreo API Management release page:
 
 ```bash
 curl -sLO https://github.com/wso2/api-platform/releases/download/api-portal%2Fv1.0.0/wso2apip-api-portal-1.0.0.zip && \
@@ -139,11 +139,11 @@ None. This is the first release, so there is no earlier behavior to improve on.
 
 ## Compatible product versions
 
-The API Portal & MCP Hub shares a control plane with AI Workspace. The following product version was tested with this release:
+The API Portal & AI Hub shares a control plane with AI & Agent Control Plane. The following product version was tested with this release:
 
 | Product | Compatible version |
 |---------|--------------------|
-| WSO2 AI Workspace | 1.0.0 |
+| Choreo AI & Agent Control Plane | 1.0.0 |
 
 The distribution bundles the Platform API control plane so the local-auth quick start guide works out of the box, and the two are versioned and shipped together—no separate compatibility check is needed. A production deployment that authenticates against an identity provider doesn't need the bundled Platform API for login. To propagate credential and plan changes to gateways, it still needs a webhook subscriber, such as an existing Platform API, a gateway, or your own handler. See [Control plane connection](deployment/control-plane-connection.md). Full prerequisites are listed in the [quick start guide](quickstart-guide.md).
 
@@ -161,4 +161,4 @@ None recorded against a released version, since this is the first release.
 
 ## Known issues
 
-- [API Portal & MCP Hub](https://github.com/wso2/api-platform/issues?q=is%3Aissue+is%3Aopen+label%3AArea%2FDeveloperPortal)
+- [API Portal & AI Hub](https://github.com/wso2/api-platform/issues?q=is%3Aissue+is%3Aopen+label%3AArea%2FDeveloperPortal)

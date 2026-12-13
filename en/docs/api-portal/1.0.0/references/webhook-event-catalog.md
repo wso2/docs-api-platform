@@ -1,6 +1,6 @@
 ---
 title: "Webhook event catalog"
-description: "Every webhook event the API Portal & MCP Hub publishes, with its payload fields, the delivery envelope, headers, signature verification, and field encryption."
+description: "Every webhook event the API Portal & AI Hub publishes, with its payload fields, the delivery envelope, headers, signature verification, and field encryption."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/references/webhook-event-catalog/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/references/webhook-event-catalog.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - api-portal
   - webhooks
   - reference
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-18
 content_type: "reference"
 ---

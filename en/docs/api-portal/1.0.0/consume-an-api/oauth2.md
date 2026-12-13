@@ -7,7 +7,7 @@ tags:
   - cloud
   - api-portal
   - authentication
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-31
 content_type: "how-to"
 ---
@@ -26,7 +26,7 @@ Three things have to exist before you can generate a token:
 
 ## Link a client ID
 
-1. Sign in to the API Portal & MCP Hub.
+1. Sign in to the API Portal & AI Hub.
 2. Click **Applications** in the sidebar, then open your application.
 3. In the **Manage Keys** section, choose the **Production** or **Sandbox** tab.
 

@@ -1,6 +1,6 @@
 ---
 title: "Production deployment"
-description: "Deploy the API Portal & MCP Hub in production on VMs, Kubernetes, or OpenShift, with an external database and, where you need it, replicated instances."
+description: "Deploy the API Portal & AI Hub in production on VMs, Kubernetes, or OpenShift, with an external database and, where you need it, replicated instances."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/deployment/overview/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/deployment/overview.md
 tags:
@@ -9,14 +9,14 @@ tags:
   - deployment
   - kubernetes
   - devops
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---
 
 # Production deployment
 
-This section covers running the API Portal & MCP Hub in production — on Kubernetes or OpenShift with Helm, or on virtual machines with the Compose distribution. Most of it applies whether you run one instance or several: the hardening, the database setup, and the gateway integration are the same either way. High availability is the one dimension that adds requirements, and they are set out below.
+This section covers running the API Portal & AI Hub in production — on Kubernetes or OpenShift with Helm, or on virtual machines with the Compose distribution. Most of it applies whether you run one instance or several: the hardening, the database setup, and the gateway integration are the same either way. High availability is the one dimension that adds requirements, and they are set out below.
 
 The portal is a standalone product. A production deployment needs the portal and a database — nothing else. It authenticates users against your identity provider and reaches gateways by emitting signed webhook events to whatever endpoint you register, so it carries no runtime dependency on a control plane.
 
@@ -45,7 +45,7 @@ A production deployment consists of two components:
 
 | Component | Description |
 |---|---|
-| **API Portal & MCP Hub** | Serves the catalog, the admin UI, and the Management API. Stateless apart from what it writes to the database, so it replicates freely once that database is shared. |
+| **API Portal & AI Hub** | Serves the catalog, the admin UI, and the Management API. Stateless apart from what it writes to the database, so it replicates freely once that database is shared. |
 | **Database** | The shared source of truth: catalog artifacts, applications, subscriptions, credentials, user sessions, and the webhook event queue. |
 
 Two things sit outside the deployment and are integrations rather than components: your **identity provider**, which the portal redirects to for login, and a **webhook subscriber**, which receives the signed credential events the portal emits. Most estates point the subscriber at an existing Platform API that already fronts their gateways — but that Platform API belongs to that estate, not to this deployment, and the portal neither installs nor manages it. See [Control Plane Connection](control-plane-connection.md).

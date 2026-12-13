@@ -7,14 +7,14 @@ tags:
   - cloud
   - api-portal
   - authentication
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-31
 content_type: "concept"
 ---
 
 # Consume an API
 
-Calling an API published in the API Portal & MCP Hub takes two things: the endpoint URL, and the right credentials in the right headers. This page covers the credentials—which ones exist, how to tell which an API expects, and where to get each.
+Calling an API published in the API Portal & AI Hub takes two things: the endpoint URL, and the right credentials in the right headers. This page covers the credentials—which ones exist, how to tell which an API expects, and where to get each.
 
 Three distinct credentials are involved. The portal issues the subscription token and the API key; OAuth2 access tokens are issued by a key manager, which the portal only proxies requests to. They aren't alternatives to each other—an API can require one, two, or all three at once.
 

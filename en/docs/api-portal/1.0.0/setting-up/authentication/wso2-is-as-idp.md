@@ -1,6 +1,6 @@
 ---
-title: "Set up WSO2 Identity Server for multiple organizations"
-description: "Configure WSO2 Identity Server 7.x as the identity provider for an API Portal in multi-organization mode, and onboard an organization."
+title: "Set up Choreo Identity Server for multiple organizations"
+description: "Configure Choreo Identity Server 7.x as the identity provider for an API Portal in multi-organization mode, and onboard an organization."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/setting-up/authentication/wso2-is-as-idp/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/setting-up/authentication/wso2-is-as-idp.md
 tags:
@@ -9,14 +9,14 @@ tags:
   - multi-organization
   - wso2-identity-server
   - tutorials
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-13
 content_type: "tutorial"
 ---
 
-# Set up WSO2 Identity Server for multiple organizations
+# Set up Choreo Identity Server for multiple organizations
 
-This tutorial configures a self-hosted WSO2 Identity Server (IS) 7.1 or later as the identity provider (IdP) for an API Portal & MCP Hub in [multi-organization mode](multi-organization.md), and then onboards one organization. Every step uses the Identity Server **Console** (`https://<is-host>:9443/console`) and the portal's own UI. Screen and field names are as in WSO2 Identity Server 7.3.
+This tutorial configures a self-hosted Choreo Identity Server (IS) 7.1 or later as the identity provider (IdP) for an API Portal & AI Hub in [multi-organization mode](multi-organization.md), and then onboards one organization. Every step uses the Identity Server **Console** (`https://<is-host>:9443/console`) and the portal's own UI. Screen and field names are as in Choreo Identity Server 7.3.
 
 The setup works like this:
 
@@ -27,8 +27,8 @@ The setup works like this:
 
 ## Prerequisites
 
-- WSO2 Identity Server 7.1 or later, and a **Console** login for the root organization's administrator.
-- The API Portal & MCP Hub's browser-facing URL. This tutorial uses `https://localhost:9543`, and the redirect URLs below must match yours exactly.
+- Choreo Identity Server 7.1 or later, and a **Console** login for the root organization's administrator.
+- The API Portal & AI Hub's browser-facing URL. This tutorial uses `https://localhost:9543`, and the redirect URLs below must match yours exactly.
 
 ## Step 1: Create the API Portal application
 
@@ -175,7 +175,7 @@ Give Identity Server a certificate that meets both conditions, for example throu
 
 ### Map the root organization
 
-Users of the root organization, including the Identity Server administrator, sign in with organization claims too: on WSO2 Identity Server 7.x, the root organization's `org_handle` is `carbon.super`, its `org_name` is `Super`, and its `org_id` is `10084a8d-113f-4211-a0d5-efe36b082211`. Set `auth.idp_org_id` to the value your organization claim carries for it—`carbon.super` with handle keying—so the portal's configured organization is the root organization.
+Users of the root organization, including the Identity Server administrator, sign in with organization claims too: on Choreo Identity Server 7.x, the root organization's `org_handle` is `carbon.super`, its `org_name` is `Super`, and its `org_id` is `10084a8d-113f-4211-a0d5-efe36b082211`. Set `auth.idp_org_id` to the value your organization claim carries for it—`carbon.super` with handle keying—so the portal's configured organization is the root organization.
 
 If you leave `idp_org_id` unset, the configured organization's IdP reference ID defaults to its handle, which no token carries. The first root user's sign-in then provisions a separate organization named `Super`, and root users land there instead of in the configured organization.
 

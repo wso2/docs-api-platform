@@ -1,6 +1,6 @@
 ---
 title: "Deploy on Kubernetes"
-description: "Deploy the API Portal & MCP Hub in production on Kubernetes with the api-portal Helm chart: secrets, TLS, identity provider, database, and scaling."
+description: "Deploy the API Portal & AI Hub in production on Kubernetes with the api-portal Helm chart: secrets, TLS, identity provider, database, and scaling."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/deployment/deploy-on-kubernetes/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/deployment/deploy-on-kubernetes.md
 tags:
@@ -10,14 +10,14 @@ tags:
   - kubernetes
   - helm
   - devops
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-24
 content_type: "how-to"
 ---
 
 # Deploy on Kubernetes
 
-This guide deploys the API Portal & MCP Hub in production on Kubernetes with the `api-portal` Helm chart. It covers every step from the prerequisites to upgrades, with the Helm values for each one. To deploy on Red Hat OpenShift, see [Deploy on OpenShift](openshift.md).
+This guide deploys the API Portal & AI Hub in production on Kubernetes with the `api-portal` Helm chart. It covers every step from the prerequisites to upgrades, with the Helm values for each one. To deploy on Red Hat OpenShift, see [Deploy on OpenShift](openshift.md).
 
 For what each step requires and why, independent of where you run the portal, see the [Overview](overview.md) and the Production Readiness pages: [Security Hardening](security-hardening.md), [Database Configuration](database-configuration.md), [Resources & Scaling](resources-and-scaling.md), and [Control Plane Connection](control-plane-connection.md).
 
@@ -51,7 +51,7 @@ api-portal-ui:
 The examples in this guide add to a values file named `values-production.yaml`.
 
 !!! note "The public `1.0.0` image serves the portal without `/api-portal`"
-    This guide's URLs and routing use the portal's `/api-portal` path, which the update-level images, such as 1.0.0.7, serve. Update levels are available with a WSO2 subscription. The public `1.0.0` image, the chart's default, serves the portal at the root path instead. If you run that image, drop `/api-portal` from `callbackUrl` and `logoutRedirectUri` in [Step 3](#configure-authentication) and from your routing in [Step 8](#front-the-portal).
+    This guide's URLs and routing use the portal's `/api-portal` path, which the update-level images, such as 1.0.0.7, serve. Update levels are available with a Choreo Labs subscription. The public `1.0.0` image, the chart's default, serves the portal at the root path instead. If you run that image, drop `/api-portal` from `callbackUrl` and `logoutRedirectUri` in [Step 3](#configure-authentication) and from your routing in [Step 8](#front-the-portal).
 
 ## Step 1: Provision the secrets { #provision-the-secrets }
 

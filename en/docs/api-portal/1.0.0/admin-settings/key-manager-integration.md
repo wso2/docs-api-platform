@@ -1,5 +1,5 @@
 ---
-title: "Configure key managers in the API Portal & MCP Hub"
+title: "Configure key managers in the API Portal & AI Hub"
 description: "Register the OAuth2 key managers applications can obtain access tokens from, using the API Portal Settings page."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/admin-settings/key-manager-integration/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/admin-settings/key-manager-integration.md
@@ -7,14 +7,14 @@ tags:
   - cloud
   - api-portal
   - key-manager
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-23
 content_type: "how-to"
 ---
 
 # Key managers
 
-A **key manager** is the OAuth2 authorization server used to issue access tokens for OAuth2-secured APIs. The API Portal & MCP Hub never creates or stores OAuth applications—developers create their OAuth application directly in the key manager, then link its client ID to an application in the portal. The portal only proxies `client_credentials` token requests to the key manager's token endpoint; it never sees or stores a client secret.
+A **key manager** is the OAuth2 authorization server used to issue access tokens for OAuth2-secured APIs. The API Portal & AI Hub never creates or stores OAuth applications—developers create their OAuth application directly in the key manager, then link its client ID to an application in the portal. The portal only proxies `client_credentials` token requests to the key manager's token endpoint; it never sees or stores a client secret.
 
 ## Adding a key manager
 

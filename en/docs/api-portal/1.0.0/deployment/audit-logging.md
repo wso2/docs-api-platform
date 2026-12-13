@@ -1,6 +1,6 @@
 ---
 title: "Audit Logging"
-description: "Record the application, API key and subscription changes the API Portal & MCP Hub sends to the Platform API, and send audit records to your log pipeline."
+description: "Record the application, API key and subscription changes the API Portal & AI Hub sends to the Platform API, and send audit records to your log pipeline."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/deployment/audit-logging/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/deployment/audit-logging.md
 tags:
@@ -9,7 +9,7 @@ tags:
   - platform-api
   - observability
   - audit
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-12
 content_type: "how-to"
 ---
@@ -17,7 +17,7 @@ content_type: "how-to"
 {% raw %}
 # Audit Logging
 
-Audit logging records the changes made through the Platform API, including the application, API key and subscription changes the API Portal & MCP Hub sends to it. Each record shows what changed, when, and who made the change. The Platform API stores every record in its database and can also send it to your log pipeline.
+Audit logging records the changes made through the Platform API, including the application, API key and subscription changes the API Portal & AI Hub sends to it. Each record shows what changed, when, and who made the change. The Platform API stores every record in its database and can also send it to your log pipeline.
 
 !!! info "Availability"
     Audit logging is available from **update level 1.0.0.7** onwards.
