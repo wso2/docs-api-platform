@@ -18,7 +18,7 @@ After deploying your LLM provider, manage its configuration through the provider
 
 ## Access provider details
 
-1. Navigate to **AI & Agent Control Plane** > **LLM Providers**.
+1. Navigate to **AI Workspace** > **LLM Providers**.
 
 2. Click a provider name to open its details page.
 
@@ -274,7 +274,7 @@ Permanently remove the provider and all its configurations.
 
 **To delete:**
 
-1. Navigate to **AI & Agent Control Plane** > **LLM Providers**
+1. Navigate to **AI Workspace** > **LLM Providers**
 2. Find the provider in the list
 3. Click the **Delete** icon
 4. Review the warning and confirm deletion

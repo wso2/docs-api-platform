@@ -136,7 +136,7 @@ AI & Agent Control Plane supports several ways to create and manage artifacts. T
 
 | Method | Description |
 |---|---|
-| AI & Agent Control Plane | Create and manage artifacts from the AI & Agent Control Plane console |
+| AI & Agent Control Plane | Create and manage artifacts from the AI Workspace console |
 | AI Gateway | Create artifacts through the gateway management API or configuration files |
 | Continuous integration and continuous delivery (CI/CD) | Manage artifacts as files in source control and deploy them using the `ap` CLI |
 

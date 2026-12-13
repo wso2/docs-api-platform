@@ -62,7 +62,7 @@ To register the application, follow these steps:
 
 ### Step 2: Expose an API
 
-Go to **App registrations > AI & Agent Control Plane > Expose an API**.
+Go to **App registrations > AI Workspace > Expose an API**.
 
 #### 2.1 Configure the application ID URI
 
@@ -78,7 +78,7 @@ Add a scope with the following settings:
 |---------|-------|
 | **Scope name** | `access` |
 | **Who can consent** | Admins and users |
-| **Admin consent display name** | Access AI & Agent Control Plane |
+| **Admin consent display name** | Access AI Workspace |
 | **State** | Enabled |
 
 To add the scope, follow these steps:
@@ -90,7 +90,7 @@ To add the scope, follow these steps:
 #### 2.3 Add API permissions
 
 1. Go to **API permissions > Add a permission > My APIs**.
-2. Choose the **AI & Agent Control Plane** application.
+2. Choose the **AI Workspace** application.
 3. Under **Delegated permissions**, select the `access` scope.
 4. Confirm with **Add permissions**.
 
@@ -112,7 +112,7 @@ Store the secret securely. You configure it in AI & Agent Control Plane in [Step
 
 ### Step 4: Configure version 2.0 access tokens
 
-1. Go to **App registrations > AI & Agent Control Plane > Manifest**.
+1. Go to **App registrations > AI Workspace > Manifest**.
 2. Find the `api` section and set `requestedAccessTokenVersion` to `2`:
 
     ```json
@@ -138,7 +138,7 @@ Each app role takes the following settings, shown here for `ap_admin`:
 
 To create a role, follow these steps:
 
-1. Go to **App registrations > AI & Agent Control Plane > App roles**.
+1. Go to **App registrations > AI Workspace > App roles**.
 2. Select **Create app role**.
 3. Enter the settings from the preceding table.
 4. Repeat for each role you need.
@@ -155,14 +155,14 @@ The default roles are:
 
 ### Step 6: Assign roles to users or groups
 
-1. Go to **Microsoft Entra ID > Enterprise applications** and select the **AI & Agent Control Plane** application.
+1. Go to **Microsoft Entra ID > Enterprise applications** and select the **AI Workspace** application.
 2. Open **Users and groups > Add user/group**.
 3. Choose the user or group, then choose the application role to assign.
 4. Select **Assign**.
 
 ### Step 7: Add optional claims
 
-1. Go to **App registrations > AI & Agent Control Plane > Token configuration**.
+1. Go to **App registrations > AI Workspace > Token configuration**.
 2. Select **Add optional claim**.
 3. Select **Access** as the token type.
 4. Add the `email` claim. Entra ID includes `preferred_username` in a v2.0 access token from the `profile` scope, which the application requests already. The `email` claim depends on the `email` scope and is absent for a user who has no email address recorded.
@@ -171,7 +171,7 @@ Don't add `tid` or `oid` here. Entra ID includes both in a v2.0 access token wit
 
 ### Step 8: Get the OpenID Connect (OIDC) endpoints
 
-Go to **App registrations > AI & Agent Control Plane > Overview > Endpoints** and use the version 2.0 endpoints:
+Go to **App registrations > AI Workspace > Overview > Endpoints** and use the version 2.0 endpoints:
 
 | Endpoint | URL |
 |----------|-----|
@@ -291,10 +291,10 @@ Restart AI & Agent Control Plane and the Platform API so they load the updated c
 docker compose up --force-recreate
 ```
 
-### Step 12: Sign in to AI & Agent Control Plane
+### Step 12: Sign in to AI Workspace
 
-1. Open AI & Agent Control Plane in your browser. You're redirected to the Microsoft sign-in page.
-2. Sign in as a user who has an application role assigned. After authentication, you land back in AI & Agent Control Plane.
+1. Open AI Workspace in your browser. You're redirected to the Microsoft sign-in page.
+2. Sign in as a user who has an application role assigned. After authentication, you land back in AI Workspace.
 
 ### Step 13: Verify the access token
 

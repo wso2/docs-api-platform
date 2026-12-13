@@ -100,6 +100,6 @@ AI & Agent Control Plane validates gateway associations within the organization 
 ## Next steps
 
 - [Configure an AI & Agent Control Plane CI/CD workflow](configure-ci-cd-workflow.md): build and apply an AI & Agent Control Plane artifact with the `ap` CLI
-- [Configure an LLM provider](../llm-providers/configure-provider.md): create a provider from the AI & Agent Control Plane UI
-- [Configure an App LLM proxy](../llm-proxies/configure-proxy.md): create an App LLM proxy from the AI & Agent Control Plane UI
-- [Configure an MCP proxy](../mcp-proxies/configure-proxy.md): create an MCP proxy from the AI & Agent Control Plane UI
+- [Configure an LLM provider](../llm-providers/configure-provider.md): create a provider from the AI Workspace UI
+- [Configure an App LLM proxy](../llm-proxies/configure-proxy.md): create an App LLM proxy from the AI Workspace UI
+- [Configure an MCP proxy](../mcp-proxies/configure-proxy.md): create an MCP proxy from the AI Workspace UI

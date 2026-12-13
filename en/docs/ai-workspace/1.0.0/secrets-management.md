@@ -38,9 +38,9 @@ Use secrets to keep raw API keys, tokens, and passwords out of your artifact con
 3. When an artifact that contains a placeholder is deployed, the gateway resolves it with the decrypted value at runtime — the plaintext never appears in the control-plane database or configuration files.
 4. To rotate a credential, call `PUT /api/v0.9/secrets/{secretId}` with the new value. Because artifacts reference the secret by handle, no artifact changes or redeployment are required.
 
-## Automatic encryption in the AI & Agent Control Plane UI
+## Automatic encryption in the AI Workspace UI
 
-When you create or update an **LLM Provider** or **MCP Proxy** through the AI & Agent Control Plane UI and fill in an upstream API key or auth value, the UI automatically:
+When you create or update an **LLM Provider** or **MCP Proxy** through the AI Workspace UI and fill in an upstream API key or auth value, the UI automatically:
 
 1. Creates a secret via `POST /api/v0.9/secrets` using a deterministic handle derived from the resource ID (for example, `wso2-openai-provider-api-key`).
 2. Substitutes the credential with the {% raw %}`{{ secret "handle" }}`{% endraw %} placeholder before saving the resource.

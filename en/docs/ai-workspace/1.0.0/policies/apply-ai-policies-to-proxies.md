@@ -18,7 +18,7 @@ After [building the AI Gateway with your custom AI policy](build-gateway-with-ai
 
 ## Step 1: View the gateway policies
 
-1. Go to your AI & Agent Control Plane.
+1. Go to your AI Workspace.
 2. From the left navigation, select **AI Gateways**.
 3. Select your gateway to open the gateway detail view.
 4. Click the **Policies** tab.
@@ -86,7 +86,7 @@ This section lists all custom AI policies available in the organization with the
 
 Once synced, a custom AI policy is attached the same way for LLM providers, App LLM proxies, and MCP proxies — it appears alongside the built-in guardrails and policies wherever policies are configured for that resource:
 
-1. Navigate to **AI & Agent Control Plane** and open the **LLM Providers**, **App LLM Proxies**, or **MCP Proxies** list, then click on the resource you want to configure.
+1. Navigate to **AI Workspace** and open the **LLM Providers**, **App LLM Proxies**, or **MCP Proxies** list, then click on the resource you want to configure.
 2. Go to the **Guardrails & Policies** tab (MCP proxies use a **Policies** tab).
 3. Click **+ Add Guardrail** / **+ Add Policy** in the section for the scope you want:
     - **Global Guardrails** or **Global Policies**—applies to every endpoint or capability of the resource.

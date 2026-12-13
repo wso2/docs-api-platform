@@ -118,7 +118,7 @@ For how attachment scope changes what a counter covers, see [Policy scope: globa
 
 The steps are the same for every rate limit policy:
 
-1. Navigate to **AI & Agent Control Plane** > **LLM Providers** or **App LLM Proxies**.
+1. Navigate to **AI Workspace** > **LLM Providers** or **App LLM Proxies**.
 2. Click the provider or proxy name.
 3. Go to the **Guardrails** tab.
 4. Click **+ Add Guardrail** and select the policy from the sidebar.
@@ -279,7 +279,7 @@ These policies attach to Model Context Protocol (MCP) proxies. To attach them in
 
 ## Custom policies
 
-Beyond the built-in policies, you can write your own AI policy and deploy it to a gateway. Once a gateway runs a custom policy, it syncs into AI & Agent Control Plane and appears under **Settings > Custom Policies**, where you can search, review, and delete the policies synced from your gateways. From there, attach it to a provider or proxy the same way as a built-in policy.
+Beyond the built-in policies, you can write your own AI policy and deploy it to a gateway. Once a gateway runs a custom policy, it syncs into AI Workspace and appears under **Settings > Custom Policies**, where you can search, review, and delete the policies synced from your gateways. From there, attach it to a provider or proxy the same way as a built-in policy.
 
 To build and roll one out end to end:
 

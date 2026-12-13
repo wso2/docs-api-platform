@@ -251,7 +251,7 @@ ai-workspace-platform-api   ai-workspace-platform-api-<PROJECT-NAME>.<APPS_DOMAI
 
 The Service ports are named `http`, but they serve HTTPS. The Routes pass the TLS connections through to the components. To change the hostnames or the TLS termination, see [Route configuration](#routes).
 
-## Step 8: Sign in to AI & Agent Control Plane { #step-8 }
+## Step 8: Sign in to AI Workspace { #step-8 }
 
 1. Get the AI & Agent Control Plane URL and open it in a browser:
 
@@ -1004,7 +1004,7 @@ For the reasoning behind each setting, see [Harden the deployment](harden.md).
 
 ### Step 9: Connect AI gateways { #openshift-gateways }
 
-The control plane is ready for a data plane. Create a gateway in AI & Agent Control Plane under **AI Gateways**, copy its registration token, and install the gateway runtime against the control plane address you collected in Step 1 of [Production configuration](#production-configuration). The workspace shows that address to gateways from `ai-workspace-ui.config.gateway.controlplaneHost`, which the values file in [Step 6](#production-step-6) sets to the Platform API Route's hostname on port `443`.
+The control plane is ready for a data plane. Create a gateway in AI Workspace under **AI Gateways**, copy its registration token, and install the gateway runtime against the control plane address you collected in Step 1 of [Production configuration](#production-configuration). The workspace shows that address to gateways from `ai-workspace-ui.config.gateway.controlplaneHost`, which the values file in [Step 6](#production-step-6) sets to the Platform API Route's hostname on port `443`.
 
 The registration token is the gateway token the commands below ask for. Paste it at the `Registration token:` prompt, which keeps it in the `GW_TOKEN` shell variable only until it's written to a file.
 

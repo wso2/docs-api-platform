@@ -142,7 +142,7 @@ Download the AI & Agent Control Plane distribution from the [Choreo API Manageme
 
     - **Encryption at rest**: Secrets are encrypted with AES-GCM-256. Plaintext values are never written to the database and never returned in an API response, including the creation response.
     - **Placeholder references**: Reference a secret from LLM provider configurations, MCP proxy configurations, and API backend settings, and the gateway resolves it at request time.
-    - **Automatic secret creation**: Upstream API keys entered in the AI & Agent Control Plane user interface (UI) become secrets. AI & Agent Control Plane replaces each key with a placeholder before it saves the artifact.
+    - **Automatic secret creation**: Upstream API keys entered in the AI Workspace user interface (UI) become secrets. AI & Agent Control Plane replaces each key with a placeholder before it saves the artifact.
     - **Rotation without redeployment**: Update the secret value by handle, and referencing artifacts need no change.
 
     **[Secrets management](secrets-management.md)**
@@ -175,7 +175,7 @@ Download the AI & Agent Control Plane distribution from the [Choreo API Manageme
 
     - **Published telemetry**: Requests, token usage, latency, cost, and guardrail events.
     - **Single configuration step**: Set the `MOESIF_KEY` environment variable on the gateway runtime, and no workspace change is required.
-    - **Insights page**: Select **Insights** in the AI & Agent Control Plane left navigation menu to open your Moesif workspace.
+    - **Insights page**: Select **Insights** in the AI Workspace left navigation menu to open your Moesif workspace.
 
     **[Insights through Moesif](insights.md)**
 

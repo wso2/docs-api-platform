@@ -14,15 +14,15 @@ content_type: "concept"
 
 # Insights
 
-The **Insights** page in the AI & Agent Control Plane links to your [Moesif](https://www.moesif.com/) analytics workspace, where you can view traffic, token usage, latency, and consumer behavior for the requests flowing through your AI Gateways. Moesif is an external analytics service that stores and displays this data.
+The **Insights** page in the AI Workspace links to your [Moesif](https://www.moesif.com/) analytics workspace, where you can view traffic, token usage, latency, and consumer behavior for the requests flowing through your AI Gateways. Moesif is an external analytics service that stores and displays this data.
 
-AI & Agent Control Plane doesn't embed or proxy Moesif content. The Insights page provides a button that opens your Moesif workspace in a new tab, and all analytics are viewed in Moesif itself.
+AI Workspace doesn't embed or proxy Moesif content. The Insights page provides a button that opens your Moesif workspace in a new tab, and all analytics are viewed in Moesif itself.
 
 ## How it works
 
 1. **Configure your AI Gateway** with a Moesif application ID (see [Enable Moesif on a gateway](#enable-moesif-on-a-gateway)). The gateway runtime publishes telemetry — requests, tokens, latency, and guardrail events — directly to Moesif.
-2. **Open Insights** in the AI & Agent Control Plane left navigation menu, then click the button to open your Moesif workspace in a new tab.
-3. **View analytics** in Moesif. All data resides in Moesif, not in the AI & Agent Control Plane.
+2. **Open Insights** in the AI Workspace left navigation menu, then click the button to open your Moesif workspace in a new tab.
+3. **View analytics** in Moesif. All data resides in Moesif, not in the AI Workspace.
 
 ## Enable Moesif on a gateway
 

@@ -32,7 +32,7 @@ Once a template holds this configuration, you can create any number of [LLM prov
 
 ## View templates
 
-1. Navigate to **AI & Agent Control Plane** in your API Management dashboard.
+1. Navigate to **AI Workspace** in your API Management dashboard.
 2. Go to **Settings** > **LLM Provider Templates**.
 
 Custom and built-in templates appear in separate sections, and each template card shows its most recent version. Disabled templates appear dimmed.

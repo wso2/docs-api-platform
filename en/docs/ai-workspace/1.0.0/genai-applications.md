@@ -40,7 +40,7 @@ Examples include customer support copilots, internal knowledge assistants, docum
 The typical flow is:
 
 1. Generate one or more API keys for an LLM provider or App LLM proxy.
-2. Create a GenAI application in the AI & Agent Control Plane.
+2. Create a GenAI application in the AI Workspace.
 3. Attach the generated API keys to that application.
 4. Invoke the gateway using those mapped keys.
 5. View analytics and usage for that application in Insights.
@@ -55,7 +55,7 @@ The same application can have multiple API keys mapped to it. This is useful whe
 
 ## Create a GenAI application
 
-1. Navigate to **AI & Agent Control Plane** in your API Management dashboard.
+1. Navigate to **AI Workspace** in your API Management dashboard.
 2. Open **GenAI Applications** from the left navigation menu.
 3. Click **+ Create Application**.
 4. Provide the application details:

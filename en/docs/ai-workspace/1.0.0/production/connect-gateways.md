@@ -95,7 +95,7 @@ A gateway is part of your request path, so it needs redundancy of its own:
 
 ## Verify
 
-The gateway detail page in AI & Agent Control Plane shows the status changing from **Not Active** to **Active** once the runtime connects.
+The gateway detail page in AI Workspace shows the status changing from **Not Active** to **Active** once the runtime connects.
 
 If it stays inactive, work through this in order:
 

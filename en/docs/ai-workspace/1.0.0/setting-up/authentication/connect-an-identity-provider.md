@@ -193,7 +193,7 @@ Restart both services so they reload the configuration:
 docker compose up --force-recreate
 ```
 
-Open AI & Agent Control Plane. Instead of the username and password form, you're redirected to your IdP's hosted login page, and land back in the workspace after signing in.
+Open AI Workspace. Instead of the username and password form, you're redirected to your IdP's hosted login page, and land back in the workspace after signing in.
 
 If sign-in fails, the mismatch is usually in one of these:
 

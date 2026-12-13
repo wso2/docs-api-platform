@@ -935,7 +935,7 @@ For the reasoning behind each setting, see [Harden the deployment](harden.md).
 
 ## Step 12: Connect AI gateways { #gateways }
 
-The control plane is ready for a data plane. Create a gateway in AI & Agent Control Plane under **AI Gateways**, copy its registration token, and install the gateway runtime against the control plane address from step 1. The workspace shows that address to gateways from `ai-workspace-ui.config.gateway.controlplaneHost`, which you set in [Step 6](#step-6-write-the-configuration) and exposed in [Step 8](#expose-step-2-expose-the-control-plane-for-gateways).
+The control plane is ready for a data plane. Create a gateway in AI Workspace under **AI Gateways**, copy its registration token, and install the gateway runtime against the control plane address from step 1. The workspace shows that address to gateways from `ai-workspace-ui.config.gateway.controlplaneHost`, which you set in [Step 6](#step-6-write-the-configuration) and exposed in [Step 8](#expose-step-2-expose-the-control-plane-for-gateways).
 
 The registration token is the gateway token the commands below ask for. Paste it at the `Registration token:` prompt, which keeps it in the `GW_TOKEN` shell variable only until it's written to a file.
 

@@ -28,7 +28,7 @@ This guide walks you through configuring Asgardeo as the identity provider for a
 2. Create or select your root organization, for example `default`.
 3. If you need multiple tenants, create sub-organizations at `https://console.asgardeo.io/t/<root-org>/app/organizations`.
 
-## Step 2: Register the AI & Agent Control Plane application
+## Step 2: Register the AI Workspace application
 
 AI & Agent Control Plane runs a backend-for-frontend (BFF) that acts as a confidential OpenID Connect (OIDC) client. The BFF holds the client secret and completes the authorization-code and Proof Key for Code Exchange (PKCE) exchange on the back channel. Register it as a confidential web application, not a single-page application. A single-page application is a public client. The token endpoint rejects the BFF's exchange with this error: "The authenticated client is not authorized to use the requested grant type."
 
@@ -88,7 +88,7 @@ This registers an API resource in Asgardeo that represents the Platform API, wit
 
 ## Step 5: Link scopes to the AI & Agent Control Plane application
 
-1. Open the AI & Agent Control Plane application you registered in Step 2.
+1. Open the AI Workspace application you registered in Step 2.
 2. Under **API Authorization**, add the API resource you created in Step 4.
 3. Create an application role, for example `ap_admin`.
 4. Assign all `ap:*` scopes to that role.
@@ -173,9 +173,9 @@ In production, supply the secret from a mounted secret file. Swap the token in `
 
 Don't put the client secret in `api-platform.env`. Compose loads that file into every service, so the Platform API and the API Portal would receive a credential only the BFF needs. For local testing, set the variable in the shell you start the stack from, or in an environment file mounted on the `ai-workspace` service alone.
 
-Once configured, opening AI & Agent Control Plane redirects you to the Asgardeo-hosted login page instead of the file-based login form:
+Once configured, opening AI Workspace redirects you to the Asgardeo-hosted login page instead of the file-based login form:
 
-![AI & Agent Control Plane login page redirecting to the Asgardeo-hosted login page](../../../../assets/img/ai-gateway/standalone-ai-workspace/authentication/oidc-login-redirect.png)
+![AI Workspace login page redirecting to the Asgardeo-hosted login page](../../../../assets/img/ai-gateway/standalone-ai-workspace/authentication/oidc-login-redirect.png)
 
 ## Claim flow summary
 

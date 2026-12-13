@@ -135,7 +135,7 @@ The `-k` flag skips certificate verification, which is fine here because the set
 
 Each command returns `{"status":"ok"}`. If either fails, check `docker compose ps` for the container's status and `docker compose logs` for details.
 
-### Step 5: Sign in to AI & Agent Control Plane { #step-5-sign-in-to-ai-workspace }
+### Step 5: Sign in to AI Workspace
 
 Open `https://localhost:9643` in your browser.
 
@@ -143,13 +143,13 @@ Your browser warns that the connection isn't private. This is expected, because 
 
 Sign in with the **Username** and **Password** fields, using the admin credentials `setup.sh` printed in [Step 2](#step-2-run-the-setup-script):
 
-![AI & Agent Control Plane file-based login window with Username and Password fields](../../assets/img/ai-gateway/standalone-ai-workspace/authentication/filebased-login.png)
+![AI Workspace file-based login window with Username and Password fields](../../assets/img/ai-gateway/standalone-ai-workspace/authentication/filebased-login.png)
 
 This file-based sign-in is intended for trying out AI & Agent Control Plane, not for production or shared use. It supports a single organization with a static, manually managed user list. Before you share this instance with a team, connect an identity provider instead. See [Authentication in AI & Agent Control Plane](setting-up/authentication/overview.md).
 
 ### Step 6: Take the first-run tour
 
-On first sign-in, AI & Agent Control Plane opens on a **Quick Start** page. A short tour introduces LLM providers and Model Context Protocol (MCP) proxies.
+On first sign-in, AI Workspace opens on a **Quick Start** page. A short tour introduces LLM providers and Model Context Protocol (MCP) proxies.
 
 Click **Got it** to dismiss the tour. The page then asks **What would you like to set up first?** and offers three starting points:
 
@@ -159,7 +159,7 @@ Click **Got it** to dismiss the tour. The page then asks **What would you like t
 
 Each is a guided version of the steps this guide walks through by hand, with a **What you'll do** preview before you commit to one. The tour looks like this:
 
-![AI & Agent Control Plane Quick Start page with the tour dialog open above the setup-path options](../../assets/img/ai-gateway/standalone-ai-workspace/quick-start-guide/first-run-tour.png)
+![AI Workspace Quick Start page with the tour dialog open above the setup-path options](../../assets/img/ai-gateway/standalone-ai-workspace/quick-start-guide/first-run-tour.png)
 
 This guide doesn't follow the wizard directly. It walks through the same underlying steps with enough detail to explain what each screen and field does. Click **Skip and go to overview** if you'd rather open the **Overview** page instead.
 
@@ -179,7 +179,7 @@ An AI Gateway is the runtime that routes requests to LLM providers. You need at 
 
 4. Click **Add Gateway**.
 
-AI & Agent Control Plane creates the gateway with a status of **Inactive** and opens a **Get Started** section. This section carries the gateway installation commands for four methods:
+AI Workspace creates the gateway with a status of **Inactive** and opens a **Get Started** section. This section carries the gateway installation commands for four methods:
 
 - **Quick Start**
 - **Virtual Machine**
@@ -234,7 +234,7 @@ Its **Configure the gateway** command includes a single-use registration token. 
     docker compose up
     ```
 
-Give the gateway a few seconds to start and register itself. Back in AI & Agent Control Plane, the gateway's status changes from **Inactive** to **Active**:
+Give the gateway a few seconds to start and register itself. Back in AI Workspace, the gateway's status changes from **Inactive** to **Active**:
 
 ![AI Gateway detail page showing the Get Started panel with download and setup commands, and a green Active status badge after the gateway connects](../../assets/img/ai-gateway/standalone-ai-workspace/quick-start-guide/gateway-get-started-panel.png)
 
@@ -346,7 +346,7 @@ At this point, you have a local AI & Agent Control Plane deployment managing an 
 To confirm every piece is in place:
 
 - [ ] Both AI & Agent Control Plane containers (`platform-api` and `ai-workspace`) report healthy.
-- [ ] You can sign in to the AI & Agent Control Plane UI with the admin credentials `setup.sh` generated.
+- [ ] You can sign in to the AI Workspace UI with the admin credentials `setup.sh` generated.
 - [ ] An AI Gateway is registered and shows a status of **Active**.
 - [ ] An LLM provider is configured with at least one model on its **Models** tab.
 - [ ] The provider is deployed to your gateway, with a deployment status of **Active**.

@@ -35,7 +35,7 @@ An LLM provider connects an AI service platform such as OpenAI or Anthropic to A
 
 ## Add a provider
 
-1. Navigate to **AI & Agent Control Plane** in your API Management dashboard.
+1. Navigate to **AI Workspace** in your API Management dashboard.
 2. Select **LLM Providers** from the menu.
 3. Click **+ Add New Provider** and choose your provider type, for example **OpenAI** or **Anthropic**. Any [custom LLM provider templates](../llm-provider-templates/overview.md) you have created also appear in the picker.
 
