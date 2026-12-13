@@ -1,28 +1,28 @@
 ---
 title: "About this release"
-description: "Features, compatible product versions, key considerations, and known limitations of WSO2 AI Workspace 1.0.0."
+description: "Features, compatible product versions, key considerations, and known limitations of Choreo AI & Agent Control Plane 1.0.0."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/about-this-release/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/about-this-release.md
 tags:
   - cloud
   - ai-workspace
   - release-notes
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-09-30
 content_type: "reference"
 ---
 
 # About this release
 
-AI Workspace is the control plane for managing how applications access artificial intelligence (AI) services. Platform teams register [AI Gateway runtimes](ai-gateways/setting-up.md) in it, configure large language model (LLM) [providers](llm-providers/overview.md) and [proxies](llm-proxies/overview.md), attach [AI policies](policies/overview.md), and manage [credentials](secrets-management.md). Developers then point their applications and agents at the deployed endpoints. It runs as a distribution you deploy yourself, keeps its own database, and reaches gateways through explicit deployment rather than automatic propagation.
+AI & Agent Control Plane is the control plane for managing how applications access artificial intelligence (AI) services. Platform teams register [AI Gateway runtimes](ai-gateways/setting-up.md) in it, configure large language model (LLM) [providers](llm-providers/overview.md) and [proxies](llm-proxies/overview.md), attach [AI policies](policies/overview.md), and manage [credentials](secrets-management.md). Developers then point their applications and agents at the deployed endpoints. It runs as a distribution you deploy yourself, keeps its own database, and reaches gateways through explicit deployment rather than automatic propagation.
 
-**WSO2 AI Workspace 1.0.0** is the first AI Workspace release. Every capability listed below is available for the first time, so there is no predecessor to upgrade from.
+**Choreo AI & Agent Control Plane 1.0.0** is the first AI & Agent Control Plane release. Every capability listed below is available for the first time, so there is no predecessor to upgrade from.
 
-For more information on AI Workspace, see the [AI Workspace overview](overview.md).
+For more information on AI & Agent Control Plane, see the [AI & Agent Control Plane overview](overview.md).
 
 ## Downloads
 
-Download the AI Workspace distribution from the [WSO2 API Platform releases page](https://github.com/wso2/api-platform/releases). To run it locally with Docker Compose, follow [Get started with AI Workspace](getting-started.md).
+Download the AI & Agent Control Plane distribution from the [Choreo API Management releases page](https://github.com/wso2/api-platform/releases). To run it locally with Docker Compose, follow [Get started with AI & Agent Control Plane](getting-started.md).
 
 ## New features
 
@@ -36,15 +36,15 @@ Download the AI Workspace distribution from the [WSO2 API Platform releases page
 
     Needs a gateway at 1.2.0 or later. A selectable inbound interface and a transformer on the primary provider need 2026.09.24 or later. See [Route to several providers](llm-proxies/multi-provider.md).
 
-??? note "AI Workspace control plane"
+??? note "AI & Agent Control Plane"
 
-    AI Workspace separates AI configuration from AI traffic. You manage artifacts and policies in the workspace, and the AI Gateway enforces them at request time.
+    AI & Agent Control Plane separates AI configuration from AI traffic. You manage artifacts and policies in the workspace, and the AI Gateway enforces them at request time.
 
     - **Central configuration**: Manage LLM providers, App LLM proxies, Model Context Protocol (MCP) proxies, policies, and secrets from one console instead of configuring each gateway separately.
     - **Explicit deployment**: Changes take effect on live traffic only when you deploy them to a gateway.
     - **Deployment tracking**: See which artifacts are deployed to which gateways, deploy one artifact to several gateways, and serve several artifacts from one gateway.
 
-    **[AI Workspace overview](overview.md)**
+    **[AI & Agent Control Plane overview](overview.md)**
 
 ??? note "AI Gateway registration and management"
 
@@ -152,25 +152,25 @@ Download the AI Workspace distribution from the [WSO2 API Platform releases page
 
     - **Encryption at rest**: Secrets are encrypted with AES-GCM-256. Plaintext values are never written to the database and never returned in an API response, including the creation response.
     - **Placeholder references**: Reference a secret from LLM provider configurations, MCP proxy configurations, and API backend settings, and the gateway resolves it at request time.
-    - **Automatic secret creation**: Upstream API keys entered in the AI Workspace user interface (UI) become secrets. AI Workspace replaces each key with a placeholder before it saves the artifact.
+    - **Automatic secret creation**: Upstream API keys entered in the AI Workspace user interface (UI) become secrets. AI & Agent Control Plane replaces each key with a placeholder before it saves the artifact.
     - **Rotation without redeployment**: Update the secret value by handle, and referencing artifacts need no change.
 
     **[Secrets management](secrets-management.md)**
 
 ??? note "Management of gateway-deployed AI artifacts"
 
-    Artifacts created directly on a gateway sync up to AI Workspace, which reverses the usual flow from AI Workspace to the gateway.
+    Artifacts created directly on a gateway sync up to AI & Agent Control Plane, which reverses the usual flow from AI & Agent Control Plane to the gateway.
 
     - **Automatic sync**: Automatic sync is enabled by default. LLM provider templates, LLM providers, LLM proxies, and MCP proxies created on a gateway appear in the workspace.
     - **Gateway ownership**: Deployment fields stay read-only in the workspace, because the gateway owns them.
     - **Editable metadata**: Descriptions, documentation, OpenAPI definitions, and template connection details remain editable.
-    - **Independent operation**: If AI Workspace is unavailable, these artifacts keep serving traffic.
+    - **Independent operation**: If AI & Agent Control Plane is unavailable, these artifacts keep serving traffic.
 
     **[Sync gateway-created artifacts](sync-gateway-created-artifacts.md)**
 
 ??? note "Git-based CI/CD with the `ap` CLI"
 
-    Git-based continuous integration and continuous delivery (CI/CD) lets you manage AI Workspace artifacts as version-controlled project files. You run each step with the `ap` command-line interface (CLI) instead of making changes in the UI.
+    Git-based continuous integration and continuous delivery (CI/CD) lets you manage AI & Agent Control Plane artifacts as version-controlled project files. You run each step with the `ap` command-line interface (CLI) instead of making changes in the UI.
 
     - **Declarative project files**: Describe an artifact in `metadata.yaml`, `runtime.yaml`, and `definition.yaml`, and commit them to source control.
     - **Supported artifact types**: LLM providers, App LLM proxies, and MCP proxies.
@@ -191,7 +191,7 @@ Download the AI Workspace distribution from the [WSO2 API Platform releases page
 
 ??? note "Deployment configuration"
 
-    AI Workspace and the Platform API read their settings from a single `config.toml` file.
+    AI & Agent Control Plane and the Platform API read their settings from a single `config.toml` file.
 
     - **Interpolation tokens**: Pull values in from environment variables and mounted files, so sensitive values stay out of configuration files.
     - **Setup script**: Provision the Transport Layer Security (TLS) certificate, JSON Web Token (JWT) signing keypair, encryption keys, session secret, and admin credentials with `./scripts/setup.sh`. The script stops without generating weaker values.
@@ -202,7 +202,7 @@ Download the AI Workspace distribution from the [WSO2 API Platform releases page
 
 ??? note "User authentication modes"
 
-    AI Workspace supports two sign-in modes, and a running instance uses one at a time.
+    AI & Agent Control Plane supports two sign-in modes, and a running instance uses one at a time.
 
     - **File-based authentication**: Validate credentials against a hashed user list in configuration, with no identity provider required, for local use and demos.
     - **Identity provider authentication**: Delegate login to an OpenID Connect (OIDC) identity provider for production.
@@ -212,12 +212,12 @@ Download the AI Workspace distribution from the [WSO2 API Platform releases page
 
 ## Compatible product versions
 
-AI Workspace deploys artifacts to the AI Gateway and shares a control plane with the API Portal. The following table lists the product versions tested with this release:
+AI & Agent Control Plane deploys artifacts to the AI Gateway and shares a control plane with the API Portal. The following table lists the product versions tested with this release:
 
 | Product | Compatible version |
 |---------|--------------------|
-| WSO2 AI Gateway | 1.2.0 |
-| WSO2 API Portal | 1.0.0 |
+| Choreo AI Gateway | 1.2.0 |
+| Choreo API Portal | 1.0.0 |
 
 ## Key changes
 
@@ -237,4 +237,4 @@ None recorded against a released version, since this is the first release.
 
 ## Known issues
 
-- [Open AI Workspace issues in GitHub](https://github.com/wso2/api-platform/issues?q=is%3Aissue%20state%3Aopen%20label%3AArea%2FAIWorkspace)
+- [Open AI & Agent Control Plane issues in GitHub](https://github.com/wso2/api-platform/issues?q=is%3Aissue%20state%3Aopen%20label%3AArea%2FAIWorkspace)

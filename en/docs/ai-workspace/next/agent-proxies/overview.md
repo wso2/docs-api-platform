@@ -1,6 +1,6 @@
 ---
 title: "Agent proxies overview"
-description: "Put an AI Gateway in front of an A2A agent with an agent proxy, so you govern discovery, access, and policies from AI Workspace."
+description: "Put an AI Gateway in front of an A2A agent with an agent proxy, so you govern discovery, access, and policies from AI & Agent Control Plane."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/agent-proxies/overview/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/agent-proxies/overview.md
 tags:
@@ -8,14 +8,14 @@ tags:
   - agent-proxies
   - a2a
   - agents
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-19
 content_type: "concept"
 ---
 
 # Agent proxies overview
 
-An agent proxy puts the AI Gateway in front of an Agent2Agent (A2A) agent. Clients and other agents call the gateway instead of the agent, and the gateway applies the access controls and policies you set in AI Workspace.
+An agent proxy puts the AI Gateway in front of an Agent2Agent (A2A) agent. Clients and other agents call the gateway instead of the agent, and the gateway applies the access controls and policies you set in AI & Agent Control Plane.
 
 This page is for AI developers who expose agents to other applications, and platform administrators who govern how those agents are reached.
 
@@ -40,14 +40,14 @@ For a fuller introduction to agents and the A2A protocol, see [Agent governance]
 
 ## What is an agent proxy?
 
-An agent proxy is the AI Workspace artifact that connects the AI Gateway to one upstream A2A agent. It records the following:
+An agent proxy is the AI & Agent Control Plane artifact that connects the AI Gateway to one upstream A2A agent. It records the following:
 
 - The agent's address, and the credential the gateway sends to reach it.
 - The context path and protocol bindings the gateway serves the agent on.
 - How the gateway serves the agent's Agent Card.
 - The policies the gateway applies to the agent's traffic.
 
-You create the proxy once in AI Workspace, then deploy it to one or more gateways. Each gateway then serves the agent at its own address.
+You create the proxy once in AI & Agent Control Plane, then deploy it to one or more gateways. Each gateway then serves the agent at its own address.
 
 The following diagram shows where the agent proxy sits:
 

@@ -1549,7 +1549,7 @@ nav:
             - Webhook Event Catalog: api-portal/1.0.0/references/webhook-event-catalog.md
             - Get a Bearer Token via curl: api-portal/1.0.0/references/get-a-bearer-token-via-curl.md
             - Configurations: api-portal/1.0.0/references/configurations.md
-  - AI Workspace:
+  - AI & Agent Control Plane:
     - "next":
       - Overview: ai-workspace/next/overview.md
       - About this Release: ai-workspace/next/about-this-release.md
@@ -1573,7 +1573,7 @@ nav:
               - Secure Traffic with TLS: ai-workspace/next/production/tls.md
               - TLS Ciphers and Post-Quantum Cryptography: ai-workspace/next/production/tls-ciphers-and-post-quantum-cryptography.md
               - Outbound HTTP Client and Proxy Configuration: ai-workspace/next/production/outbound-http-client-and-proxy.md
-              - Expose AI Workspace: ai-workspace/next/production/expose-the-workspace.md
+              - Expose AI & Agent Control Plane: ai-workspace/next/production/expose-the-workspace.md
               - Run in High Availability: ai-workspace/next/production/high-availability.md
               - Harden the Deployment: ai-workspace/next/production/harden.md
               - Connect AI Gateways: ai-workspace/next/production/connect-gateways.md

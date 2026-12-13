@@ -8,7 +8,7 @@ tags:
   - ai-workspace
   - custom-policy
   - sdk
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-24
 content_type: "how-to"
 ---

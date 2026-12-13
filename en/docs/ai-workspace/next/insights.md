@@ -1,13 +1,13 @@
 ---
 title: "Insights"
-description: "Open your Moesif analytics workspace from the AI Workspace to view traffic, token usage, latency, and consumer behavior for your AI Gateways."
+description: "Open your Moesif analytics workspace from the AI & Agent Control Plane to view traffic, token usage, latency, and consumer behavior for your AI Gateways."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/insights/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/insights.md
 tags:
   - cloud
   - ai-workspace
   - insights
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-09
 content_type: "concept"
 ---
@@ -34,7 +34,7 @@ When you set up the gateway, add the key to `api-platform.env`, the environment 
 MOESIF_KEY=<your-moesif-key>
 ```
 
-Once the key is set and the gateway is running, the gateway publishes events to Moesif automatically. No changes to the AI Workspace are required.
+Once the key is set and the gateway is running, the gateway publishes events to Moesif automatically. No changes to the AI & Agent Control Plane are required.
 
 For the full gateway setup procedure, see [Set up an AI Gateway](ai-gateways/setting-up.md).
 
@@ -76,4 +76,4 @@ See [Policies overview](policies/overview.md) for more on configuring guardrails
 - [Set up an AI Gateway](ai-gateways/setting-up.md)—configure `MOESIF_KEY` on the gateway runtime
 - [Token-based rate limiting](policies/overview.md#token-based-rate-limit)—set token limits and use analytics to monitor usage
 - [Policies overview](policies/overview.md)—monitor guardrail interventions through analytics
-- [Integrate API Platform with Moesif](../../cloud/monitoring-and-insights/integrate-bijira-with-moesif.md)—advanced Moesif integration options for the broader API Platform
+- [Integrate API Management with Moesif](../../cloud/monitoring-and-insights/integrate-bijira-with-moesif.md)—advanced Moesif integration options for the broader API Management

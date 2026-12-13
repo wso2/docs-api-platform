@@ -1,13 +1,13 @@
 ---
 title: "LLM provider templates overview"
-description: "Learn how LLM provider templates capture endpoint, authentication, OpenAPI, and token mapping configuration as reusable blueprints for creating LLM providers in AI Workspace."
+description: "Learn how LLM provider templates capture endpoint, authentication, OpenAPI, and token mapping configuration as reusable blueprints for creating LLM providers in AI & Agent Control Plane."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/llm-provider-templates/overview/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/llm-provider-templates/overview.md
 tags:
   - cloud
   - ai-workspace
   - llm-provider-templates
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-10
 content_type: "overview"
 ---
@@ -32,7 +32,7 @@ Once a template holds this configuration, you can create any number of [LLM prov
 
 ## View templates
 
-1. Navigate to **AI Workspace** in your API Platform dashboard.
+1. Navigate to **AI Workspace** in your API Management dashboard.
 2. Go to **Settings** > **LLM Provider Templates**.
 
 Custom and built-in templates appear in separate sections, and each template card shows its most recent version. Disabled templates appear dimmed.

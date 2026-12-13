@@ -9,7 +9,7 @@ tags:
   - a2a
   - agent-card
   - discovery
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-19
 content_type: "how-to"
 ---
@@ -36,7 +36,7 @@ You set a mode for each card on its own. The mode decides where the card comes f
 | Mode | Where the card comes from | When to use it |
 |---|---|---|
 | **Passthrough** | The gateway forwards the agent's own card. Changes the agent makes to its card reach clients automatically. | The agent already publishes a card you're happy with. Both cards use this mode by default. |
-| **Managed** | AI Workspace stores a card that you write, and the gateway serves that card itself. Card requests never reach the agent. | You want to decide exactly what clients see, or the agent doesn't publish a card. |
+| **Managed** | AI & Agent Control Plane stores a card that you write, and the gateway serves that card itself. Card requests never reach the agent. | You want to decide exactly what clients see, or the agent doesn't publish a card. |
 
 To change the mode of a card, follow these steps:
 

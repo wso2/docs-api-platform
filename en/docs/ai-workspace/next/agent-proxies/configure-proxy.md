@@ -1,6 +1,6 @@
 ---
 title: "Configure an agent proxy"
-description: "Create an agent proxy for an A2A agent in AI Workspace, deploy it to an AI Gateway, and find the URL clients call."
+description: "Create an agent proxy for an A2A agent in AI & Agent Control Plane, deploy it to an AI Gateway, and find the URL clients call."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/agent-proxies/configure-proxy/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/agent-proxies/configure-proxy.md
 tags:
@@ -9,7 +9,7 @@ tags:
   - a2a
   - agents
   - deployment
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-19
 content_type: "how-to"
 ---
@@ -30,7 +30,7 @@ To try the flow with a sample agent first, see the [Quick start guide](quick-sta
 
         Of the roles the [role-to-scope mapping](../setting-up/authentication/overview.md) ships, `ap_admin` and `ap_publisher` grant both.
 
-    - An AI Gateway on release 2026.09.24 or later, registered in AI Workspace and showing a status of **Active**. See [Set up an AI Gateway](../ai-gateways/setting-up.md).
+    - An AI Gateway on release 2026.09.24 or later, registered in AI & Agent Control Plane and showing a status of **Active**. See [Set up an AI Gateway](../ai-gateways/setting-up.md).
     - An A2A agent that serves protocol version 1.0 and that the gateway can reach over the network.
 
 ## Create the agent proxy
@@ -45,14 +45,14 @@ To try the flow with a sample agent first, see the [Quick start guide](quick-sta
 
 5. Click **Fetch Agent Info**.
 
-    AI Workspace requests the agent's Agent Card from `/.well-known/agent-card.json` below the URL you entered. If your agent publishes its card somewhere else, enter the full URL of the card instead. AI Workspace uses any URL that ends in `.json` as is.
+    AI & Agent Control Plane requests the agent's Agent Card from `/.well-known/agent-card.json` below the URL you entered. If your agent publishes its card somewhere else, enter the full URL of the card instead. AI & Agent Control Plane uses any URL that ends in `.json` as is.
 
     When the fetch succeeds, the agent's name, version, description, and full Agent Card appear beside the form.
 
-    !!! note "If AI Workspace can't reach the agent"
+    !!! note "If AI & Agent Control Plane can't reach the agent"
         If the agent is unreachable, or it requires a credential, AI Workspace shows a warning instead of the card. You can still continue and create the proxy.
 
-        AI Workspace and the gateway reach the agent separately. A card that AI Workspace can't fetch doesn't mean the gateway can't reach the agent, and the reverse is also true.
+        AI & Agent Control Plane and the gateway reach the agent separately. A card that AI & Agent Control Plane can't fetch doesn't mean the gateway can't reach the agent, and the reverse is also true.
 
 6. Click **Next**.
 
@@ -60,10 +60,10 @@ To try the flow with a sample agent first, see the [Quick start guide](quick-sta
 
     | Field | Required | Description |
     |---|---|---|
-    | **Name** | Yes | A display name for the proxy. AI Workspace derives the proxy's ID from the name, in lowercase with hyphens. |
+    | **Name** | Yes | A display name for the proxy. AI & Agent Control Plane derives the proxy's ID from the name, in lowercase with hyphens. |
     | **Version** | Yes | The proxy version, in the form `v1.0`. |
     | **Description** | No | A short description of what the agent does. |
-    | **Context** | No | The base path the gateway serves the agent on. By default, AI Workspace builds it from the project and the proxy name, for example `/default/trip-planning-agent`. |
+    | **Context** | No | The base path the gateway serves the agent on. By default, AI & Agent Control Plane builds it from the project and the proxy name, for example `/default/trip-planning-agent`. |
     | **Target** | Yes | The URL the gateway forwards requests to. AI Workspace fills this in from the **Agent URL**. |
     | **Transports to Expose** | Yes | The protocol bindings the gateway serves. Select `JSONRPC`, `HTTP+JSON`, or both. |
 

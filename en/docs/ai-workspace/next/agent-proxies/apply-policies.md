@@ -8,7 +8,7 @@ tags:
   - agent-proxies
   - a2a
   - policies
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-19
 content_type: "how-to"
 ---
@@ -120,4 +120,4 @@ To issue API keys after you attach **API Key Auth**, see [Manage API keys](manag
 
 - [Configure the Agent Card](agent-card.md): how the public and protected cards differ.
 - [Apply policies to an agent](../../../ai-gateway/next/agent-governance/apply-policies.md): how the gateway orders policies for each operation.
-- [Policies overview](../policies/overview.md): the policies available across AI Workspace.
+- [Policies overview](../policies/overview.md): the policies available across AI & Agent Control Plane.

@@ -8,7 +8,7 @@ tags:
   - ai-workspace
   - mcp-proxies
   - policies
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-06-22
 content_type: "how-to"
 ---
@@ -17,7 +17,7 @@ content_type: "how-to"
 
 Once you create an MCP proxy, open it from **MCP** > **MCP Proxies** and go to its **Policies** tab to apply policies.
 
-AI Workspace provides built-in policies that govern how traffic flows through your MCP proxies. A policy applies to the whole proxy by default. Inside an MCP-specific policy you can also define rules per tool or per prompt. Those rules apply the policy at each capability level.
+AI & Agent Control Plane provides built-in policies that govern how traffic flows through your MCP proxies. A policy applies to the whole proxy by default. Inside an MCP-specific policy you can also define rules per tool or per prompt. Those rules apply the policy at each capability level.
 
 ## Access control policies
 
@@ -39,6 +39,6 @@ You can apply the other standard policies to MCP proxies too. Not every policy s
 
 ## Policy Hub
 
-The policies in AI Workspace are powered by the [Policy Hub](https://wso2.com/api-platform/policy-hub/), a central registry of the available policies and their versions.
+The policies in AI & Agent Control Plane are powered by the [Policy Hub](https://wso2.com/api-platform/policy-hub/), a central registry of the available policies and their versions.
 
 Visit the [Policy Hub](https://wso2.com/api-platform/policy-hub/) to explore all available policies, their documentation, and configuration schemas.

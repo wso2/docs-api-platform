@@ -1,6 +1,6 @@
 ---
-title: "AI Workspace policies overview"
-description: "What AI and MCP policies you can attach to LLM providers and proxies in AI Workspace, where each one is applied, and how the rate limit policies cap requests, tokens, and spend."
+title: "AI & Agent Control Plane policies overview"
+description: "What AI and MCP policies you can attach to LLM providers and proxies in AI & Agent Control Plane, where each one is applied, and how the rate limit policies cap requests, tokens, and spend."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/policies/overview/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/policies/overview.md
 tags:
@@ -8,14 +8,14 @@ tags:
   - ai-workspace
   - policies
   - rate-limit
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-31
 content_type: "overview"
 ---
 
 # Policies overview
 
-AI Workspace is where you attach policies to your large language model (LLM) providers and App LLM proxies and deploy them. The AI Gateway is what enforces them at request time.
+AI & Agent Control Plane is where you attach policies to your large language model (LLM) providers and App LLM proxies and deploy them. The AI Gateway is what enforces them at request time.
 
 That split runs through this section. This page covers what's available to attach and where it takes effect in the workspace. For what a policy does to a request, its configuration fields, and its error behavior, follow each policy through to the [Policy Hub](https://wso2.com/api-platform/policy-hub/), the registry that holds the specification and version history for every policy listed here.
 
@@ -100,7 +100,7 @@ These policies translate an OpenAI Chat Completions request into another provide
 
 ## Rate limiting
 
-AI services bill per token, so uncontrolled usage turns into unexpected cost. AI Workspace gives you five rate limit policies, each capping a different measure of traffic:
+AI services bill per token, so uncontrolled usage turns into unexpected cost. AI & Agent Control Plane gives you five rate limit policies, each capping a different measure of traffic:
 
 | Policy | Caps | Specification |
 |--------|------|---------------|
@@ -279,7 +279,7 @@ These policies attach to Model Context Protocol (MCP) proxies. To attach them in
 
 ## Custom policies
 
-Beyond the built-in policies, you can write your own AI policy and deploy it to a gateway. Once a gateway runs a custom policy, it syncs into AI Workspace and appears under **Settings > Custom Policies**, where you can search, review, and delete the policies synced from your gateways. From there, attach it to a provider or proxy the same way as a built-in policy.
+Beyond the built-in policies, you can write your own AI policy and deploy it to a gateway. Once a gateway runs a custom policy, it syncs into AI & Agent Control Plane and appears under **Settings > Custom Policies**, where you can search, review, and delete the policies synced from your gateways. From there, attach it to a provider or proxy the same way as a built-in policy.
 
 To build and roll one out end to end:
 
@@ -289,4 +289,4 @@ To build and roll one out end to end:
 
 ## Policy Hub
 
-The policies in AI Workspace are powered by the [Policy Hub](https://wso2.com/api-platform/policy-hub/), a central registry of available policies and their versions. Visit it to browse every available policy alongside its documentation and configuration schema.
+The policies in AI & Agent Control Plane are powered by the [Policy Hub](https://wso2.com/api-platform/policy-hub/), a central registry of available policies and their versions. Visit it to browse every available policy alongside its documentation and configuration schema.
