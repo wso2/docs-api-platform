@@ -26,7 +26,7 @@ For more information about OpenShift container security and file permissions, se
 
 Make sure you have the following before you deploy:
 
-- **Choreo subscription credentials:** the chart and images come from the Choreo private registry (`registry.wso2.com`). You use them in [Step 5](#step-5).
+- **Choreo Labs subscription credentials:** the chart and images come from the Choreo Labs private registry (`registry.wso2.com`). You use them in [Step 5](#step-5).
 - **An at-rest encryption key Secret:** the chart refuses to install without it. You create it in [Step 5](#step-5).
 - **cert-manager, or your own TLS Secret:** the chart uses it for the gateway's HTTPS listener certificate.
 - **A StorageClass:** the gateway controller stores its state in a PersistentVolumeClaim (PVC). Either the cluster has a default StorageClass, or you set one explicitly.
@@ -163,7 +163,7 @@ The gateway controller encrypts sensitive data at rest with an AES-256 key. The 
     oc get secret gateway-encryption-keys -n <PROJECT-NAME>
     ```
 
-3. Log Helm in to the Choreo private registry, and create an image pull secret so the cluster can pull the gateway images:
+3. Log Helm in to the Choreo Labs private registry, and create an image pull secret so the cluster can pull the gateway images:
 
     ```bash
     helm registry login registry.wso2.com

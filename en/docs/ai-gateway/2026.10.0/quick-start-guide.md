@@ -39,13 +39,13 @@ docker compose version
 
 To call an LLM through the gateway, you also need an API key from the specific LLM service.
 
-You also need Choreo subscription credentials to pull the gateway images from the Choreo private registry (`registry.wso2.com`).
+You also need Choreo Labs subscription credentials to pull the gateway images from the Choreo Labs private registry (`registry.wso2.com`).
 
 The **Windows (PowerShell)** examples on this page require PowerShell 7.3 or later.
 
 ## Start the gateway
 
-Download the AI Gateway 2026.10.0 distribution from the [Choreo downloads page]({{ sts_downloads_page }}), or download [`wso2apip-ai-gateway-stsrelease-2026.10.0.zip`](../../assets/files/gateway/2026.10.0/wso2apip-ai-gateway-stsrelease-2026.10.0.zip) directly. Then run the following commands from the folder where you saved it.
+Download the AI Gateway 2026.10.0 distribution from the [Choreo Labs downloads page]({{ sts_downloads_page }}), or download [`wso2apip-ai-gateway-stsrelease-2026.10.0.zip`](../../assets/files/gateway/2026.10.0/wso2apip-ai-gateway-stsrelease-2026.10.0.zip) directly. Then run the following commands from the folder where you saved it.
 
 === "Linux / macOS"
 
@@ -66,7 +66,7 @@ Download the AI Gateway 2026.10.0 distribution from the [Choreo downloads page](
     export ADMIN_USERNAME=admin
     export ADMIN_PASSWORD='<the password scripts/setup.sh printed>'
 
-    # Log in to the Choreo private registry with your Choreo subscription credentials.
+    # Log in to the Choreo Labs private registry with your Choreo Labs subscription credentials.
     docker login registry.wso2.com
 
     # Start the complete stack in the background
@@ -95,7 +95,7 @@ Download the AI Gateway 2026.10.0 distribution from the [Choreo downloads page](
     $env:ADMIN_USERNAME='admin'
     $env:ADMIN_PASSWORD='<the password setup.ps1 printed>'
 
-    # Log in to the Choreo private registry with your Choreo subscription credentials.
+    # Log in to the Choreo Labs private registry with your Choreo Labs subscription credentials.
     docker login registry.wso2.com
 
     # Start the complete stack in the background

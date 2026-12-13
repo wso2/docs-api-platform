@@ -103,7 +103,7 @@ helm version
 
 ### Start with the base values file
 
-Export the `values.yaml` that ships with the 2026.10.0 gateway chart and use it as the starting point. Every field referenced in this section lives in this file. The chart comes from the Choreo private registry, so log Helm in with your Choreo subscription credentials first.
+Export the `values.yaml` that ships with the 2026.10.0 gateway chart and use it as the starting point. Every field referenced in this section lives in this file. The chart comes from the Choreo Labs private registry, so log Helm in with your Choreo Labs subscription credentials first.
 
 ```bash
 helm registry login registry.wso2.com
@@ -127,9 +127,9 @@ gateway:
 !!! note
     Use the same tag for both components. Mixed versions between the controller and the runtime aren't supported. Keep the major version of the image tags aligned with the major version of the Helm chart.
 
-### Pull images from the Choreo private registry
+### Pull images from the Choreo Labs private registry
 
-The gateway images come from the Choreo private registry (`registry.wso2.com`), so the cluster needs your Choreo subscription credentials to pull them.
+The gateway images come from the Choreo Labs private registry (`registry.wso2.com`), so the cluster needs your Choreo Labs subscription credentials to pull them.
 
 Create an image pull Secret in the namespace you install into. Replace `<namespace>` and `<wso2-email>` with your values, then enter your password or token at the prompt:
 
