@@ -159,7 +159,7 @@ policies:
 
 `ap gateway image build` resolves three images during a build: the **builder** image that performs the build, and the **controller** and **runtime** base images that the produced images extend. By default, all three are pulled from the public WSO2 GitHub Container Registry (GHCR) at the version declared in `gateway.version`.
 
-You can override any of them independently by adding an `images` block under `gateway`. This is optional for standard builds that use the public images, but **required for Choreo subscription users**, who must point these images at the Choreo private registry (see below). It is also useful for air-gapped environments and internal registry mirrors.
+You can override any of them independently by adding an `images` block under `gateway`. This is optional for standard builds that use the public images, but **required for Choreo Labs subscription users**, who must point these images at the Choreo Labs private registry (see below). It is also useful for air-gapped environments and internal registry mirrors.
 
 | Key | Used as | Default (when not set) |
 |---|---|---|
@@ -182,8 +182,8 @@ policies:
 
 Each key is resolved independently, so you can override only the ones you need; any key left out falls back to its default public GHCR image. The resolved images are printed at the start of the build under **Resolved images**, so you can confirm which ones were used.
 
-!!! note "Choreo Subscription Users"
-    If you have a Choreo subscription, use image tags that include the **U2 update version (4th digit)**, for example `1.1.0.0`, instead of the base release `1.1.0`. The 4th digit represents **patch-level (U2) updates**, which include the latest fixes and security updates delivered through the Choreo private registry (`registry.wso2.com`).
+!!! note "Choreo Labs Subscription Users"
+    If you have a Choreo Labs subscription, use image tags that include the **U2 update version (4th digit)**, for example `1.1.0.0`, instead of the base release `1.1.0`. The 4th digit represents **patch-level (U2) updates**, which include the latest fixes and security updates delivered through the Choreo Labs private registry (`registry.wso2.com`).
 
     Because these images are not published to the public GHCR registry, set **all three** keys explicitly to the `registry.wso2.com/wso2-api-platform/` path:
 

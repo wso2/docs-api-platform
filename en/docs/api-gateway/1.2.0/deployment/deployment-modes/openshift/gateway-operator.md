@@ -35,7 +35,7 @@ For more information about OpenShift container security and file permissions, se
 Install the operator with the following settings and resources:
 
 - **Operator chart 0.11.3 or later:** earlier operator charts have no OpenShift settings and install gateway chart 1.2.3, which has no OpenShift support. Operator chart 0.11.3 installs gateway chart 1.2.4.
-- **Gateway images at update level 1.2.0.19 or later:** the gateway chart's default images are the public `1.2.0` release, whose gateway runtime can't create its sockets under the default `restricted-v2` SCC. You set the update-level images in [Step 5](#step-5). Update levels are available with a Choreo subscription.
+- **Gateway images at update level 1.2.0.19 or later:** the gateway chart's default images are the public `1.2.0` release, whose gateway runtime can't create its sockets under the default `restricted-v2` SCC. You set the update-level images in [Step 5](#step-5). Update levels are available with a Choreo Labs subscription.
 - **OpenShift support on:** set `openshift.enabled: auto` or `true`.
 - **Operator UID for your SCC:** under the default `restricted-v2` SCC, set `securityContext.runAsUser: null`, because `restricted-v2` rejects the default UID `10001`. Under SCCs that allow it, keep `10001`. See [Operator security context](#operator-security-context).
 - **Gateway API CRDs left to OpenShift:** on OpenShift 4.19 and later, set `gatewayApi.installStandardCRDs: false`.
@@ -231,7 +231,7 @@ This guide puts the gateway settings in a ConfigMap. To apply a setting to every
     The operator's default gateway values, and gateway chart 1.2.4, use the public `1.2.0` images, so set the update-level images in the ConfigMap, as the following note shows.
 
     !!! note "Use update level 1.2.0.19 or later"
-        Create the registry pull Secret in the gateway's project, as described in [Choreo Subscription Users](../../high-availability-production-deployment.md#wso2-subscription-users). Then add the following to `values.yaml` in the ConfigMap. Setting `wso2.subscription.imagePullSecret` makes the chart pull from `registry.wso2.com/wso2-api-platform/`, but it keeps the default `1.2.0` tags, so set the update-level tags too:
+        Create the registry pull Secret in the gateway's project, as described in [Choreo Labs Subscription Users](../../high-availability-production-deployment.md#wso2-subscription-users). Then add the following to `values.yaml` in the ConfigMap. Setting `wso2.subscription.imagePullSecret` makes the chart pull from `registry.wso2.com/wso2-api-platform/`, but it keeps the default `1.2.0` tags, so set the update-level tags too:
 
         ```yaml
         wso2:
