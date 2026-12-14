@@ -9,7 +9,7 @@ tags:
   - audit
   - security
 author: Choreo API Management Documentation Team
-last_updated: 2026-11-12
+last_updated: 2026-12-15
 content_type: "how-to"
 ---
 
@@ -80,6 +80,7 @@ A record is written for each change made through the management API:
 | LLM proxies | `llm_proxy` | `CREATE`, `UPDATE`, `DELETE` |
 | LLM provider templates | `llm_provider_template` | `CREATE`, `UPDATE`, `DELETE` |
 | Agents | `agent` | `CREATE`, `UPDATE`, `DELETE` |
+| Backends | `backend` | `CREATE`, `UPDATE`, `DELETE` |
 
 Viewing a resource isn't recorded. Changes pushed to the gateway from the control plane are recorded by the control plane, not by the gateway.
 
