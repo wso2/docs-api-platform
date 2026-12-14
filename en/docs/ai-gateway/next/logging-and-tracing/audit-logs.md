@@ -10,7 +10,7 @@ tags:
   - audit
   - security
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-11-12
+last_updated: 2026-12-14
 content_type: "concept"
 ---
 
@@ -30,6 +30,7 @@ Changes to these resources are recorded:
 - REST and GraphQL APIs
 - API keys, subscriptions, and subscription plans
 - Certificates
+- [Budgets](../ai-cost-management.md)
 
 Viewing a resource isn't recorded. Changes pushed to the gateway from the control plane are recorded by the control plane, not by the gateway.
 

@@ -760,6 +760,7 @@ nav:
             - Guardrail execution order: ai-gateway/next/guardrails/execution-order.md
         - Token Based Rate Limiting: ai-gateway/next/token-based-rate-limiting.md
         - Cost Control and Budgets: ai-gateway/next/cost-control-and-budgets.md
+        - AI Cost Management: ai-gateway/next/ai-cost-management.md
         - Semantic Caching: ai-gateway/next/semantic-caching.md
         - Routing:
             - ai-gateway/next/routing/index.md

@@ -11,7 +11,7 @@ tags:
   - cost-tracking
   - quota
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-08-26
+last_updated: 2026-12-09
 content_type: "concept"
 ---
 
@@ -37,10 +37,11 @@ These policies are documented in the [Policy Hub](https://wso2.com/api-platform/
 | [Azure LLM Cost](https://wso2.com/api-platform/policy-hub/policies/azure-llm-cost) | Calculates the monetary cost of each LLM call made through Azure OpenAI and Azure AI Foundry, mapping deployment names to models and price tiers |
 | [LLM Cost-Based Rate Limit](https://wso2.com/api-platform/policy-hub/policies/llm-cost-based-ratelimit) | Enforces monetary budget quotas on LLM usage |
 
-To cap by token count or request count instead, see [Token based rate limiting](token-based-rate-limiting.md).
+To cap by token count or request count instead, see [Token based rate limiting](token-based-rate-limiting.md). To set spend limits as budgets that the gateway applies without attaching a policy, see [AI cost management](ai-cost-management.md).
 
 ## Related topics
 
 - [Set up a governed multi-model LLM proxy](../../guides/ai-and-mcp/set-up-a-governed-multi-model-llm-proxy-with-cost-controls-and-failover.md) — distributes traffic across models behind one proxy, with per-team token budgets, PII masking, and semantic caching.
+- [AI cost management](ai-cost-management.md) — create budgets that block or count spend per day, week, or month, and read what was spent.
 - [Semantic caching](semantic-caching.md) — cut spend by not making the upstream call at all.
 - [Token based rate limiting](token-based-rate-limiting.md) — cap consumption by tokens or requests rather than by spend.
