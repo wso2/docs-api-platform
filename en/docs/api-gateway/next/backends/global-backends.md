@@ -9,13 +9,13 @@ tags:
   - routing
   - dynamic-endpoint
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-12-10
+last_updated: 2026-12-15
 content_type: "how-to"
 ---
 
 # Global Backends
 
-A *Backend* is a backend service that you define once for the whole gateway, instead of inside one API. Each Backend has a name, optional labels, and one or more endpoint URLs. A REST API can name a Backend as its upstream, and an API on the gateway can route requests to a Backend with the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy.
+A *Backend* is a backend service that you define once for the whole gateway, instead of inside one API. Each Backend has a name, optional labels, and one or more endpoint URLs. A REST API can name a Backend as its upstream. APIs of most kinds can also route requests to a Backend with the [Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) policy. For the exceptions, see [Route to a fixed Backend](#route-to-a-fixed-backend).
 
 APIs refer to Backends by name. You can add or change a Backend without editing or redeploying the APIs that route to it. To remove a Backend that a deployed API names as its upstream or in `targetUpstream`, first change and redeploy that API. Backends suit services that many APIs share, or that grow over time:
 
@@ -33,6 +33,7 @@ This guide is for platform teams and API developers who run API Platform Gateway
 - **The Backend's base path replaces the API's.** The gateway removes the API context from the request path and puts the Backend's `basePath` in front of the rest. For example, with the context `/orders/v1.0` and the base path `/v1`, a request to `/orders/v1.0/items` reaches the Backend at `/v1/items`.
 - **An API's upstream must name a Backend that exists.** The gateway refuses an API whose `upstream.main.ref` or `upstream.sandbox.ref` names neither one of its upstream definitions nor a Backend, as it refuses an unknown upstream definition.
 - **A request that can't reach its named Backend fails.** If `targetUpstream` names a Backend that doesn't exist, or the Backend is deleted while a request is in flight, the request fails with an error. It doesn't fall back to the API's own upstream.
+- **An API with one fixed upstream can't route to a Backend by policy.** A GraphQL API, and an Agent with no upstream definitions, always sends its requests to its own upstream. The gateway ignores `targetUpstream` on such an API.
 - **Each gateway has its own Backends.** Create a Backend on every gateway whose APIs route to it. The gateway doesn't send Backends to the [API Control Plane](../../../glossary.md#api-control-plane).
 
 ## Before you begin
@@ -74,10 +75,10 @@ A Backend supports the following fields:
 | Field | Required | Description |
 | :--- | :--- | :--- |
 | `metadata.name` | Yes | The name that APIs use to refer to the Backend. Use 3 to 40 lowercase letters and digits, with single hyphens between them. You can't rename a Backend. |
-| `metadata.labels` | No | Labels for organizing Backends, for example `team: orders`. Routing by name, through an upstream `ref` or `targetUpstream`, doesn't read them, but a custom policy can read them to choose a Backend. On Kubernetes, the labels of a `Backend` resource also choose the gateways that the operator deploys it to. |
+| `metadata.labels` | No | Labels for organizing Backends, for example `team: orders`. Routing by name, through an upstream `ref` or `targetUpstream`, doesn't read them, but a custom policy can read them to choose a Backend. On Kubernetes, the labels of a `Backend` resource also select the gateway that the operator deploys it to. If several gateways match, the operator deploys the Backend to one of them. |
 | `spec.displayName` | No | A human-readable name of up to 253 characters. |
 | `spec.description` | No | A description of up to 1023 characters. |
-| `spec.basePath` | No | The path that the gateway puts in front of each request it routes to the Backend. It must start with `/` and can't end with `/`. It's optional: omit it to forward the API-relative path, the part of the request path below the API context, as it is. |
+| `spec.basePath` | No | The path that the gateway puts in front of each request it routes to the Backend. It must start with `/`, can't end with `/`, and can't contain `?`, `#`, or spaces. It's optional: omit it to forward the API-relative path, the part of the request path below the API context, as it is. |
 | `spec.endpoints` | Yes | One or more endpoints. Each `url` has a scheme, a host, and an optional port, with no path, query string, or fragment. Put a path prefix in `basePath`. All endpoints of a Backend must use the same scheme, either `http` or `https`. |
 | `spec.endpoints[].weight` | No | A relative weight from 0 to 100. An endpoint without a weight, or with a weight of `0`, counts as `1`. The gateway gives this weight to each address that its DNS lookup returns for the endpoint's host name: the name's IPv4 addresses, or its IPv6 addresses when it has none. It spreads requests across all of the Backend's addresses in proportion to their weights, so of two endpoints with the same weight, one whose name has two IPv4 addresses gets about twice the requests of one whose name has one. |
 | `spec.timeout.connect` | No | The connection timeout, for example `2s` or `500ms`. |
@@ -112,7 +113,7 @@ A Backend supports the following fields:
     kubectl apply -f tenant-b.yaml
     ```
 
-    The operator selects the gateway for a Backend in the same way as for a `RestApi`, through the `apiSelector` of the `APIGateway`. A label change that makes a different gateway select the Backend doesn't move it, and the previous gateway keeps its copy.
+    The operator selects the gateway for a Backend in the same way as for a `RestApi`, through the `apiSelector` of the `APIGateway`. If a label change makes a different gateway select the Backend, the operator deploys the Backend to that gateway. The previous gateway keeps its copy.
 
     To move a Backend to another gateway, follow these steps:
 
@@ -121,9 +122,15 @@ A Backend supports the following fields:
 
     If a deployed API names the Backend as its upstream or in `targetUpstream`, the gateway refuses the delete until that API stops naming it.
 
+    If you change the labels without these steps, remove the copy on the previous gateway with `DELETE /backends/{id}` on that gateway's management API. If the last deployment of a `Backend` resource failed, the operator doesn't act on a label change until the `spec` of the resource changes.
+
+    A Backend's name applies to the whole gateway. `Backend` resources with the same name in different namespaces that reach the same gateway are one Backend on that gateway. Each apply overwrites that Backend, and deleting either resource deletes it. Keep one `Backend` resource for each name on a gateway.
+
 If the definition is invalid, the gateway returns `400 Bad Request` with an `errors` array. Each error names the field at fault, for example `spec.endpoints[0].url` or `spec.basePath`. If a Backend with the same `metadata.name` exists, the gateway returns `409 Conflict`.
 
 If the gateway restricts the destinations that artifacts can reach, it checks each endpoint URL in the same way as an API's upstream URLs. An endpoint that the gateway doesn't permit gets `400 Bad Request` naming the field. The gateway doesn't serve a stored Backend that it doesn't permit.
+
+The Backends of one gateway must stay under 8 MiB of configuration together. If a create or update takes the total over that limit, the gateway returns `400 Bad Request` naming `spec`.
 
 To create, update, or delete Backends, you need the `admin` role. With the `developer` role, you can read them.
 
@@ -155,7 +162,7 @@ spec:
 A request to `/orders/v1.0/orders` goes to an endpoint of the `tenant-b` Backend, with the Backend's base path in front of `/orders`, for example `http://orders-tenant-b:9080/v1/orders`. When you update the Backend, the API uses the updated Backend without a redeploy.
 
 - **The API's own upstream definitions come first.** The `ref` field names a Backend only when the API has no upstream definition of that name.
-- **Create the Backend first.** If `ref` names neither an upstream definition of the API nor a Backend on the gateway, the gateway refuses the API with `400 Bad Request`, naming `spec.upstream.main.ref` or `spec.upstream.sandbox.ref`. Create the Backend, then deploy the API again. On Kubernetes, the operator sets the `RestApi`'s `Programmed` condition to `False` with the reason `BackendNotFound`, and deploys the `RestApi` again once the `Backend` resource is programmed, so you can apply the two resources in either order.
+- **Create the Backend first.** If `ref` names neither an upstream definition of the API nor a Backend on the gateway, the gateway refuses the API with `400 Bad Request`, naming `spec.upstream.main.ref` or `spec.upstream.sandbox.ref`. Create the Backend, then deploy the API again. On Kubernetes, the operator sets the `RestApi`'s `Programmed` condition to `False` with the reason `BackendNotFound`. It deploys the `RestApi` again once a `Backend` resource of that name is programmed, so you can apply the two resources in either order. If you create the Backend with the management API or the CLI instead, the operator doesn't deploy the `RestApi` again until you change the `RestApi`.
 - **A templated Backend can't serve as the upstream.** Its host needs a key that only a custom policy can supply. The API deploys with a `BACKEND_TEMPLATED` warning for the field in `status.warnings`. The requests that use that upstream get `503 Service Unavailable`, unless a custom policy routes them to the Backend with a valid key. Requests that use the API's other upstream aren't affected. For more information, see [Templated Backends (custom policies)](#templated-backends-custom-policies).
 - **The API blocks deletion of the Backend.** While the API is deployed, the gateway refuses to delete the Backend with `409 Conflict`, and the response names the API and `spec.upstream.main.ref`.
 - **A policy can still route elsewhere.** If the API also has the Dynamic Endpoint policy, the target that the policy chooses takes precedence. The Backend receives the requests that the policy leaves on the API's own upstream.
@@ -175,6 +182,8 @@ policies:
 ```
 
 If the API has an upstream definition named `tenant-b`, the request goes to that upstream definition instead. Otherwise, the request goes to the Backend. Until you create the Backend, the gateway returns `503 Service Unavailable`, so you can deploy the API first.
+
+The policy routes to a Backend on a REST API, a Model Context Protocol (MCP) proxy, and a large language model (LLM) provider or proxy. It also routes to a Backend on an Agent that has upstream definitions. A GraphQL API, and an Agent with no upstream definitions, has one fixed upstream. On such an API, the gateway ignores `targetUpstream`, and the requests go to the API's own upstream.
 
 When the response has an `x-error-id` header, the body also carries `error_id` with the same value. For more information, see [Errors](#errors).
 
@@ -220,7 +229,7 @@ For more information about certificates, see [Certificate Management](../gateway
 
 The gateway always uses the Backend's own `tls` settings. The upstream definitions of the API that routed the request don't apply. The gateway sends each endpoint's own hostname as the server name, except for an endpoint addressed by IP. While `verifyHostName` is `true`, the gateway also checks each endpoint's certificate against that endpoint's own hostname or IP address.
 
-The create and update responses list non-fatal findings in `status.warnings`:
+The create and update responses list non-fatal TLS findings in `status.warnings`:
 
 - `TLS_VERIFY_HOSTNAME_DISABLED`: `verifyHostName` is `false`.
 - `TLS_IDENTITY_EXPIRED`: the certificate of `identity` has expired.
@@ -236,6 +245,8 @@ Edit the definition file and apply it again with `ap gateway apply -f`, or send 
 
 An update doesn't affect a request that the gateway has already sent to an endpoint. A request that the gateway is still matching or routing when the update takes effect can get `503 Service Unavailable`. For the causes, see [Errors](#errors). The gateway keeps the previous endpoints in service only until the policy engine routes by the updated Backend, and then removes them. A request never combines one version's base path with another version's endpoints.
 
+If an update gives the endpoint host a placeholder, the Backend becomes a templated Backend. The gateway doesn't refuse the update while deployed REST APIs use the Backend as their own upstream. The response carries a `BACKEND_TEMPLATED` warning in `status.warnings` for each such API. The requests that use that upstream get `503 Service Unavailable`, unless a custom policy routes them to the Backend with a valid key.
+
 ### Delete a Backend
 
 Send a `DELETE` request with the Backend ID:
@@ -245,14 +256,18 @@ curl -X DELETE http://localhost:9090/api/management/v1/backends/tenant-b \
   -u "$ADMIN_USERNAME:$ADMIN_PASSWORD"
 ```
 
-While a deployed API names the Backend in `targetUpstream`, `upstream.main.ref`, or `upstream.sandbox.ref`, the gateway refuses the delete with `409 Conflict`. The response lists each API and the field that names the Backend.
+While a deployed API names the Backend in `targetUpstream`, `upstream.main.ref`, or `upstream.sandbox.ref`, the gateway refuses the delete with `409 Conflict`. The response lists each API that names the Backend. For a `RestApi` or an Agent, the response also gives the field.
 
 To delete a Backend that a deployed API names, follow these steps:
 
 1. Remove the reference from the API and redeploy the API, or delete the API.
 2. Delete the Backend.
 
-An API with its own upstream definition of the same name doesn't block the delete, because that API never uses the Backend. On Kubernetes, a deleted `Backend` resource stays in the `Terminating` state until no API names it, and then the operator removes it.
+An API with its own upstream definition of the same name doesn't block the delete, because that API never uses the Backend.
+
+While the gateway can't read a deployed API, it also refuses the delete with `409 Conflict`. For example, a secret that the API's templates name no longer exists. The gateway then can't tell whether that API names the Backend. The response names the API. Fix or undeploy that API, and then delete the Backend.
+
+On Kubernetes, a deleted `Backend` resource stays in the `Terminating` state while the gateway refuses the delete. The operator records the gateway's reason in the message of the resource's `Programmed` condition, and tries the delete again every 30 seconds. When the gateway accepts the delete, the operator removes the resource.
 
 If the gateway can't pass the delete to its policy engine, the delete still succeeds and the gateway logs an error. Requests keep reaching the Backend until the gateway next sends the policy engine its Backend records: after another change to any Backend, or after a configuration update that changes the Backends the gateway serves.
 
@@ -278,19 +293,24 @@ The following responses come from routing to Backends or from managing them:
 | Response | Cause |
 | :--- | :--- |
 | `400 Bad Request` when you deploy an API | The API's `upstream.main.ref` or `upstream.sandbox.ref` names neither an upstream definition of the API nor a Backend on the gateway. |
-| `503 Service Unavailable` with the error code `905008`, the message `The request could not be processed.`, and an `x-error-id` header | The API's upstream or the `targetUpstream` parameter names a templated Backend, and no policy supplies a valid key for it, or the key expands its host to a hostname that the gateway's access control denies. |
-| `503 Service Unavailable` with the error code `905008`, the same message, and an `x-error-id` header | The `targetUpstream` parameter names neither an upstream definition of the API nor a Backend on the gateway. |
-| `503 Service Unavailable` with the error code `905008`, the same message, and an `x-error-id` header | Someone deletes the Backend during the request. |
-| `503 Service Unavailable` without an error code | During a Backend update, the gateway's router and policy engine apply the change at different moments. A request can route to endpoints that the router doesn't hold. Send the request again. |
+| `503 Service Unavailable` with the message `The request could not be processed.` and an `x-error-id` header | The API's upstream or the `targetUpstream` parameter names a templated Backend, and no policy supplies a valid key for it, or the key expands its host to a hostname that the gateway's access control denies. |
+| `503 Service Unavailable` with the same message and an `x-error-id` header | The `targetUpstream` parameter names neither an upstream definition of the API nor a Backend on the gateway. |
+| `503 Service Unavailable` with the same message and an `x-error-id` header | Someone deletes the Backend during the request. |
+| `503 Service Unavailable` with the same message and an `x-error-id` header | An update changes the Backend's endpoints, weights, base path, TLS settings, or timeout while the gateway routes the request. Send the request again. |
+| `503 Service Unavailable` with the same message and an `x-error-id` header | A custom policy names a Backend on an API with one fixed upstream: a GraphQL API, or an Agent with no upstream definitions. |
+| `503 Service Unavailable` without an `x-error-id` header | During a Backend update, the gateway's router and policy engine apply the change at different moments. A request can route to endpoints that the router doesn't hold. Send the request again. |
 | `503 Service Unavailable` for a templated Backend | The host that the key expands to doesn't resolve, resolves only to addresses that the gateway's access control refuses, or doesn't fit in the full DNS cache. |
+| `400 Bad Request` naming `spec` when you create or update a Backend | The Backends of the gateway together would take more than 8 MiB of configuration. |
 | `409 Conflict` on `DELETE /backends/{id}` | A deployed API names the Backend in `targetUpstream`, `upstream.main.ref`, or `upstream.sandbox.ref`. |
+| `409 Conflict` on `DELETE /backends/{id}` | The gateway can't read a deployed API, so it can't tell whether that API names the Backend. |
 
-When the response has an `x-error-id` header, the body carries the same value in `error_id`, and the gateway logs the Backend name under that ID.
+When the response has an `x-error-id` header, the body carries the same value in `error_id`, and the gateway logs the Backend name under that ID. These responses carry no error code. A [fault policy](../policies/fault-policies.md) sees these failures with the fault code `905008`.
 
 ## Limitations
 
 - The API Control Plane doesn't create, show, or deploy Backends.
 - Only a `RestApi` can name a Backend in its upstream.
+- The Dynamic Endpoint policy can't route the requests of a GraphQL API, or of an Agent with no upstream definitions, to a Backend.
 - The `ap` CLI creates and updates Backends with `ap gateway apply`. To list, get, or delete Backends, use the management API.
 
 ## Related topics

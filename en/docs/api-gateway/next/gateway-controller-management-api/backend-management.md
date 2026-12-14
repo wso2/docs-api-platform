@@ -8,7 +8,7 @@ tags:
   - management-api
   - backends
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-12-08
+last_updated: 2026-12-15
 content_type: "reference"
 ---
 
@@ -34,7 +34,7 @@ curl -X POST http://localhost:9090/api/management/v1/backends \
 
 ```
 
-Add a gateway-wide Backend. The gateway turns it into an Envoy cluster, `backend_<name>_<revision>`. A REST API routes to the Backend when its `upstream.main.ref` or `upstream.sandbox.ref` names it, and an API routes to it through the dynamic-endpoint policy when `targetUpstream` names it. A REST API whose upstream names a Backend that doesn't exist is refused (`400`), so create the Backend first; changing it later needs no change to those APIs. An API's own upstream definition comes first: when the API has one of the same name, its upstream and `targetUpstream` name that definition, so creating the Backend doesn't change where the API sends its requests. A templated Backend, whose endpoint host has a placeholder, is reached only through a custom policy that supplies a valid key for the request. A REST API whose upstream names a templated Backend deploys with a `BACKEND_TEMPLATED` warning. Requests that use that upstream (main or sandbox) get `503`, unless a custom policy routes them to the Backend with a valid key; requests that use the API's other upstream are not affected. Each change to the Backend's endpoints, weights, base path, TLS settings or timeout is a new revision with its own cluster.
+Add a gateway-wide Backend. The gateway turns it into an Envoy cluster, `backend_<name>_<revision>`. A REST API routes to the Backend when its `upstream.main.ref` or `upstream.sandbox.ref` names it, and an API routes to it through the dynamic-endpoint policy when `targetUpstream` names it. A GraphQL API, and an Agent with no upstream definitions, has one fixed upstream, so a policy can't route its requests to a Backend. A REST API whose upstream names a Backend that doesn't exist is refused (`400`), so create the Backend first; changing it later needs no change to those APIs. An API's own upstream definition comes first: when the API has one of the same name, its upstream and `targetUpstream` name that definition, so creating the Backend doesn't change where the API sends its requests. A templated Backend, whose endpoint host has a placeholder, is reached only through a custom policy that supplies a valid key for the request. A REST API whose upstream names a templated Backend deploys with a `BACKEND_TEMPLATED` warning. Requests that use that upstream (main or sandbox) get `503`, unless a custom policy routes them to the Backend with a valid key; requests that use the API's other upstream are not affected. Each change to the Backend's endpoints, weights, base path, TLS settings or timeout is a new revision with its own cluster. The Backends of one gateway reach the policy engine together, and that configuration must stay under 8 MiB: a create or update that would take it over is refused (`400` on `spec`).
 
 > Payload
 
@@ -243,7 +243,7 @@ Status Code **200**
 |»»» spec|[BackendConfiguration](schemas.md#schemabackendconfiguration)|true|none|A gateway-wide backend. It carries the fields of an upstreamDefinitions entry, with its target URLs under `endpoints`. metadata.name names it: 3 to 40 characters matching ^[a-z0-9]+(-[a-z0-9]+)*$ (lowercase letters and digits, with single hyphens between them); an API's upstream.main.ref and upstream.sandbox.ref, and dynamic-endpoint's targetUpstream, refer to a Backend by it. metadata.labels are optional, for organizing Backends. Routing by name, through an upstream ref or targetUpstream, does not read them; a custom policy can read them to choose a Backend.|
 |»»»» displayName|string|false|none|Human-readable name|
 |»»»» description|string|false|none|Free-form description|
-|»»»» basePath|string|false|none|Base path prefixed to every request routed to this Backend, after the API context is stripped. Must start with '/' and must not end with '/'; omit for root.|
+|»»»» basePath|string|false|none|Base path prefixed to every request routed to this Backend, after the API context is stripped. Must start with '/', must not end with '/', and holds path characters only ('?', '#' and spaces are refused); omit for root.|
 |»»»» timeout|[UpstreamTimeout](schemas.md#schemaupstreamtimeout)|false|none|Timeout configuration for upstream requests|
 |»»»»» connect|string|false|none|Connection timeout duration (e.g., "5s", "500ms")|
 |»»»» endpoints|[object]|true|none|The Backend's endpoint URLs, with optional weights for load balancing. All endpoints of a Backend must use the same scheme, all http:// or all https://, with or without `tls`; a Backend carrying `tls` must use https://. A templated Backend has a single endpoint whose host contains one placeholder, such as `{env}`, which each request fills with the key a custom policy computes; the dynamic-endpoint policy supplies no key.|
@@ -256,7 +256,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |»» *anonymous*|object|false|none|none|
-|»»» status|[ResourceStatus](schemas.md#schemaresourcestatus)|false|read-only|Server-managed lifecycle fields. Populated on responses. status.id is the Backend's metadata.name. Create and update responses add status.warnings when the Backend's tls settings warrant one.|
+|»»» status|[ResourceStatus](schemas.md#schemaresourcestatus)|false|read-only|Server-managed lifecycle fields. Populated on responses. status.id is the Backend's metadata.name. Create and update responses add status.warnings when the Backend's tls settings warrant one, and an update's when it makes templated a Backend that deployed REST APIs use as their own upstream.|
 |»»»» id|string|false|none|Unique identifier assigned by the server (equal to metadata.name)|
 |»»»» state|string|false|none|Desired deployment state reported by the server|
 |»»»» createdAt|string(date-time)|false|none|Timestamp when the resource was first created (UTC)|
@@ -382,7 +382,7 @@ curl -X PUT http://localhost:9090/api/management/v1/backends/{id} \
 
 ```
 
-Update a gateway-wide Backend. A change to its endpoints, weights, base path, TLS settings or timeout is a new revision: the gateway adds the new revision's cluster next to the previous one, switches the record the policy engine reads (name, cluster, base path and labels) to it, and only then removes the previous cluster, so a request never pairs one revision's base path with another's endpoints. The gateway sends each step without waiting for Envoy or the policy engine to apply the one before, so a request can name a cluster the router doesn't hold: the new one, when the policy engine applies the new record before Envoy adds its cluster, or the previous one, when Envoy removes it before the policy engine stops routing to it. Such a request gets the router's own 503 (response flag NC). How long this can last depends on how quickly Envoy and the policy engine apply configuration; the gateway sets no bound on it. A change to labels alone updates the record only. The APIs that route to the Backend pick up the change without being edited or redeployed.
+Update a gateway-wide Backend. A change to its endpoints, weights, base path, TLS settings or timeout is a new revision: the gateway adds the new revision's cluster next to the previous one, switches the record the policy engine reads (name, cluster, base path and labels) to it, and only then removes the previous cluster, so a request never pairs one revision's base path with another's endpoints. The gateway sends each step without waiting for Envoy or the policy engine to apply the one before, so a request can name a cluster the router doesn't hold: the new one, when the policy engine applies the new record before Envoy adds its cluster, or the previous one, when Envoy removes it before the policy engine stops routing to it. Such a request gets the router's own 503 (response flag NC). How long this can last depends on how quickly Envoy and the policy engine apply configuration; the gateway sets no bound on it. A change to labels alone updates the record only. The APIs that route to the Backend pick up the change without being edited or redeployed. An update that gives the endpoint host a placeholder makes the Backend templated. It is not refused while deployed REST APIs use the Backend as their own upstream (`upstream.main.ref` or `upstream.sandbox.ref`); the response then carries a `BACKEND_TEMPLATED` warning for each such API, and requests that use that upstream get `503` unless a custom policy routes them to the Backend with a valid key.
 
 > Payload
 
@@ -500,7 +500,7 @@ curl -X DELETE http://localhost:9090/api/management/v1/backends/{id} \
 
 ```
 
-Delete a gateway-wide Backend. The gateway refuses the delete with `409` while a deployed API names the Backend as a fixed target, in dynamic-endpoint's `targetUpstream` or in the API's own `upstream.main.ref` or `upstream.sandbox.ref`, and has no upstream definition of that name. Once the policy engine applies the withdrawal of the Backend's record, a request that a custom policy routes to the deleted Backend by a name it chooses per request no longer reaches its endpoints, and gets `503` unless the policy routes it elsewhere. If sending the withdrawal fails, the delete still succeeds, and the Backend's record and cluster stay in service until the gateway next sends the policy engine its Backend records, after another Backend change or a configuration update that changes the Backends it serves.
+Delete a gateway-wide Backend. The gateway refuses the delete with `409` while a deployed API names the Backend as a fixed target, in dynamic-endpoint's `targetUpstream` or in the API's own `upstream.main.ref` or `upstream.sandbox.ref`, and has no upstream definition of that name. It also refuses the delete with `409` while a deployed API can't be read, for example because a secret its templates name no longer exists, since the gateway then can't tell whether that API names the Backend; the response names the API to fix or undeploy first. Once the policy engine applies the withdrawal of the Backend's record, a request that a custom policy routes to the deleted Backend by a name it chooses per request no longer reaches its endpoints, and gets `503` unless the policy routes it elsewhere. If sending the withdrawal fails, the delete still succeeds, and the Backend's record and cluster stay in service until the gateway next sends the policy engine its Backend records, after another Backend change or a configuration update that changes the Backends it serves.
 
 ### Authentication
 
@@ -535,7 +535,7 @@ Required roles: `admin`
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Backend deleted successfully|Inline|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Backend not found|[ErrorResponse](schemas.md#schemaerrorresponse)|
-|409|[Conflict](https://tools.ietf.org/html/rfc7231#section-6.5.8)|Conflict - the Backend is the fixed target of deployed APIs|[ErrorResponse](schemas.md#schemaerrorresponse)|
+|409|[Conflict](https://tools.ietf.org/html/rfc7231#section-6.5.8)|Conflict - the Backend is the fixed target of deployed APIs, or a deployed API can't be read to check|[ErrorResponse](schemas.md#schemaerrorresponse)|
 |500|[Internal Server Error](https://tools.ietf.org/html/rfc7231#section-6.6.1)|Internal server error|[ErrorResponse](schemas.md#schemaerrorresponse)|
 |503|[Service Unavailable](https://tools.ietf.org/html/rfc7231#section-6.6.4)|Global Backends are not available on this gateway, because its storage cannot hold them|[ErrorResponse](schemas.md#schemaerrorresponse)|
 
