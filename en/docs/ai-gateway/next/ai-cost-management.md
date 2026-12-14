@@ -12,7 +12,7 @@ tags:
   - redis
   - kubernetes
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-12-09
+last_updated: 2026-12-14
 content_type: "how-to"
 ---
 
@@ -115,6 +115,8 @@ A request that has no value to split by isn't counted by that budget. In the pre
 
 The gateway knows `project`, `agent`, and `environment` only for an agent's LLM proxy, from annotations that a control plane sets on it.
 
+A split by an expression keeps counters for at most 100,000 different values in a period in each gateway runtime. The gateway counts the spend of any further values together. If the expression returns a list, one request counts against at most 64 of its values.
+
 ## Count spend without blocking
 
 With `action: allow`, a budget counts spend and never refuses a request. Use `exemptions` to leave matching traffic out of a budget. The following budget counts everything a team spends in a month, except requests that platform engineers send.
@@ -144,7 +146,7 @@ EOF
 
 Filters of different types must all match. Several filters of one type are alternatives, except `attribute` filters, which must all hold.
 
-A header is only as trustworthy as the caller that sets it. To enforce a limit, use a token claim or an API key.
+A header is only as trustworthy as the caller that sets it. In a split by a header, a caller can send a different value with each request, and each value gets its own allowance. To enforce a limit, use a token claim or an API key.
 
 ## What a caller gets at the limit
 
@@ -173,7 +175,7 @@ The body has the error shape that OpenAI uses. The `type` value `insufficient_qu
 
 `Retry-After` is the number of seconds until the budget resets. That can be hours or days. The `x-should-retry: false` header tells LLM client libraries, such as the OpenAI and Anthropic ones, to return the error at once instead of waiting and retrying. A client that you write should do the same.
 
-The gateway adds cost when a response ends, so requests already in progress can take spend past the limit. It neither charges nor counts a response with status 400 or above. If the gateway can't calculate a request's cost, it charges $0 and counts the request as unpriced.
+The gateway adds cost when a response ends, so requests already in progress can take spend past the limit. It neither charges nor counts a response with status 400 or above. If the gateway can't calculate a request's cost, it charges $0 and counts the request as unpriced. A request that ends before its response does, for example when the caller disconnects, also counts as unpriced.
 
 ## See what was spent
 
@@ -237,17 +239,48 @@ The gateway counts spend under the budget's name. If you create a budget with th
 Without Redis, the gateway controller holds spend in memory. Gateways don't share it, and a restart loses it. Outside a first try-out, use Redis (or a compatible store such as Valkey). Use the same one for every gateway of an organization, with persistence on and eviction off.
 
 ```toml
-[counters.redis]
+[redis]
 enabled = true
 address = "redis.example.internal:6379"
-password = '{{ env "APIP_GW_COUNTERS_REDIS_PASSWORD" "" }}'
+password = '{{ env "APIP_GW_REDIS_PASSWORD" "" }}'
 ```
 
-With the Helm chart, set `gateway.config.counters.redis.enabled` and `gateway.config.counters.redis.address`. Provide the password as a Secret in `gateway.controller.redis.passwordSecretRef`. If several organizations share one Redis, give each its own `key_prefix`.
+With the Helm chart, set `gateway.config.redis.enabled` and `gateway.config.redis.address`. Provide the password as a Secret in `gateway.controller.redis.passwordSecretRef`. If several organizations share one Redis, give each its own `key_prefix`.
+
+To connect to Redis over TLS, add a `[redis.tls]` table:
+
+```toml
+[redis.tls]
+enabled = true
+ca_file = "/etc/gateway/redis/ca.pem"
+```
+
+Set `ca_file` if a private certificate authority signs the Redis certificate. If `ca_file` is empty, the gateway uses the system trust store. To check a name other than the host in `address`, set `server_name`. For mutual Transport Layer Security (mTLS), set both `cert_file` and `key_file`.
+
+The gateway controller and the gateway runtime both read these files. With the Helm chart, set `gateway.config.redis.tls`, and mount the files at the same path in both pods.
+
+## Manage budgets with the `ap` CLI
+
+You can also manage budgets with the [`ap` command-line interface](../../tools/cli/quick-start-guide.md). After you add your gateway to the CLI, save a budget in a YAML file. The following command creates that budget, or updates it if the name exists:
+
+```bash
+ap gateway apply --file openai-daily.yaml
+```
+
+The following commands list the budgets, show one budget, read the spend of a budget, and delete a budget:
+
+```bash
+ap gateway budget list
+ap gateway budget get --id openai-daily
+ap gateway budget usage --id per-key-daily
+ap gateway budget delete --id openai-daily
+```
+
+The output of `ap gateway budget get` has no `status` block, so you can edit the output and apply it again.
 
 ## Manage budgets on Kubernetes
 
-On Kubernetes, create a budget as a `Budget` resource instead of calling the management API. The gateway operator sends each resource to the gateway.
+On Kubernetes, create a budget as a `Budget` resource instead of calling the management API. The gateway operator sends each resource to a gateway whose `APIGateway` resource accepts the budget's namespace in `apiSelector`.
 
 ```yaml
 apiVersion: gateway.choreolabs.com/v1
@@ -267,6 +300,7 @@ spec:
 
 Apply it with `kubectl apply -f`. To check the result, read the `Programmed` condition in the resource's `status`.
 
+- The default `apiSelector.scope`, `Cluster`, accepts every namespace. If several teams share a gateway, set the scope to `Namespaced` and list the allowed namespaces in `apiSelector.namespaces`.
 - Deploy the LLM provider before you apply the `Budget`. If the provider isn't deployed, the gateway refuses the budget and the status shows why. The operator doesn't retry until you change the resource.
 - Deleting the resource removes the budget from the gateway.
 - Helm installs custom resource definitions only on first install. To add the `Budget` definition to an operator that is already installed, apply the file from the chart's `crds` folder with `kubectl apply -f`.
@@ -276,3 +310,4 @@ Apply it with `kubectl apply -f`. To check the result, read the `Programmed` con
 - [Cost control and budgets](cost-control-and-budgets.md) — price calls and cap spend by attaching cost policies.
 - [Token based rate limiting](token-based-rate-limiting.md) — cap consumption by tokens or requests rather than by spend.
 - [Database setup](setup-and-deployment/database-setup.md) — prepare PostgreSQL or SQL Server for the gateway.
+- [Audit logs](logging-and-tracing/audit-logs.md) — record who created, changed, or deleted a budget.
