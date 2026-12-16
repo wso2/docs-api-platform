@@ -80,7 +80,7 @@ A Backend supports the following fields:
 | `spec.description` | No | A description of up to 1023 characters. |
 | `spec.basePath` | No | The path that the gateway puts in front of each request it routes to the Backend. It must start with `/`, can't end with `/`, and can't contain `?`, `#`, or spaces. It's optional: omit it to forward the API-relative path, the part of the request path below the API context, as it is. |
 | `spec.endpoints` | Yes | One or more endpoints. Each `url` has a scheme, a host, and an optional port, with no path, query string, or fragment. Put a path prefix in `basePath`. All endpoints of a Backend must use the same scheme, either `http` or `https`. |
-| `spec.endpoints[].weight` | No | A relative weight from 0 to 100. An endpoint without a weight, or with a weight of `0`, counts as `1`. The gateway gives this weight to each address that its DNS lookup returns for the endpoint's host name: the name's IPv4 addresses, or its IPv6 addresses when it has none. It spreads requests across all of the Backend's addresses in proportion to their weights, so of two endpoints with the same weight, one whose name has two IPv4 addresses gets about twice the requests of one whose name has one. |
+| `spec.endpoints[].weight` | No | A relative weight from 0 to 100. An endpoint without a weight, or with a weight of `0`, counts as `1`. The gateway gives this weight to each address that its Domain Name System (DNS) lookup returns for the endpoint's host name: the name's IPv4 addresses, or its IPv6 addresses when it has none. It spreads requests across all of the Backend's addresses in proportion to their weights, so of two endpoints with the same weight, one whose name has two IPv4 addresses gets about twice the requests of one whose name has one. |
 | `spec.timeout.connect` | No | The connection timeout, for example `2s` or `500ms`. |
 | `spec.tls` | No | Mutual TLS settings for the connection to the Backend. For more information, see [Secure the connection with TLS](#secure-the-connection-with-tls). |
 
@@ -241,7 +241,7 @@ You can't delete a certificate while a Backend's `tls` block names it.
 
 ### Update a Backend
 
-Edit the definition file and apply it again with `ap gateway apply -f`, or send it with `PUT /backends/{id}`. The `metadata.name` in the file must match the Backend ID. The gateway applies the change within a few seconds. You don't redeploy the APIs that route to the Backend.
+Edit the definition file and apply it again, for example with `ap gateway apply -f tenant-b.yaml`, or send it with `PUT /backends/{id}`. The `metadata.name` in the file must match the Backend ID. You don't redeploy the APIs that route to the Backend. The router and the policy engine each apply the change when they receive it. The gateway doesn't guarantee a completion time.
 
 An update doesn't affect a request that the gateway has already sent to an endpoint. A request that the gateway is still matching or routing when the update takes effect can get `503 Service Unavailable`. For the causes, see [Errors](#errors). The gateway keeps the previous endpoints in service only until the policy engine routes by the updated Backend, and then removes them. A request never combines one version's base path with another version's endpoints.
 
