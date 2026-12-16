@@ -1,6 +1,6 @@
 ---
 title: "Gateway logs"
-description: "Configure centralized log collection for API Platform AI Gateway using Fluent Bit, OpenSearch, and alternative logging stacks."
+description: "Configure centralized log collection for AI Gateway using Fluent Bit, OpenSearch, and alternative logging stacks."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/next/logging-and-tracing/gateway-logs/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/next/logging-and-tracing/gateway-logs.md
 tags:
@@ -10,17 +10,17 @@ tags:
   - troubleshooting
   - opensearch
   - fluent-bit
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-20
 content_type: "how-to"
 ---
 
 # Gateway logs
 
-This guide explains how to implement and configure logging for the API Platform Gateway components.
+This guide explains how to implement and configure logging for the API Gateway components.
 
 !!! tip
-    The router also writes an access log line for every request. To turn access logs off, write them as JSON lines or choose their fields, see [Router Access Logs](../../../api-gateway/next/observability/access-logs.md) in the API Platform Gateway documentation.
+    The router also writes an access log line for every request. To turn access logs off, write them as JSON lines or choose their fields, see [Router Access Logs](../../../api-gateway/next/observability/access-logs.md) in the API Gateway documentation.
 
 ## Overview
 
