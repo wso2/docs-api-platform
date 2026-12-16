@@ -1,13 +1,13 @@
 ---
 title: "Management API: Backend Management"
-description: "REST API reference for creating, listing, updating, and deleting gateway-wide Backends in API Platform Gateway."
+description: "REST API reference for creating, listing, updating, and deleting gateway-wide Backends in API Gateway."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/gateway-controller-management-api/backend-management/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/gateway-controller-management-api/backend-management.md
 tags:
   - api-gateway
   - management-api
   - backends
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-12-15
 content_type: "reference"
 ---
