@@ -1,20 +1,20 @@
 ---
 title: "LLM providers overview"
-description: "Connect AI service platforms such as OpenAI, Anthropic, Azure OpenAI, Gemini, and Mistral AI as reusable LLM providers in AI Workspace."
+description: "Connect AI service platforms such as OpenAI, Anthropic, Azure OpenAI, Gemini, and Mistral AI as reusable LLM providers in AI & Agent Control Plane."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/llm-providers/overview/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/llm-providers/overview.md
 tags:
   - cloud
   - ai-workspace
   - llm-providers
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-23
 content_type: "overview"
 ---
 
 # LLM providers overview
 
-An LLM provider is an integration with an AI service platform that offers language models. By configuring providers in AI Workspace, you can:
+An LLM provider is an integration with an AI service platform that offers language models. By configuring providers in AI & Agent Control Plane, you can:
 
 - **Centralize credential management**: Store API keys and authentication details securely
 - **Connect multiple providers**: Integrate with leading LLM services
@@ -23,7 +23,7 @@ An LLM provider is an integration with an AI service platform that offers langua
 
 ## Supported providers
 
-AI Workspace supports the following LLM providers:
+AI & Agent Control Plane supports the following LLM providers:
 
 | Provider | Description | Learn more |
 |----------|-------------|-----------|

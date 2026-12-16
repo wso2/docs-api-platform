@@ -7,14 +7,14 @@ tags:
   - cloud
   - ai-workspace
   - sdks
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-06-22
 content_type: "how-to"
 ---
 
 # Invoke providers and proxies via SDKs
 
-Deploy a large language model (LLM) provider or App LLM proxy in the AI Workspace first. You can then invoke it with any supported AI software development kit (SDK). Point the SDK at the gateway's Invoke URL, and authenticate with your generated API key.
+Deploy a large language model (LLM) provider or App LLM proxy in the AI & Agent Control Plane first. You can then invoke it with any supported AI software development kit (SDK). Point the SDK at the gateway's Invoke URL, and authenticate with your generated API key.
 
 The examples below apply to both providers and proxies. The only difference between the two is the Invoke URL you supply.
 

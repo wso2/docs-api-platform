@@ -1549,7 +1549,7 @@ nav:
             - Webhook Event Catalog: api-portal/1.0.0/references/webhook-event-catalog.md
             - Get a Bearer Token via curl: api-portal/1.0.0/references/get-a-bearer-token-via-curl.md
             - Configurations: api-portal/1.0.0/references/configurations.md
-  - AI Workspace:
+  - AI & Agent Control Plane:
     - "next":
       - Overview: ai-workspace/next/overview.md
       - About this Release: ai-workspace/next/about-this-release.md
@@ -1672,7 +1672,7 @@ nav:
           - Production Readiness:
               - Provision Secrets and Keys: ai-workspace/1.0.0/production/secrets-and-keys.md
               - Secure Traffic with TLS: ai-workspace/1.0.0/production/tls.md
-              - Expose AI Workspace: ai-workspace/1.0.0/production/expose-the-workspace.md
+              - Expose AI & Agent Control Plane: ai-workspace/1.0.0/production/expose-the-workspace.md
               - Run in High Availability: ai-workspace/1.0.0/production/high-availability.md
               - Harden the Deployment: ai-workspace/1.0.0/production/harden.md
               - Connect AI Gateways: ai-workspace/1.0.0/production/connect-gateways.md

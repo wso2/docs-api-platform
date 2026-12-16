@@ -6,7 +6,7 @@ md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/platform-api/llm-p
 tags:
   - ai-workspace
   - platform-api
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-07
 content_type: "reference"
 ---
@@ -522,7 +522,7 @@ is rejected. `toTemplateId`, when supplied, must equal the handle
 derived from the family and `toVersion`. Organization is identified via
 the JWT token.
 
-Built-in (WSO2-managed) template families are immutable: adding a version
+Built-in (Choreo-managed) template families are immutable: adding a version
 to one is rejected with `403`. To base a custom template on a built-in,
 create a new template (`POST /llm-provider-templates`) instead — it gets
 its own `group_id` and starts at v1.0.

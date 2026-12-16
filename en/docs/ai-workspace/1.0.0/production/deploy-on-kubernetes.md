@@ -1,6 +1,6 @@
 ---
 title: "Deploy on Kubernetes"
-description: "Deploy AI Workspace in production on Kubernetes with the ai-workspace Helm chart: database, identity provider, secrets, TLS, scaling, and gateways."
+description: "Deploy AI & Agent Control Plane in production on Kubernetes with the ai-workspace Helm chart: database, identity provider, secrets, TLS, scaling, and gateways."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/deploy-on-kubernetes/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/deploy-on-kubernetes.md
 tags:
@@ -9,16 +9,16 @@ tags:
   - deployment
   - kubernetes
   - helm
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-24
 content_type: "how-to"
 ---
 
 # Deploy on Kubernetes
 
-This guide deploys AI Workspace in production on Kubernetes with the `ai-workspace` Helm chart. It takes you from an empty cluster to a production AI Workspace that people sign in to and gateways connect to, with the full Kubernetes configuration for each area. Follow the steps in order, because each one depends on the one before it.
+This guide deploys AI & Agent Control Plane in production on Kubernetes with the `ai-workspace` Helm chart. It takes you from an empty cluster to a production AI & Agent Control Plane that people sign in to and gateways connect to, with the full Kubernetes configuration for each area. Follow the steps in order, because each one depends on the one before it.
 
-For the architecture and the decisions to make first, see the [Production deployment overview](overview.md). For what each area requires and why, independent of where you run AI Workspace, see the Production Readiness pages: [Provision secrets and keys](secrets-and-keys.md), [Secure traffic with TLS](tls.md), [Expose AI Workspace](expose-the-workspace.md), [Run in high availability](high-availability.md), [Harden the deployment](harden.md), [Connect AI gateways in production](connect-gateways.md), and [Operate the deployment](operate.md). To deploy on Red Hat OpenShift, see [Deploy on OpenShift](openshift.md). To deploy on virtual machines instead, see [Deploy on VMs](deploy-on-vms.md).
+For the architecture and the decisions to make first, see the [Production deployment overview](overview.md). For what each area requires and why, independent of where you run AI & Agent Control Plane, see the Production Readiness pages: [Provision secrets and keys](secrets-and-keys.md), [Secure traffic with TLS](tls.md), [Expose AI & Agent Control Plane](expose-the-workspace.md), [Run in high availability](high-availability.md), [Harden the deployment](harden.md), [Connect AI gateways in production](connect-gateways.md), and [Operate the deployment](operate.md). To deploy on Red Hat OpenShift, see [Deploy on OpenShift](openshift.md). To deploy on virtual machines instead, see [Deploy on VMs](deploy-on-vms.md).
 
 ## Before you start { #before-you-start }
 
@@ -67,11 +67,11 @@ Run the database itself in high availability. A single database server leaves th
 
 You point the Platform API at the database in the values file in [Step 6](#step-6-write-the-configuration).
 
-## Step 3: Register AI Workspace with your identity provider
+## Step 3: Register AI & Agent Control Plane with your identity provider { #step-3-register-ai-workspace-with-your-identity-provider }
 
 File-based authentication is for the quickstart. Production delegates login to your provider.
 
-Register AI Workspace as a **confidential** web application, not a single-page application. The BFF exchanges the authorization code on the back channel using a client secret, and a public-client registration is refused at the token endpoint.
+Register AI & Agent Control Plane as a **confidential** web application, not a single-page application. The BFF exchanges the authorization code on the back channel using a client secret, and a public-client registration is refused at the token endpoint.
 
 On the application, configure:
 
@@ -83,7 +83,7 @@ On the application, configure:
 
 Then decide how privileges reach the token. If your provider can register the platform's `ap:*` scopes, use scope-based authorization. If it can't, use role-based authorization and a shared role-to-scope mapping file, as shown in [Step 11](#harden-step-2-keep-authorization-enforced-and-matched).
 
-For the full walkthrough, including claim mappings and the scope registration script, see [Connect an identity provider to AI Workspace](../setting-up/authentication/connect-an-identity-provider.md).
+For the full walkthrough, including claim mappings and the scope registration script, see [Connect an identity provider to AI & Agent Control Plane](../setting-up/authentication/connect-an-identity-provider.md).
 
 **Before you continue:** copy the client ID and client secret into your secret manager.
 
@@ -462,7 +462,7 @@ kubectl -n <namespace> get pods
 kubectl -n <namespace> logs deploy/<release-name>-platform-api | grep -i -E 'error|fail'
 ```
 
-## Step 8: Expose AI Workspace { #expose }
+## Step 8: Expose AI & Agent Control Plane { #expose }
 
 The services are running but nothing outside can reach them. Put your reverse proxy or ingress in front, and forward the `/ai-workspace` path prefix untouched. A rewrite rule anywhere in the path produces a page that loads while every asset returns `404`, so check the proxy, the ingress, and any load balancer in front of them.
 
@@ -574,7 +574,7 @@ spec:
 
 The workspace shows this address in its gateway setup instructions, from `ai-workspace-ui.config.gateway.controlplaneHost` in the values file. Use `443` when the ingress serves the hostname on the standard port, and `platform-api.example.com:9243` when you expose the Service port directly.
 
-For the reasoning behind each setting, see [Expose AI Workspace](expose-the-workspace.md).
+For the reasoning behind each setting, see [Expose AI & Agent Control Plane](expose-the-workspace.md).
 
 ## Step 9: Sign in
 
@@ -776,7 +776,7 @@ ai-workspace-ui:
         readOnly: true
 ```
 
-Configure both services with the same `mode` and the same role-to-scope mapping. The Platform API chart renders the `roles` list into its `<release-name>-platform-api-config` ConfigMap and mounts it at the path above. The AI Workspace chart has no `roles` setting and mounts no mapping file, so mount the same ConfigMap key into the AI Workspace pod, as shown. Without the file, AI Workspace stops at startup with `role_to_scope_mapping file … could not be read`.
+Configure both services with the same `mode` and the same role-to-scope mapping. The Platform API chart renders the `roles` list into its `<release-name>-platform-api-config` ConfigMap and mounts it at the path above. The AI & Agent Control Plane chart has no `roles` setting and mounts no mapping file, so mount the same ConfigMap key into the AI & Agent Control Plane pod, as shown. Without the file, AI & Agent Control Plane stops at startup with `role_to_scope_mapping file … could not be read`.
 
 A scope the Platform API doesn't declare fails startup, so a typo surfaces at install. Both services read the mapping only at startup, so restart both after you change the roles.
 
@@ -913,7 +913,7 @@ ai-workspace-ui:
     pullPolicy: IfNotPresent
 ```
 
-With a WSO2 subscription, set the pull secret once. The chart attaches it to every pod and rewrites the default image repositories to the subscription registry:
+With a Choreo Labs subscription, set the pull secret once. The chart attaches it to every pod and rewrites the default image repositories to the subscription registry:
 
 ```yaml
 global:
@@ -1088,7 +1088,7 @@ For the reasoning behind each practice, see [Operate the deployment](operate.md)
 
 ## Optional: add the API Portal { #optional-add-the-api-portal }
 
-The API Portal is a separate product that shares this same Platform API control plane. It's off by default, and you can add it after AI Workspace is running without reinstalling anything. See [Optional: add the API Portal](overview.md#optional-add-the-api-portal).
+The API Portal is a separate product that shares this same Platform API control plane. It's off by default, and you can add it after AI & Agent Control Plane is running without reinstalling anything. See [Optional: add the API Portal](overview.md#optional-add-the-api-portal).
 
 The API Portal isn't a component of the `ai-workspace` chart. It ships as its own product chart, `api-portal`, installed as a separate Helm release.
 
@@ -1106,6 +1106,6 @@ Run that chart's own `generate-secrets.sh` first. It provisions the portal's enc
 ## Related
 
 - [Production deployment overview](overview.md): the architecture behind these steps, and the decisions to make first
-- [Connect an identity provider to AI Workspace](../setting-up/authentication/connect-an-identity-provider.md): step 3 in full
+- [Connect an identity provider to AI & Agent Control Plane](../setting-up/authentication/connect-an-identity-provider.md): step 3 in full
 - [Connect a database to the Platform API](../setting-up/database.md): step 2 in full
-- [AI Workspace configuration and environment interpolation](../setting-up/configuration.md): how the tokens in step 6 resolve
+- [AI & Agent Control Plane configuration and environment interpolation](../setting-up/configuration.md): how the tokens in step 6 resolve

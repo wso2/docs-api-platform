@@ -1,20 +1,20 @@
 ---
 title: "Configure an LLM provider"
-description: "Add an LLM provider in AI Workspace, configure authentication and guardrails, and deploy it to an AI Gateway."
+description: "Add an LLM provider in AI & Agent Control Plane, configure authentication and guardrails, and deploy it to an AI Gateway."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/llm-providers/configure-provider/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/llm-providers/configure-provider.md
 tags:
   - cloud
   - ai-workspace
   - llm-providers
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-23
 content_type: "how-to"
 ---
 
 # Configure an LLM provider
 
-An LLM provider connects an AI service platform such as OpenAI or Anthropic to AI Workspace. Once you configure a provider, deploy it and call it directly through the managed gateway.
+An LLM provider connects an AI service platform such as OpenAI or Anthropic to AI & Agent Control Plane. Once you configure a provider, deploy it and call it directly through the managed gateway.
 
 !!! note
     App LLM proxies are optional. Use one when you want app-specific or agent-specific guardrails, authentication, or resource exposure on top of the same provider.
@@ -26,7 +26,7 @@ An LLM provider connects an AI service platform such as OpenAI or Anthropic to A
     - `ap:llm_provider:manage` to add and edit providers.
     - `ap:llm_provider:deployment:manage` to deploy a provider.
     - `ap:gateway:read` to choose the target gateway.
-    - `ap:secret:create` because AI Workspace stores the upstream API key as an encrypted [secret](../secrets-management.md) on your behalf.
+    - `ap:secret:create` because AI & Agent Control Plane stores the upstream API key as an encrypted [secret](../secrets-management.md) on your behalf.
 
     Of the roles the [role-to-scope mapping](../setting-up/authentication/overview.md) ships, `ap_admin` grants all four.
 
@@ -35,7 +35,7 @@ An LLM provider connects an AI service platform such as OpenAI or Anthropic to A
 
 ## Add a provider
 
-1. Navigate to **AI Workspace** in your API Platform dashboard.
+1. Navigate to **AI Workspace** in your API Management dashboard.
 2. Select **LLM Providers** from the menu.
 3. Click **+ Add New Provider** and choose your provider type, for example **OpenAI** or **Anthropic**. Any [custom LLM provider templates](../llm-provider-templates/overview.md) you have created also appear in the picker.
 
@@ -97,13 +97,13 @@ The authentication fields vary depending on the provider you selected:
 
 === "AWS Bedrock"
     1. **Upstream URL** (required): Enter the Bedrock runtime endpoint for your region, in the form `https://bedrock-runtime.<region>.amazonaws.com` (for example, `https://bedrock-runtime.us-east-1.amazonaws.com`).
-    2. **API Key** (required): Enter your Amazon Bedrock API key. Paste the raw key. AI Workspace adds the `Bearer` prefix followed by a space, and sends the credential as `Authorization: Bearer <key>`.
+    2. **API Key** (required): Enter your Amazon Bedrock API key. Paste the raw key. AI & Agent Control Plane adds the `Bearer` prefix followed by a space, and sends the credential as `Authorization: Bearer <key>`.
 
     !!! info
         Bedrock's endpoint isn't pre-configured, because the runtime host is region-specific. Use the region your model access lives in. If you use a short-term Bedrock API key, it's scoped to the region that issued it and doesn't work against another region's endpoint. A long-term key, which is backed by service-specific Identity and Access Management (IAM) credentials, isn't tied to a single region.
 
 !!! info "How the API key is stored"
-    AI Workspace stores the upstream API key as an encrypted secret and keeps only a {% raw %}`{{ secret "handle" }}`{% endraw %} reference in the provider configuration. The plaintext key never lands in the provider configuration or in an API response. See [Secrets management](../secrets-management.md).
+    AI & Agent Control Plane stores the upstream API key as an encrypted secret and keeps only a {% raw %}`{{ secret "handle" }}`{% endraw %} reference in the provider configuration. The plaintext key never lands in the provider configuration or in an API response. See [Secrets management](../secrets-management.md).
 
 !!! note "Custom provider templates"
     If you're adding a provider from a custom [LLM provider template](overview.md#connect-a-custom-provider) (**Settings > LLM Provider Templates**), the **Authentication Type** can also be set to **other** (no credentials stored — use a policy to handle upstream auth) or **none** (no upstream authentication sent), in addition to **api-key**.

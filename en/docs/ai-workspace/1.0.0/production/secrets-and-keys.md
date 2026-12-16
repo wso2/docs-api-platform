@@ -1,6 +1,6 @@
 ---
 title: "Provision secrets and keys"
-description: "Generate, store, and reference the encryption key, database password, and OIDC client secret that a production AI Workspace deployment requires."
+description: "Generate, store, and reference the encryption key, database password, and OIDC client secret that a production AI & Agent Control Plane deployment requires."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/secrets-and-keys/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/secrets-and-keys.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - production
   - security
   - secrets
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---
@@ -25,11 +25,11 @@ The following table maps each secret to the service that consumes it, when it's 
 |--------|---------|---------------|----------------------|
 | At-rest encryption key | Platform API | Always | Every stored secret, subscription token, and WebSub hash-based message authentication code (HMAC) secret becomes unreadable |
 | Database password | Platform API | When the driver isn't SQLite | Nothing, once you reset it on the database server |
-| OpenID Connect (OIDC) client secret | AI Workspace backend for frontend (BFF) | In OIDC authentication mode | Nothing, once you rotate it in the identity provider |
+| OpenID Connect (OIDC) client secret | AI & Agent Control Plane backend for frontend (BFF) | In OIDC authentication mode | Nothing, once you rotate it in the identity provider |
 
 
 !!! danger "Back up the encryption key before you store anything"
-    The encryption key protects [AI Workspace secrets](../secrets-management.md), subscription tokens, and WebSub HMAC secrets. It has no recovery path. Copy it into your organization's secret manager the moment you generate it, and keep that copy independent of the deployment it protects.
+    The encryption key protects [AI & Agent Control Plane secrets](../secrets-management.md), subscription tokens, and WebSub HMAC secrets. It has no recovery path. Copy it into your organization's secret manager the moment you generate it, and keep that copy independent of the deployment it protects.
 
 ## Step 1: Generate the values
 
@@ -56,12 +56,12 @@ Resolution fails closed in both deployment shapes. A missing file, a file outsid
 
 | Secret | How to rotate | Effect |
 |--------|---------------|--------|
-| OIDC client secret | Issue a new secret in the identity provider, update the stored value, restart AI Workspace | Signed-in users keep their sessions |
+| OIDC client secret | Issue a new secret in the identity provider, update the stored value, restart AI & Agent Control Plane | Signed-in users keep their sessions |
 | Database password | Change it on the database server, update the stored value, restart the Platform API | Brief connection errors during the restart |
 | At-rest encryption key | No supported rotation that preserves data | Everything encrypted under the old key becomes unreadable |
 
 !!! warning "Rotating the encryption key destroys encrypted data"
-    Replacing the at-rest encryption key makes every value encrypted under the previous key permanently unreadable, including stored AI Workspace secrets, subscription tokens, and WebSub HMAC secrets. Treat the key as a value you protect and back up, not one you rotate on a schedule. To move to a different key, plan to re-enter every stored secret afterward.
+    Replacing the at-rest encryption key makes every value encrypted under the previous key permanently unreadable, including stored AI & Agent Control Plane secrets, subscription tokens, and WebSub HMAC secrets. Treat the key as a value you protect and back up, not one you rotate on a schedule. To move to a different key, plan to re-enter every stored secret afterward.
 
 ## Back up
 
@@ -75,6 +75,6 @@ For the configuration on each platform, see [Deploy on VMs](deploy-on-vms.md#ste
 
 ## Related
 
-- [AI Workspace configuration and environment interpolation](../setting-up/configuration.md): how the `env` and `file` tokens resolve
-- [Manage secrets in AI Workspace](../secrets-management.md): the stored secrets the encryption key protects
+- [AI & Agent Control Plane configuration and environment interpolation](../setting-up/configuration.md): how the `env` and `file` tokens resolve
+- [Manage secrets in AI & Agent Control Plane](../secrets-management.md): the stored secrets the encryption key protects
 - [Secure traffic with TLS](tls.md): the other credential every service needs
