@@ -1,6 +1,6 @@
 ---
 title: "Authenticate to the Management API"
-description: "Configure Basic Auth or JWT/IDP authentication and role-based authorization for the API Platform Gateway Controller management REST API."
+description: "Configure Basic Auth or JWT/IDP authentication and role-based authorization for the API Gateway Controller management REST API."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/gateway-controller-management-api/authentication/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/gateway-controller-management-api/authentication.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - authentication
   - security
   - management-api
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-20
 content_type: "how-to"
 ---

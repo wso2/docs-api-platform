@@ -1,20 +1,20 @@
 ---
-title: "API Platform Gateway Overview"
-description: "Learn the architecture and components of API Platform Gateway: Gateway Controller, Gateway Runtime, Policy Engine, default ports, and the ap CLI."
+title: "API Gateway Overview"
+description: "Learn the architecture and components of API Gateway: Gateway Controller, Gateway Runtime, Policy Engine, default ports, and the ap CLI."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/overview/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/overview.md
 tags:
   - api-gateway
   - architecture
   - api-management
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-06-11
 content_type: "concept"
 ---
 
-# API Platform Gateway Overview
+# API Gateway Overview
 
-API Platform Gateway is the complete API gateway system for managing, securing, and routing API traffic to your backend services.
+API Gateway is the complete API gateway system for managing, securing, and routing API traffic to your backend services.
 
 ## Components
 
@@ -45,7 +45,7 @@ For the complete list of CLI commands and usage examples, see the [CLI Reference
 
 ## Architecture
 
-![Architecture diagram showing Gateway Controller with REST API, Configuration Transformer, xDS Server, and Repository Controller above, and Gateway Runtime with Envoy Router, Policy Engine, and Python Executor below](../../assets/img/api-gateway/gateway-architecture.png)
+![Architecture diagram showing Gateway Controller with REST API, Configuration Transformer, xDS Server, and Repository Controller above, and Gateway Runtime with Envoy Router, Policy Engine, and Python Executor below](../../assets/img/api-gateway/gateway-architecture.svg)
 <!-- image source: https://docs.google.com/drawings/d/1pgADdQNpNcvLrLVvV1fx2hxQOb3syoU0DEBhJd2N6Aw/edit?usp=sharing -->
 
 The API Gateway consists of two main components: **Gateway Controller** and **Gateway Runtime**.
@@ -85,5 +85,5 @@ In a production HA deployment:
 - **Gateway Controller** instances connect to a shared external database (**PostgreSQL** or **SQL Server**) for persistent storage of API configurations, subscriptions, and other metadata.
 - **Gateway Runtime** instances connect to a shared **Redis** instance used for distributed rate limiting, ensuring rate limit counters are synchronized across all runtime instances.
 
-![HA diagram with two Gateway Controller replicas sharing PostgreSQL, three Gateway Runtime replicas sharing Redis, and all runtimes reporting to Moesif analytics](../../assets/img/api-gateway/gateway-ha-setup.png)
+![HA diagram with two Gateway Controller replicas sharing PostgreSQL, three Gateway Runtime replicas sharing Redis, and all runtimes reporting to Moesif analytics](../../assets/img/api-gateway/gateway-ha-setup.svg)
 <!-- image source: https://docs.google.com/drawings/d/1CIH3V8Uc2YxCWEGS7yUz3qyBfSpdLK1VpWK0NgmP4OQ/edit?usp=sharing -->
