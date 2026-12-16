@@ -8,13 +8,13 @@ tags:
   - api-management
   - devops
 author: Choreo API Management Documentation Team
-last_updated: 2026-10-20
+last_updated: 2026-12-16
 content_type: "how-to"
 ---
 
 # Security Hardening
 
-This page covers the three security areas that must be configured before a production deployment: encryption keys for data at rest, TLS for data in transit, and authentication for access control.
+This page covers the four security areas that must be configured before a production deployment: encryption keys for data at rest, TLS for data in transit, network isolation for management interfaces, and authentication for access control.
 
 ## Encryption Keys
 
@@ -171,6 +171,19 @@ gateway:
       enabled: true
       configMapName: gateway-upstream-certs
 ```
+
+---
+
+## Management Port Exposure
+
+The gateway controller serves the management REST API on port **9090**, the admin API on **9092**, and metrics on **9091**. It also serves xDS to the gateway runtime on **18000** and **18001**. The gateway runtime serves the Envoy admin interface on **9901**, the policy engine admin API on **9002**, and policy engine metrics on **9003**.
+
+These are management-plane and internal interfaces. Only the data plane ports served by the gateway runtime (**8080**, **8443**, and **8081**) are intended to receive traffic from outside your private network.
+
+Restrict the management-plane and internal ports through your deployment platform and network controls as appropriate for your environment, and verify after deployment that none of them are reachable from outside your trusted network.
+
+!!! warning
+    Do not expose the management-plane or internal ports listed above to external or untrusted networks. Restrict them at the network layer so that they are reachable only from trusted administrative networks. Configure authentication for these interfaces in addition to the network restrictions, as described in the following section.
 
 ---
 
