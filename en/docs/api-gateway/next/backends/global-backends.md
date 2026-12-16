@@ -1,6 +1,6 @@
 ---
 title: "Global Backends"
-description: "Define a backend once for the whole API Platform Gateway and route API requests to it by name, as an API's upstream or with the Dynamic Endpoint policy."
+description: "Define a backend once for the whole API Gateway and route API requests to it by name, as an API's upstream or with the Dynamic Endpoint policy."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/backends/global-backends/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/backends/global-backends.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - backends
   - routing
   - dynamic-endpoint
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-12-15
 content_type: "how-to"
 ---
@@ -23,7 +23,7 @@ APIs refer to Backends by name. You can add or change a Backend without editing 
 - Regional deployments of the same service, each a Backend that APIs name.
 - A pool of model or inference backends that several APIs use.
 
-This guide is for platform teams and API developers who run API Platform Gateway.
+This guide is for platform teams and API developers who run API Gateway.
 
 ## How Backends work
 
