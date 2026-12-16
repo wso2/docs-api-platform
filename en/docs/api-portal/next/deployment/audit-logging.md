@@ -1,6 +1,6 @@
 ---
 title: "Audit Logging"
-description: "Record the application, API key, subscription and subscription plan changes the API Portal & MCP Hub sends to the Platform API, and send audit records to your log pipeline."
+description: "Record the application, API key, subscription and subscription plan changes the API Portal & AI Hub sends to the Platform API, and send audit records to your log pipeline."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/audit-logging/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/audit-logging.md
 tags:
@@ -9,7 +9,7 @@ tags:
   - platform-api
   - observability
   - audit
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-25
 content_type: "how-to"
 ---
@@ -17,7 +17,7 @@ content_type: "how-to"
 {% raw %}
 # Audit Logging
 
-Audit logging records the changes made through the Platform API, including the application, API key, subscription and subscription plan changes the API Portal & MCP Hub sends to it. Each record shows what changed, when, and who made the change. The Platform API stores every record in its database and can also send it to your log pipeline.
+Audit logging records the changes made through the Platform API, including the application, API key, subscription and subscription plan changes the API Portal & AI Hub sends to it. Each record shows what changed, when, and who made the change. The Platform API stores every record in its database and can also send it to your log pipeline.
 
 !!! note "Which Platform API"
     Audit logging is part of the Platform API. Turn it on in the Platform API that receives the portal's webhook events, as described in [Control Plane Connection](control-plane-connection.md). The steps on this page are for the Platform API bundled with the API Portal. For a Platform API that runs outside this deployment, apply the same settings to that Platform API's `config.toml` or Helm values.

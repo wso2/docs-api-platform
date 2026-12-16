@@ -1,13 +1,13 @@
 ---
 title: "Change the ports the API Portal uses"
-description: "Move the API Portal & MCP Hub and the Platform API off their default ports, either through the APIP_AP_SERVER_PORT variable or by editing the Compose port mappings."
+description: "Move the API Portal & AI Hub and the Platform API off their default ports, either through the APIP_AP_SERVER_PORT variable or by editing the Compose port mappings."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/setting-up/ports/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/setting-up/ports.md
 tags:
   - cloud
   - api-portal
   - configuration
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-06
 content_type: "how-to"
 ---
@@ -18,9 +18,9 @@ The stack listens on these ports by default:
 
 | Port | Service | Purpose |
 |------|---------|---------|
-| `9543` | API Portal & MCP Hub | HTTPS — the browser entry point |
+| `9543` | API Portal & AI Hub | HTTPS — the browser entry point |
 | `9243` | Platform API | HTTPS — the local-auth backend and control plane |
-| `9643` | AI Workspace | HTTPS — only when you enable the `ai-workspace` profile |
+| `9643` | AI & Agent Control Plane | HTTPS — only when you enable the `ai-workspace` profile |
 
 If another process on your machine holds one of these, or your organization reserves it, move the stack off it. The two services work differently: the portal's port is driven by a single environment variable, while the Platform API's is fixed in `docker-compose.yaml`.
 

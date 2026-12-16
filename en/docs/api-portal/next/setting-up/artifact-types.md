@@ -1,20 +1,20 @@
 ---
 title: "Artifact types"
-description: "Choose which artifact types—APIs, Model Context Protocol (MCP) servers, and API workflows—the API Portal & MCP Hub serves, via the api_portal.artifacts table in config.toml."
+description: "Choose which artifact types—APIs, Model Context Protocol (MCP) servers, and API workflows—the API Portal & AI Hub serves, via the api_portal.artifacts table in config.toml."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/setting-up/artifact-types/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/setting-up/artifact-types.md
 tags:
   - cloud
   - api-portal
   - configuration
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-31
 content_type: "concept"
 ---
 
 # Artifact types
 
-The API Portal & MCP Hub can serve three artifact types—**APIs**, **Model Context Protocol (MCP) servers**, and **API workflows**. Which of them a portal serves is set by the operator in `configs/config.toml`, under the `[api_portal.artifacts]` table:
+The API Portal & AI Hub can serve three artifact types—**APIs**, **Model Context Protocol (MCP) servers**, and **API workflows**. Which of them a portal serves is set by the operator in `configs/config.toml`, under the `[api_portal.artifacts]` table:
 
 ```toml
 [api_portal.artifacts]

@@ -1,6 +1,6 @@
 ---
 title: "Health Checks"
-description: "API Portal & MCP Hub liveness and readiness endpoints, what they check, and how to use them in Kubernetes probes, load balancers, and Docker Compose."
+description: "API Portal & AI Hub liveness and readiness endpoints, what they check, and how to use them in Kubernetes probes, load balancers, and Docker Compose."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/health-checks/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/health-checks.md
 tags:
@@ -8,14 +8,14 @@ tags:
   - health-check
   - deployment
   - kubernetes
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-20
 content_type: "how-to"
 ---
 
 # Health checks
 
-This page is for platform operators who point Kubernetes probes, load balancers, or external monitors at the API Portal & MCP Hub. The portal exposes two health endpoints:
+This page is for platform operators who point Kubernetes probes, load balancers, or external monitors at the API Portal & AI Hub. The portal exposes two health endpoints:
 
 - **Liveness** (`/health`) answers whether the portal process is alive. A failing liveness probe restarts it.
 - **Readiness** (`/ready`) answers whether the portal can serve requests. A failing readiness probe takes the instance out of rotation without restarting it.

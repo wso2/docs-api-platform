@@ -1,5 +1,5 @@
 ---
-title: "Configure organization settings in the API Portal & MCP Hub"
+title: "Configure organization settings in the API Portal & AI Hub"
 description: "Edit the current organization's display name, business owner contact, and identity provider reference from the API Portal Settings page."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/organization-settings/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/organization-settings.md
@@ -7,7 +7,7 @@ tags:
   - cloud
   - api-portal
   - organization
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-13
 content_type: "how-to"
 ---
@@ -18,7 +18,7 @@ The **Organization** tab in the API Portal's Settings page manages the details o
 
 ## Editing organization details
 
-1. Log in to the API Portal & MCP Hub as an admin and navigate to **Settings**.
+1. Log in to the API Portal & AI Hub as an admin and navigate to **Settings**.
 2. Under the **ORGANIZATION** group, select the **Organization** tab.
 3. Update any of the following fields:
 

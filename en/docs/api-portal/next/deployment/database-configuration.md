@@ -1,6 +1,6 @@
 ---
 title: "Database Configuration"
-description: "Set up the database for a production API Portal & MCP Hub deployment on any platform: schema, password, TLS verification, and connection-pool sizing."
+description: "Set up the database for a production API Portal & AI Hub deployment on any platform: schema, password, TLS verification, and connection-pool sizing."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/database-configuration/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/deployment/database-configuration.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - api-portal
   - deployment
   - database
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---

@@ -9,7 +9,7 @@ tags:
   - deployment
   - kubernetes
   - helm
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-20
 content_type: "how-to"
 ---
@@ -970,5 +970,5 @@ api-portal-ui:
 
 - [Security hardening](security-hardening.md)
 - [Database configuration](database-configuration.md)
-- [Deploy the AI Workspace on OpenShift](../../../ai-workspace/next/production/openshift.md)
+- [Deploy the AI & Agent Control Plane on OpenShift](../../../ai-workspace/next/production/openshift.md)
 - [Deploy the gateway with the Gateway Operator on OpenShift](../../../api-gateway/next/deployment/deployment-modes/openshift/gateway-operator.md)

@@ -1,6 +1,6 @@
 ---
-title: "API Portal and MCP Hub quick start guide"
-description: "Install the API Portal and MCP Hub with Docker, then add an API and an MCP server through the admin UI and through GitOps."
+title: "API Portal & AI Hub quick start guide"
+description: "Install the API Portal & AI Hub with Docker, then add an API and an MCP server through the admin UI and through GitOps."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/quickstart-guide/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/quickstart-guide.md
 tags:
@@ -8,16 +8,16 @@ tags:
   - api-portal
   - mcp
   - quickstart
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-09-11
 content_type: "quickstart"
 ---
 
-# API Portal and MCP Hub quick start guide
+# API Portal & AI Hub quick start guide
 
-API Portal and MCP Hub allows developers to discover, subscribe to, and consume the APIs and Model Context Protocol (MCP) servers you publish. This guide is for developers who want to publish to it end to end. You'll install the Portal with Docker, then add one API and one MCP server in two ways: 
+API Portal & AI Hub allows developers to discover, subscribe to, and consume the APIs and Model Context Protocol (MCP) servers you publish. This guide is for developers who want to publish to it end to end. You'll install the Portal with Docker, then add one API and one MCP server in two ways: 
 
-- Through the API Portal and MCP Hub UI 
+- Through the API Portal & AI Hub UI 
 - Through the Management API
 
 The latter method allows you to carry out GitOps workflows and manage your APIs, MCP servers, documentation, and other resources declaratively "as-code".
@@ -35,14 +35,14 @@ Before going through this quick start guide, complete the following prerequisite
 - Install [Docker](https://docs.docker.com/get-docker/) with the Compose plugin. You can check the installed version with the `docker compose version` command.
 - `openssl`, `curl`, `unzip`, and `jq` are available to use in the command line.
 - The following ports are available on your machine: 
-    - `9543` for API Portal and MCP Hub
+    - `9543` for API Portal & AI Hub
     - `9243` for Platform API
 
-## Install API Portal and MCP Hub
+## Install API Portal & AI Hub
 
-### Step 1: Download API Portal and MCP Hub
+### Step 1: Download API Portal & AI Hub
 
-The following commands use version `1.0.0`. Substitute the API Portal and MCP Hub release version you want to run in the download URL, the archive name, and the directory name.
+The following commands use version `1.0.0`. Substitute the API Portal & AI Hub release version you want to run in the download URL, the archive name, and the directory name.
 
 Run this command in your terminal to download and unzip the standalone API Portal distribution:
 
@@ -104,10 +104,10 @@ Go to `https://localhost:9543/api-portal/default/views/default`. Click **Log In*
 !!! note "Browser trust warning?"
     The generated TLS certificate is self-signed. Click **Advanced > Proceed** to continue.
 
-## Add an API through the API Portal and MCP Hub UI
+## Add an API through the API Portal & AI Hub UI
 
 In this step, you'll add an API that tracks a list of books. You can find the API's manifest and OpenAPI definition in the 
-`resources/samples/apis/reading-list-api-v1.0/` directory of the API Portal and MCP Hub distribution.
+`resources/samples/apis/reading-list-api-v1.0/` directory of the API Portal & AI Hub distribution.
 
 ### Step 1: Open the Add API wizard
 
@@ -137,7 +137,7 @@ Click **Next**.
 
 ### Step 3: Upload the OpenAPI definition
 
-Upload the OpenAPI definition of the Reading List API. You can also find the definition in the `resources/samples/apis/reading-list-api-v1.0/definition.yml` file of the API Portal and MCP Hub distribution folder. Then click **Next**.
+Upload the OpenAPI definition of the Reading List API. You can also find the definition in the `resources/samples/apis/reading-list-api-v1.0/definition.yml` file of the API Portal & AI Hub distribution folder. Then click **Next**.
 
 ```yaml
 openapi: 3.0.1
@@ -328,7 +328,7 @@ Because the API has no subscription plan, the card shows no plan count or **Subs
 
 In this section, you will add a product catalog API through the [API Portal Management API](./rest-api/overview.md). The product catalog API demonstrates token-based subscription access. It defines Gold and Bronze subscription plans. The API also decalres an API key-based security in its OpenAPI definition.
 
-Before you follow these steps, navigate to the root directory of the API Portal and MCP Hub distribution folder.
+Before you follow these steps, navigate to the root directory of the API Portal & AI Hub distribution folder.
 
 ### Step 1: Get a bearer token
 
@@ -548,7 +548,7 @@ paths:
                   $ref: '#/components/schemas/Category'
 ```
 
-You can also find the manifest and the definition in the `resources/samples/apis/catalog-api-v1.0/` directory of the API Portal and MCP Hub distribution folder.
+You can also find the manifest and the definition in the `resources/samples/apis/catalog-api-v1.0/` directory of the API Portal & AI Hub distribution folder.
 
 ### Step 3: Publish the API
 
@@ -616,9 +616,9 @@ Refresh the **APIs** listing page. The Catalog API card appears. The card shows 
 
 Unlike the Reading List API you have added, the Catalog API offers two subscription plans. So the card shows the number of plans available and a **Subscribe** button.
 
-## Add an MCP server through the API Portal and MCP Hub UI
+## Add an MCP server through the API Portal & AI Hub UI
 
-In this step, you'll add a sample MCP server exercising the Model Context Protocol's tools, prompts, resources, and sampling. You can find its manifest and tools definition in the `resources/samples/mcps/everything-mcp-server-v1.0/` directory of the API Portal and MCP Hub distribution folder.
+In this step, you'll add a sample MCP server exercising the Model Context Protocol's tools, prompts, resources, and sampling. You can find its manifest and tools definition in the `resources/samples/mcps/everything-mcp-server-v1.0/` directory of the API Portal & AI Hub distribution folder.
 
 ### Step 1: Open the Add MCP Server wizard
 
@@ -648,7 +648,7 @@ Click **Next**.
 
 ### Step 3: Upload the tools definition
 
-Next, upload the tools definition. You can also find it in the `resources/samples/mcps/everything-mcp-server-v1.0/definition.yaml` file of the API Portal and MCP Hub distribution folder. Then click **Next**.
+Next, upload the tools definition. You can also find it in the `resources/samples/mcps/everything-mcp-server-v1.0/definition.yaml` file of the API Portal & AI Hub distribution folder. Then click **Next**.
 
 ```yaml
 - type: TOOL
@@ -801,7 +801,7 @@ Look for an entry in the `servers` array for the server you just added:
 
 In this section, you will publish another version of the Everything MCP Server through [the API Portal Management API](./rest-api/overview.md). It reuses the same tools definition. We update the metadata for a different version of the same MCP server without altering the tool schema.
 
-Before you follow these steps, navigate to the root directory of the API Portal and MCP Hub distribution folder.
+Before you follow these steps, navigate to the root directory of the API Portal & AI Hub distribution folder.
 
 ### Step 1: Reuse or refresh your bearer token
 
@@ -851,11 +851,11 @@ spec:
     sandboxUrl: https://db720294-98fd-40f4-85a1-cc6a3b65bc9a-prod.e1-us-east-azure.choreoapis.dev/godzilla/mcp-everything-server/v1.0/mcp
 ```
 
-The rest of the data is the same as the `resources/samples/mcps/everything-mcp-server-v1.0/api.yaml` file in your API Portal and MCP Hub distribution folder.
+The rest of the data is the same as the `resources/samples/mcps/everything-mcp-server-v1.0/api.yaml` file in your API Portal & AI Hub distribution folder.
 
 ### Step 3: Reuse the bundled tools definition
 
-Version 1.1 of the Everything MCP Server exposes the same tools, prompts, and resources. So [reuse the same tools definition you used when adding the MCP server through the API Portal and MCP Hub UI](#step-3-upload-the-tools-definition). 
+Version 1.1 of the Everything MCP Server exposes the same tools, prompts, and resources. So [reuse the same tools definition you used when adding the MCP server through the API Portal & AI Hub UI](#step-3-upload-the-tools-definition). 
 
 ### Step 4: Publish the new version of the MCP server
 
