@@ -9,7 +9,7 @@ tags:
   - agents
   - agent-card
   - discovery
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-09-22
 content_type: "how-to"
 ---

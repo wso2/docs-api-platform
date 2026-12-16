@@ -1,6 +1,6 @@
 ---
-title: "API Platform AI Gateway Overview"
-description: "Manage and secure AI traffic with API Platform AI Gateway: LLM providers, LLM proxies, MCP proxies, A2A agents, and guardrails for AI traffic."
+title: "AI Gateway Overview"
+description: "Manage and secure AI traffic with AI Gateway: LLM providers, LLM proxies, MCP proxies, A2A agents, and guardrails for AI traffic."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/2026.10.0/overview/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/2026.10.0/overview.md
 tags:
@@ -9,12 +9,12 @@ tags:
   - mcp
   - a2a
   - agents
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-09-23
 content_type: "concept"
 ---
 
-# API Platform AI Gateway
+# AI Gateway
 
 A gateway for managing and securing AI traffic, including Large Language Model (LLM) APIs, Model Context Protocol (MCP) servers, and Agent2Agent (A2A) agents.
 
@@ -27,7 +27,7 @@ Run the AI Gateway when AI traffic needs the controls you already apply to your 
 - Expose MCP servers through a central gateway, and apply authentication and access control to MCP traffic. See [MCP proxy](gateway-artifacts/mcp-proxy.md).
 - Give an A2A agent one governed address, serve its Agent Card from the gateway, and apply policies to individual A2A operations. See [Agent governance](agent-governance/index.md).
 - Collect logs, traces, and analytics for the traffic the gateway handles. See [Gateway logs](logging-and-tracing/gateway-logs.md).
-- Run the gateway on its own, or register it with AI Workspace to govern the gateways across your organization. See [Connect to AI Workspace](setup-and-deployment/production-deployment/control-plane-connection.md).
+- Run the gateway on its own, or register it with AI & Agent Control Plane to govern the gateways across your organization. See [Connect to AI & Agent Control Plane](setup-and-deployment/production-deployment/control-plane-connection.md).
 
 ## Who it is for
 
