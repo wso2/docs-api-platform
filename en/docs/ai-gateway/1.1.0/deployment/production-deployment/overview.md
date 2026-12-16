@@ -74,9 +74,9 @@ Multi-replica controllers depend on `storage.type` being set to `postgres`. The 
 
 The chart creates Kubernetes `Service` objects for the Gateway Runtime and the controller REST API. It doesn't create an Ingress Controller or Ingress resources, so route external access with the ingress solution you already run.
 
-At a minimum, expose the Gateway Runtime service on port **8443** (HTTPS) for inbound LLM and MCP traffic.
+At a minimum, expose the Gateway Runtime service on port `8443` (HTTPS) for inbound LLM and MCP traffic.
 
-Expose the controller REST API service on port **9090** as well if developers deploy artifacts directly to the gateway through the management API. Since this is a management-plane interface, expose it on a separate ingress reachable only from your internal developer network, and restrict access with network-level controls appropriate for your environment, such as source address restrictions, a private load balancer, or other equivalent mechanisms.
+If developers deploy artifacts directly to the gateway through the management API, expose the controller REST API service on port `9090` as well. Ensure that this management-plane interface is accessible only within the internal network.
 
 !!! warning "Keep the admin ports internal"
     Leave `gateway.controller.service.expose.admin`, `gateway.gatewayRuntime.service.expose.routerAdmin`, and `gateway.gatewayRuntime.service.expose.policyEngineAdmin` off. The router admin port serves mutating endpoints such as `/quitquitquit` and `/runtime_modify`. Reach these ports with `kubectl port-forward` when you need them.

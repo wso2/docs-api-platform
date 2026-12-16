@@ -176,14 +176,13 @@ gateway:
 
 ## Management port exposure
 
-The gateway controller serves the management REST API on port `9090`, the admin API on `9092`, and metrics on `9091`. It also serves xDS to the gateway runtime on `18000` and `18001`. The gateway runtime serves the Envoy admin interface on `9901`, the policy engine admin API on `9002`, and policy engine metrics on `9003`.
+The gateway controller exposes the management REST API on port `9090`, the admin API on `9092`, and metrics on `9091`. It also exposes xDS interfaces on ports `18000` and `18001`, which are used to distribute configuration to the gateway runtime.
 
-These are management-plane and internal interfaces. Only the data plane ports served by the gateway runtime (`8080`, `8443`, and `8081`) are intended to receive traffic from outside your private network.
+The gateway runtime exposes the Envoy admin interface on port `9901`, the policy engine admin API on `9002`, and policy engine metrics on `9003`.
 
-Restrict the management-plane and internal ports through the deployment platform and network controls that suit your environment. After deployment, verify that none of these ports are reachable from outside your trusted network.
+These interfaces are intended for gateway administration, monitoring, and internal communication and should not be exposed to external or untrusted networks. Restrict access to management interfaces to trusted administrative networks and access to xDS interfaces to the gateway runtime. Only the data plane ports (`8080`, `8443`, and `8081`) should be exposed to external networks as required.
 
-!!! warning
-    Do not expose the management-plane or internal ports listed above to external or untrusted networks. Restrict them at the network layer so that they are reachable only from trusted administrative networks. Configure authentication for these interfaces in addition to the network restrictions, as described in the following section.
+In addition to network-level access restrictions, configure authentication for the controller REST API as described in the following section.
 
 ---
 
