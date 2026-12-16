@@ -18,7 +18,14 @@
     - You can change a Backend without redeploying the APIs that route to it. An API whose upstream names a Backend that doesn't exist is refused with `400`, so create the Backend first. On Kubernetes, the operator deploys such a `RestApi` once its `Backend` is programmed.
     - If a deployed API names a Backend as its upstream or in `targetUpstream`, deleting that Backend returns `409` until you change and redeploy the API. An API with its own upstream definition of the same name doesn't block the delete, because the name selects that upstream definition. For more information, see [Delete a Backend](backends/global-backends.md#delete-a-backend).
     - A templated Backend has a placeholder in its endpoint host, such as `{env}`, and reaches the host that a custom policy's key fills it with. For more information, see [Templated Backends (custom policies)](backends/global-backends.md#templated-backends-custom-policies).
-    - **Upgrade note for Kubernetes:** The `helm upgrade` command doesn't install the `Backend` custom resource definition (CRD). Before you upgrade the Gateway Operator chart, apply the CRD from the chart's `crds` directory with `kubectl apply --server-side -f crds/gateway.choreolabs.com_backends.yaml`. Until the CRD exists, the operator doesn't reconcile any resource.
+    - **Upgrade note for Kubernetes:** The `helm upgrade` command doesn't install the `Backend` custom resource definition (CRD). Before you upgrade the Gateway Operator chart, pull the chart version that you're upgrading to and apply the CRD from it:
+
+        ```bash
+        helm pull oci://ghcr.io/wso2/api-platform/helm-charts/gateway-operator --version <CHART_VERSION> --untar
+        kubectl apply --server-side -f gateway-operator/crds/gateway.choreolabs.com_backends.yaml
+        ```
+
+        Until the CRD exists, the operator doesn't reconcile any resource.
     - **Rollback note:** Before you roll back the gateway to a version without Backends, change each API whose `upstream.main.ref` or `upstream.sandbox.ref` names a Backend, and redeploy it. With its default configuration, the earlier gateway controller doesn't start while such an API is deployed. On an API with no upstream definitions or sandbox upstream, Dynamic Endpoint v1.0 ignores a `targetUpstream` that names a Backend. The requests go to the API's own upstream.
     - **Rollback note for Kubernetes:** Before you roll back or uninstall the Gateway Operator, delete the `Backend` resources that you no longer need. An operator without Backend support doesn't remove the finalizer of a `Backend` resource, so a resource that you delete later stays in the `Terminating` state. To delete such a resource, remove its finalizer with `kubectl patch backend <name> -n <namespace> --type=merge -p '{"metadata":{"finalizers":[]}}'`. The Backend stays on its gateway until you delete it with the gateway's management API.
 
@@ -39,7 +46,9 @@
 
 - **[Dynamic Endpoint](https://wso2.com/api-platform/policy-hub/policies/dynamic-endpoint) v1.1:** The `targetUpstream` parameter can also name a gateway-wide Backend when the API has no upstream definition of that name. A GraphQL API, and an Agent with no upstream definitions, has one fixed upstream, so `targetUpstream` has no effect there, as in v1.0. APIs keep `version: v1`, and the policy has no new parameters.
 
-    **Upgrade note:** Before you upgrade, check APIs that set `targetUpstream` but have no upstream definitions or sandbox upstream. GraphQL APIs, and Agents with no upstream definitions, don't need the check. Dynamic Endpoint v1.0 ignores a `targetUpstream` that names nothing the API defines, and sends requests to the API's own upstream. v1.1 treats that name as a Backend and returns `503 Service Unavailable` until a Backend of that name exists. To keep the v1.0 behavior, remove the Dynamic Endpoint policy from those APIs before you upgrade. The policy has no effect on them in v1.0, and it can't stay without `targetUpstream`, which is required. To route to a Backend instead, create a Backend of that name that isn't templated. Dynamic Endpoint doesn't supply the key that a templated Backend's host needs, so requests to a templated Backend still get `503 Service Unavailable`.
+    **Upgrade note:** Before you upgrade, check APIs that set `targetUpstream` but have no upstream definitions or sandbox upstream. GraphQL APIs, and Agents with no upstream definitions, don't need the check. Dynamic Endpoint v1.0 ignores a `targetUpstream` that names nothing the API defines, and sends requests to the API's own upstream. v1.1 treats that name as a Backend and returns `503 Service Unavailable` until a Backend of that name exists.
+
+    To keep the v1.0 behavior, remove the Dynamic Endpoint policy from those APIs before you upgrade. The policy has no effect on them in v1.0, and it can't stay without `targetUpstream`, which is required. To route to a Backend instead, create a Backend of that name that isn't templated. Dynamic Endpoint doesn't supply the key that a templated Backend's host needs, so requests to a templated Backend still get `503 Service Unavailable`.
 
 See [Policy Hub](https://wso2.com/api-platform/policy-hub) for policy references.
 
