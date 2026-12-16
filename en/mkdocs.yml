@@ -2578,7 +2578,7 @@ extra:
       # Setting this also relabels the default as "Latest LTS Version".
       sts_versions:
         - "2026.10.0"
-    AI Workspace:
+    AI & Agent Control Plane:
       slug: ai-workspace
       default: "1.0.0"
       versions:
@@ -2713,7 +2713,7 @@ extra:
     AI Gateway:
       icon: material/creation
       level: 1
-    AI Workspace:
+    AI & Agent Control Plane:
       icon: octicons/project-roadmap-16
       level: 1
     Event Gateway:
