@@ -1,6 +1,6 @@
 ---
 title: "A2A agent proxy quick start guide"
-description: "Create an A2A agent proxy in AI Workspace, deploy it to an AI Gateway, invoke the agent over both A2A bindings, and secure it with an API key."
+description: "Create an A2A agent proxy in AI & Agent Control Plane, deploy it to an AI Gateway, invoke the agent over both A2A bindings, and secure it with an API key."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/agent-proxies/quick-start-guide/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/agent-proxies/quick-start-guide.md
 tags:
@@ -9,26 +9,26 @@ tags:
   - a2a
   - agents
   - quickstart
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-09
 content_type: "quickstart"
 ---
 
 # Quick start guide
 
-This guide puts an agent proxy between a sample Agent2Agent (A2A) agent and the agents that call it, so every call goes through the API Platform AI Gateway. You create, deploy, and secure the proxy from [AI Workspace](../overview.md), the control plane for AI traffic.
+This guide puts an agent proxy between a sample Agent2Agent (A2A) agent and the agents that call it, so every call goes through the AI Gateway. You create, deploy, and secure the proxy from [AI & Agent Control Plane](../overview.md), the control plane for AI traffic.
 
 ## Prerequisites
 
-- Access to AI Workspace with the **Admin** or **Developer** role. See [Get started with AI Workspace](../getting-started.md).
-- An AI Gateway registered in AI Workspace and showing a status of **Active**. See [Set up an AI Gateway](../ai-gateways/setting-up.md) and [Install the gateway](../../../ai-gateway/next/setup-and-deployment/install-the-gateway.md).
+- Access to AI & Agent Control Plane with the **Admin** or **Developer** role. See [Get started with AI & Agent Control Plane](../getting-started.md).
+- An AI Gateway registered in AI & Agent Control Plane and showing a status of **Active**. See [Set up an AI Gateway](../ai-gateways/setting-up.md) and [Install the gateway](../../../ai-gateway/next/setup-and-deployment/install-the-gateway.md).
 - `curl`, to call the agent from your terminal.
 
 The `curl` commands on this page use Bash syntax. On Windows, run them from Git Bash or Windows Subsystem for Linux (WSL). In PowerShell, use `curl.exe` instead of `curl`, and replace each line-ending `\` with a backtick (`` ` ``).
 
 ## Create the agent proxy
 
-First, create an agent proxy for a sample agent in AI Workspace.
+First, create an agent proxy for a sample agent in AI & Agent Control Plane.
 
 1. Navigate to **Agents** > **Agent Proxies** in the left navigation menu.
 2. If AI Workspace asks for a project, select it and click **Go to Project Level**.

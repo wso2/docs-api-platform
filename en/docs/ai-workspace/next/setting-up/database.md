@@ -8,16 +8,16 @@ tags:
   - ai-workspace
   - configuration
   - database
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-31
 content_type: "how-to"
 ---
 
 # Connect a database to the Platform API
 
-The Platform API stores every artifact you create in AI Workspace — gateways, LLM providers, proxies, applications, and subscriptions. This guide is written for the administrator who deploys AI Workspace, and it covers moving that storage from the default SQLite file onto a database server.
+The Platform API stores every artifact you create in AI & Agent Control Plane — gateways, LLM providers, proxies, applications, and subscriptions. This guide is written for the administrator who deploys AI & Agent Control Plane, and it covers moving that storage from the default SQLite file onto a database server.
 
-AI Workspace itself holds no persistent data of its own, so this is the only database in the stack.
+AI & Agent Control Plane itself holds no persistent data of its own, so this is the only database in the stack.
 
 ## Supported drivers
 
@@ -202,5 +202,5 @@ curl -fk https://localhost:9243/health
 
 ## Next steps
 
-- [AI Workspace configuration](configuration.md): how interpolation tokens deliver values into `config.toml`, including the database password from a mounted file
+- [AI & Agent Control Plane configuration](configuration.md): how interpolation tokens deliver values into `config.toml`, including the database password from a mounted file
 - [Connect an identity provider](authentication/connect-an-identity-provider.md): move user login off the local user list as well

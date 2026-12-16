@@ -1,19 +1,19 @@
 ---
-title: "Troubleshoot AI Workspace"
-description: "Fixes for common AI Workspace problems: a gateway that stays Inactive, or a chat completion request that returns 401 or 403."
+title: "Troubleshoot AI & Agent Control Plane"
+description: "Fixes for common AI & Agent Control Plane problems: a gateway that stays Inactive, or a chat completion request that returns 401 or 403."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/troubleshooting/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/troubleshooting.md
 tags:
   - ai-workspace
   - troubleshooting
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-09-24
 content_type: "troubleshooting"
 ---
 
-# Troubleshoot AI Workspace
+# Troubleshoot AI & Agent Control Plane
 
-This page covers the problems you're most likely to encounter while setting up AI Workspace and an AI Gateway. For the setup steps these fixes assume, see [Get started with AI Workspace](getting-started.md). For background, see [AI Workspace overview](overview.md) and [AI Workspace configuration and environment interpolation](setting-up/configuration.md).
+This page covers the problems you're most likely to encounter while setting up AI & Agent Control Plane and an AI Gateway. For the setup steps these fixes assume, see [Get started with AI & Agent Control Plane](getting-started.md). For background, see [AI & Agent Control Plane overview](overview.md) and [AI & Agent Control Plane configuration and environment interpolation](setting-up/configuration.md).
 
 ## The AI Gateway stays Inactive after you start it
 

@@ -1,6 +1,6 @@
 ---
 title: "Secure traffic with TLS"
-description: "Give AI Workspace and the Platform API certificates from your own CA, decide where TLS terminates, and make the backend-for-frontend verify the control plane."
+description: "Give AI & Agent Control Plane and the Platform API certificates from your own CA, decide where TLS terminates, and make the backend-for-frontend verify the control plane."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/production/tls/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/production/tls.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - production
   - security
   - tls
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---
@@ -21,8 +21,8 @@ Three hops carry traffic in a production deployment, and each one needs its own 
 
 | Hop | From | To |
 |-----|------|----|
-| Browser to workspace | A user's browser | Your reverse proxy or ingress, then AI Workspace |
-| Workspace to control plane | The AI Workspace backend for frontend (BFF) | The Platform API |
+| Browser to workspace | A user's browser | Your reverse proxy or ingress, then AI & Agent Control Plane |
+| Workspace to control plane | The AI & Agent Control Plane backend for frontend (BFF) | The Platform API |
 | Gateway to control plane | Each AI gateway | The Platform API |
 
 ## Step 1: Decide where TLS terminates
@@ -81,11 +81,11 @@ openssl s_client -connect platform-api.example.com:9243 \
 
 Then sign in through a browser and confirm there's no certificate warning. A warning means the chain doesn't validate. Check the issuer against the trust store the browser uses, check that the certificate hasn't expired and isn't post-dated, and check that its subject alternative names cover the hostname users type.
 
-Check the BFF hop by making a proxied call from the UI. A `502` in the AI Workspace logs mentioning certificate verification means `ca_file` doesn't cover the Platform API's issuer.
+Check the BFF hop by making a proxied call from the UI. A `502` in the AI & Agent Control Plane logs mentioning certificate verification means `ca_file` doesn't cover the Platform API's issuer.
 
 ## Related
 
 - [TLS Ciphers and Post-Quantum Cryptography](tls-ciphers-and-post-quantum-cryptography.md): cipher suites and post-quantum key exchange for these same listeners
-- [Expose AI Workspace](expose-the-workspace.md): the ingress and reverse proxy that sit in front of these listeners
+- [Expose AI & Agent Control Plane](expose-the-workspace.md): the ingress and reverse proxy that sit in front of these listeners
 - [Connect a database to the Platform API](../setting-up/database.md): TLS on the database connection
 - [Provision secrets and keys](secrets-and-keys.md): the other credentials each service needs at startup

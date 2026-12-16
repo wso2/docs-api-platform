@@ -1573,7 +1573,7 @@ nav:
               - Secure Traffic with TLS: ai-workspace/next/production/tls.md
               - TLS Ciphers and Post-Quantum Cryptography: ai-workspace/next/production/tls-ciphers-and-post-quantum-cryptography.md
               - Outbound HTTP Client and Proxy Configuration: ai-workspace/next/production/outbound-http-client-and-proxy.md
-              - Expose AI Workspace: ai-workspace/next/production/expose-the-workspace.md
+              - Expose AI & Agent Control Plane: ai-workspace/next/production/expose-the-workspace.md
               - Run in High Availability: ai-workspace/next/production/high-availability.md
               - Harden the Deployment: ai-workspace/next/production/harden.md
               - Connect AI Gateways: ai-workspace/next/production/connect-gateways.md
