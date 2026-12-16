@@ -2619,7 +2619,7 @@ extra:
         - divider
     # Root-level (versioned) copy only; 'level: 1' keeps the AI Workspace
     # section nested under Cloud rendering as a regular collapsed item.
-    - title: AI Workspace
+    - title: AI & Agent Control Plane
       level: 1
       options:
         - verticle-line
