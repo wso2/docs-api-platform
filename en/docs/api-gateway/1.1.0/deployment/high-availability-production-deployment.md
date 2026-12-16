@@ -112,7 +112,7 @@ Gateway Runtime replicas do not directly read from the database. Instead, they r
 
 The Helm chart deploys Kubernetes `Service` objects for the Gateway Runtime and the Controller REST API, but does not provision an Ingress Controller or Ingress resources. You are responsible for configuring external access to these services using the ingress solution of your choice.
 
-At a minimum, expose the Gateway Runtime service on port **8443** (HTTPS) to route inbound API traffic.
+At a minimum, expose the Gateway Runtime service on port `8443` (HTTPS) to route inbound API traffic.
 
 If you are using the [bottom-up deployment](./deploying-apis/bottom-up-api-deployment.md) approach or standalone mode, also expose the Controller REST API service (port `9090`). This lets developers deploy APIs directly to the gateway.
 
