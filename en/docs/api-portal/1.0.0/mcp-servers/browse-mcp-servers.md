@@ -1,5 +1,5 @@
 ---
-title: "Browse MCP servers in the API Portal & MCP Hub"
+title: "Browse MCP servers in the API Portal & AI Hub"
 description: "Browse and search the MCP catalog, read a server's tools, resources, and prompts, and invoke them from the MCP Playground."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/mcp-servers/browse-mcp-servers/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/mcp-servers/browse-mcp-servers.md
@@ -7,7 +7,7 @@ tags:
   - cloud
   - api-portal
   - mcp
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-31
 content_type: "how-to"
 ---

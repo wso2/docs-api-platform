@@ -1,26 +1,26 @@
 ---
-title: "API Portal & MCP Hub overview"
-description: "The API Portal & MCP Hub is a portal where API publishers expose APIs and MCP servers, and developers discover, subscribe, and consume them."
+title: "API Portal & AI Hub overview"
+description: "The API Portal & AI Hub is a portal where API publishers expose APIs and MCP servers, and developers discover, subscribe, and consume them."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/overview/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/overview.md
 tags:
   - cloud
   - api-portal
   - overview
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-24
 content_type: "overview"
 ---
 
-# API Portal & MCP Hub overview
+# API Portal & AI Hub overview
 
-The API Portal & MCP Hub is a web application that serves a catalog of APIs, MCP servers, and API workflows. It keeps its own database and exposes a Management REST API for everything the UI does. Publishers register artifacts in the portal, and developers browse them, subscribe under a plan, and generate credentials.
+The API Portal & AI Hub is a web application that serves a catalog of APIs, MCP servers, and API workflows. It keeps its own database and exposes a Management REST API for everything the UI does. Publishers register artifacts in the portal, and developers browse them, subscribe under a plan, and generate credentials.
 
 The portal issues those credentials without enforcing them: it publishes signed events, and the gateway checks each call—so developers need no access to the gateway or the infrastructure behind it.
 
 New to the portal's building blocks? See [Concepts](concepts.md) for a glossary of the organization, views, labels, APIs, MCP servers, API workflows, subscription plans, applications, subscriptions, and API keys.
 
-## What the API Portal & MCP Hub manages
+## What the API Portal & AI Hub manages
 
 ### API and MCP catalog
 
@@ -123,6 +123,6 @@ Beyond the Docker Compose setup in the quick start guide, a production deploymen
 
 ## Getting started
 
-To start using the API Portal & MCP Hub, follow the [quick start guide](quickstart-guide.md).
+To start using the API Portal & AI Hub, follow the [quick start guide](quickstart-guide.md).
 
 For a summary of what this release includes, see [About this release](about-this-release.md).

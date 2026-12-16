@@ -1,6 +1,6 @@
 ---
 title: "Set up Asgardeo as your identity provider"
-description: "Configure WSO2 Asgardeo as the OIDC identity provider for a production API Portal deployment, from application registration to config.toml."
+description: "Configure Asgardeo as the OIDC identity provider for a production API Portal deployment, from application registration to config.toml."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/setting-up/authentication/asgardeo-as-idp/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/setting-up/authentication/asgardeo-as-idp.md
 tags:
@@ -8,16 +8,16 @@ tags:
   - api-portal
   - tutorials
   - authentication
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-04
 content_type: "tutorial"
 ---
 
 # Set up Asgardeo as your identity provider
 
-This tutorial walks you through configuring WSO2 Asgardeo as the identity provider for a production API Portal deployment. It's one worked example of the general procedure in [Connect an identity provider to the API Portal](connect-an-identity-provider.md)—read that first if you're integrating a different provider. For how identity provider authentication compares with local authentication, see [Authentication in the API Portal & MCP Hub](overview.md).
+This tutorial walks you through configuring Asgardeo as the identity provider for a production API Portal deployment. It's one worked example of the general procedure in [Connect an identity provider to the API Portal](connect-an-identity-provider.md)—read that first if you're integrating a different provider. For how identity provider authentication compares with local authentication, see [Authentication in the API Portal & AI Hub](overview.md).
 
-The API Portal & MCP Hub uses Asgardeo's sub-organization model: each API Portal organization maps to one Asgardeo sub-organization. A single Asgardeo application, shared across every portal organization, handles login, and each session is scoped to one sub-organization:
+The API Portal & AI Hub uses Asgardeo's sub-organization model: each API Portal organization maps to one Asgardeo sub-organization. A single Asgardeo application, shared across every portal organization, handles login, and each session is scoped to one sub-organization:
 
 1. A portal organization's handle is the Asgardeo sub-org handle.
 2. When a user selects **Login**, the portal redirects to Asgardeo with `org=<handle>`, scoping the authorization to that sub-organization.
@@ -27,7 +27,7 @@ The API Portal & MCP Hub uses Asgardeo's sub-organization model: each API Portal
 ## Prerequisites
 
 - An Asgardeo account at [console.asgardeo.io](https://console.asgardeo.io)
-- The API Portal & MCP Hub accessible at a known hostname
+- The API Portal & AI Hub accessible at a known hostname
 
 ## Step 1: Set up your organization
 
@@ -37,7 +37,7 @@ The API Portal & MCP Hub uses Asgardeo's sub-organization model: each API Portal
 
 ## Step 2: Register the API Portal application
 
-The API Portal & MCP Hub is a server-side application that can hold a client secret, so register it as a confidential client. A single-page application is a public client and cannot complete the confidential authorization-code exchange the portal relies on.
+The API Portal & AI Hub is a server-side application that can hold a client secret, so register it as a confidential client. A single-page application is a public client and cannot complete the confidential authorization-code exchange the portal relies on.
 
 1. In the root organization, go to **Applications > New Application**.
 2. Choose **Traditional Web Application** and name it `API Portal & MCP Hub`.
@@ -62,7 +62,7 @@ The portal recognizes two personas: whoever administers it, and whoever consumes
 | `dp_admin` | Every action on the organization: content and theme, the API and MCP server catalog, views, labels, subscription plans, key managers, webhook subscribers, and every application and subscription |
 | `dp_subscriber` | The consumer persona: own applications, subscriptions, and keys, plus read access to the catalog |
 
-1. Open the **API Portal & MCP Hub** application you registered in step 2.
+1. Open the **API Portal & AI Hub** application you registered in step 2.
 2. Under the **Roles** tab, create an application role named `dp_admin` and another named `dp_subscriber`.
 3. Assign `dp_admin` **only to administrators**, and `dp_subscriber` to regular users in each sub-organization that needs access.
 
@@ -71,7 +71,7 @@ Step 4 points both `[api_portal.auth.authorization.portal_roles]` entries at the
 !!! note
     Browser login sessions still pass through the per-operation scope check in role mode, which is the gap role mode exists to close: the session's own roles claim is what the portal expands to authorize each Management API request.
 
-## Step 4: Configure the API Portal & MCP Hub
+## Step 4: Configure the API Portal & AI Hub
 
 Update the `[api_portal.auth]` tables in `configs/config.toml`:
 
@@ -172,7 +172,7 @@ Open the portal and select **Login**. Instead of the built-in username and passw
 
 ## Claim flow summary
 
-The Asgardeo token carries these claims through to the API Portal & MCP Hub:
+The Asgardeo token carries these claims through to the API Portal & AI Hub:
 
 | Claim | Purpose | Configured as |
 |-------|---------|----------------|
@@ -205,7 +205,7 @@ Keep the claim names consistent between the Asgardeo token attributes and the `[
     ./register_asgardeo_scopes.sh
     ```
 
-5. Open the **API Portal & MCP Hub** application, and under **API Authorization** add the API resource the script created.
+5. Open the **API Portal & AI Hub** application, and under **API Authorization** add the API resource the script created.
 6. Assign the `dp:*` scopes to your roles, giving administrators the full set and subscribers only what everyday consumer operations need—`dp:application:manage`, `dp:subscription:manage`, `dp:api_key:manage`, and the `dp:*:read` scopes for browsing the catalog.
 7. Set `mode = "scope"` in `[api_portal.auth.authorization]`.
 
@@ -216,6 +216,6 @@ In scope mode, browser sessions are preauthorized. For a user signed in through 
 ## Related topics
 
 - [Connect an identity provider to the API Portal](connect-an-identity-provider.md): the general procedure this tutorial is one example of
-- [Authentication in the API Portal & MCP Hub](overview.md): how identity provider authentication compares with local authentication
+- [Authentication in the API Portal & AI Hub](overview.md): how identity provider authentication compares with local authentication
 - [Get a bearer token via curl](../../references/get-a-bearer-token-via-curl.md): calling the Management API with a token from your IdP
 - [Configurations](../../references/configurations.md): every `config.toml` key

@@ -1,5 +1,5 @@
 ---
-title: "Manage applications in the API Portal & MCP Hub"
+title: "Manage applications in the API Portal & AI Hub"
 description: "Create an application to hold OAuth2 client IDs, edit its name and description, associate API keys for analytics, and delete it."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/consume-an-api/manage-applications/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/consume-an-api/manage-applications.md
@@ -7,14 +7,14 @@ tags:
   - cloud
   - api-portal
   - applications
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-18
 content_type: "how-to"
 ---
 
 # Manage applications
 
-An application is a logical stand-in for a physical one—a mobile app, web app, device, or CLI tool. In the API Portal & MCP Hub it does one job: it holds the OAuth2 client IDs, created in a key manager, that you use to call OAuth2-secured APIs.
+An application is a logical stand-in for a physical one—a mobile app, web app, device, or CLI tool. In the API Portal & AI Hub it does one job: it holds the OAuth2 client IDs, created in a key manager, that you use to call OAuth2-secured APIs.
 
 Applications belong to you. Each developer sees only their own, and you can keep as many as you need—a `MyApp-Production` application and a `MyApp-Staging` application, say, linked to different OAuth applications in the key manager.
 
@@ -23,7 +23,7 @@ Applications belong to you. Each developer sees only their own, and you can keep
 
 ## Create an application
 
-1. Sign in to the API Portal & MCP Hub.
+1. Sign in to the API Portal & AI Hub.
 2. Click **Applications** in the sidebar.
 3. Click **Create application**. On an empty **Applications** page the button sits in the middle of the page rather than the header.
 4. Enter an **Application name**, up to 100 characters. This is the only required field.

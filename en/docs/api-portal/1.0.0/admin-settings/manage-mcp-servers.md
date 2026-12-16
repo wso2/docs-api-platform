@@ -1,13 +1,13 @@
 ---
-title: "Manage MCP servers in the API Portal & MCP Hub"
-description: "Add, edit, publish, deprecate, and delete the MCP servers exposed in the API Portal & MCP Hub."
+title: "Manage MCP servers in the API Portal & AI Hub"
+description: "Add, edit, publish, deprecate, and delete the MCP servers exposed in the API Portal & AI Hub."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/admin-settings/manage-mcp-servers/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/admin-settings/manage-mcp-servers.md
 tags:
   - cloud
   - api-portal
   - mcp
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-23
 content_type: "how-to"
 ---

@@ -8,14 +8,14 @@ tags:
   - api-portal
   - authentication
   - rest-api
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-24
 content_type: "how-to"
 ---
 
 # Getting a bearer token via curl (IdP mode)
 
-When the API Portal & MCP Hub is configured with an external identity provider (IdP) such as Asgardeo, REST API calls to `/api-portal/api/v0.9/*` must include an `Authorization: Bearer <token>` header. This guide obtains that token from the terminal, without going through the portal UI. One step still opens a browser: the IdP's own login and redirect.
+When the API Portal & AI Hub is configured with an external identity provider (IdP) such as Asgardeo, REST API calls to `/api-portal/api/v0.9/*` must include an `Authorization: Bearer <token>` header. This guide obtains that token from the terminal, without going through the portal UI. One step still opens a browser: the IdP's own login and redirect.
 
 !!! note
     If you're running in **local auth mode** instead (the default for local development), get a token from the Platform API directly—see the [quick start guide](../quickstart-guide.md)—no PKCE flow needed.
@@ -145,7 +145,7 @@ See the [Management API](../rest-api/overview.md) for the full set of available 
 
 ## Token lifetime
 
-Asgardeo access tokens typically expire in 3600 seconds (1 hour). Re-run steps 1–5 for a new one—the API Portal & MCP Hub also supports refresh tokens, but from the terminal it's simpler to just re-authenticate.
+Asgardeo access tokens typically expire in 3600 seconds (1 hour). Re-run steps 1–5 for a new one—the API Portal & AI Hub also supports refresh tokens, but from the terminal it's simpler to just re-authenticate.
 
 ## Related
 

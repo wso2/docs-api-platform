@@ -1,13 +1,13 @@
 ---
-title: "MCP servers in the API Portal & MCP Hub"
-description: "What an MCP server is in the API Portal & MCP Hub, the two routes servers take into the catalog, and how they differ from APIs."
+title: "MCP servers in the API Portal & AI Hub"
+description: "What an MCP server is in the API Portal & AI Hub, the two routes servers take into the catalog, and how they differ from APIs."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/mcp-servers/overview/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/mcp-servers/overview.md
 tags:
   - cloud
   - api-portal
   - mcp
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-31
 content_type: "concept"
 ---
@@ -16,7 +16,7 @@ content_type: "concept"
 
 A Model Context Protocol (MCP) server exposes capabilities an AI agent can call directly: **tools** it can invoke, **resources** it can read, and **prompts** it can reuse.
 
-The API Portal & MCP Hub publishes MCP servers next to your APIs. They share the same catalog, subscription, and credential machinery—this is the "MCP Hub" half of the product.
+The API Portal & AI Hub publishes MCP servers next to your APIs. They share the same catalog, subscription, and credential machinery—this is the "MCP Hub" half of the product.
 
 ## How MCP servers differ from APIs
 
