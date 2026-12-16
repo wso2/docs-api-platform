@@ -8,14 +8,14 @@ tags:
   - configuration
   - tls
   - security
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-09-11
 content_type: "reference"
 ---
 
 # Ports and TLS Configuration
 
-This page lists every port the API Platform Gateway listens on, explains how to turn on Transport Layer Security (TLS) for each one, and covers the cipher suites and post-quantum key exchange settings for the Gateway Controller, router, and Policy Engine.
+This page lists every port the API Gateway listens on, explains how to turn on Transport Layer Security (TLS) for each one, and covers the cipher suites and post-quantum key exchange settings for the Gateway Controller, router, and Policy Engine.
 
 ## Listener ports
 

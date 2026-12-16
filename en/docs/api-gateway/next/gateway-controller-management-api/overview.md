@@ -1,19 +1,19 @@
 ---
 title: "Gateway Controller Management API"
-description: "Overview of the API Platform Gateway Controller REST API for managing REST APIs, GraphQL APIs, MCP proxies, LLM providers, certificates, and secrets."
+description: "Overview of the API Gateway Controller REST API for managing REST APIs, GraphQL APIs, MCP proxies, LLM providers, certificates, and secrets."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/gateway-controller-management-api/overview/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/gateway-controller-management-api/overview.md
 tags:
   - api-gateway
   - management-api
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-07
 content_type: "overview"
 ---
 
 # Gateway Controller Management API v1.0.0
 
-REST API for managing API configurations in the WSO2 API Platform Gateway.
+REST API for managing API configurations in the Choreo API Gateway.
 
 The API exposes the following endpoints:
 

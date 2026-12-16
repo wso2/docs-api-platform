@@ -1,13 +1,13 @@
 ---
 title: "Traffic Logging"
-description: "Learn how the API Platform Gateway writes a structured JSON log line for every API request, and turn on traffic logging with a minimal configuration."
+description: "Learn how the API Gateway writes a structured JSON log line for every API request, and turn on traffic logging with a minimal configuration."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/traffic-logging/overview/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/traffic-logging/overview.md
 tags:
   - api-gateway
   - observability
   - logging
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-18
 content_type: "concept"
 ---

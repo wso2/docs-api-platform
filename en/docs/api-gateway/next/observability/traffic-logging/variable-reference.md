@@ -1,13 +1,13 @@
 ---
 title: "Traffic Log Variables"
-description: "Look up the request, API, caller, error, latency and metadata values you can read in API Platform Gateway traffic log properties and templates."
+description: "Look up the request, API, caller, error, latency and metadata values you can read in API Gateway traffic log properties and templates."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/traffic-logging/variable-reference/
 md_url: https://wso2.com/api-platform/docs/api-gateway/next/observability/traffic-logging/variable-reference.md
 tags:
   - api-gateway
   - observability
   - logging
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-18
 content_type: "reference"
 ---
@@ -104,7 +104,7 @@ These variables have a value only when the request failed. Use them to log why a
 | `error.category` | string | Error category, for example `AUTH`. |
 | `error.errorCode` | number | Error code. |
 | `error.errorMessage` | string | Error classification, for example `AUTHENTICATION_FAILURE`. |
-| `error.wso2ErrorCode` | number | WSO2 fault code. |
+| `error.wso2ErrorCode` | number | Choreo fault code. |
 | `error.type` | string | Type of failure, for example `authentication` or `guardrail`. |
 | `error.direction` | string | Whether the request or the response was rejected. |
 | `error.summary` | string | Message sent to the client. |
