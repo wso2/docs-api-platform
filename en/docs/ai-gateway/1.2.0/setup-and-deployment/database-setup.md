@@ -1,6 +1,6 @@
 ---
 title: "Setting Up the Database"
-description: "Create the database and apply the Gateway Controller schema for PostgreSQL or SQL Server before starting the API Platform AI Gateway."
+description: "Create the database and apply the Gateway Controller schema for PostgreSQL or SQL Server before starting the AI Gateway."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/database-setup/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/database-setup.md
 tags:
@@ -10,7 +10,7 @@ tags:
   - sqlserver
   - devops
   - troubleshooting
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-17
 content_type: "how-to"
 ---

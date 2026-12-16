@@ -1,6 +1,6 @@
 ---
 title: "Gateway tracing"
-description: "Configure distributed tracing for API Platform AI Gateway using OpenTelemetry and Jaeger, with support for cloud-native tracing backends."
+description: "Configure distributed tracing for AI Gateway using OpenTelemetry and Jaeger, with support for cloud-native tracing backends."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/logging-and-tracing/tracing/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/logging-and-tracing/tracing.md
 tags:
@@ -9,14 +9,14 @@ tags:
   - devops
   - troubleshooting
   - opentelemetry
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-20
 content_type: "how-to"
 ---
 
 # Gateway tracing
 
-This guide explains how to implement and configure distributed tracing for the API Platform Gateway components.
+This guide explains how to implement and configure distributed tracing for the API Gateway components.
 
 ## Overview
 

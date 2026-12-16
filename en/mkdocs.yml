@@ -1154,9 +1154,9 @@ nav:
             - Moesif Analytics: ai-gateway/1.2.0/analytics/moesif-analytics.md
             - OpenTelemetry Analytics: ai-gateway/1.2.0/analytics/opentelemetry-analytics.md
             - Analytics Header Filter: ai-gateway/1.2.0/analytics/analytics-header-filter.md
-        - AI Workspace:
-            - Extend Your Gateway with AI Workspace: ai-gateway/1.2.0/ai-workspace/extend-your-gateway-with-ai-workspace.md
-            - Connect the Gateway to AI Workspace: ai-gateway/1.2.0/ai-workspace/connect-the-gateway.md
+        - AI & Agent Control Plane:
+            - Extend Your Gateway with AI & Agent Control Plane: ai-gateway/1.2.0/ai-workspace/extend-your-gateway-with-ai-workspace.md
+            - Connect the Gateway to AI & Agent Control Plane: ai-gateway/1.2.0/ai-workspace/connect-the-gateway.md
         - How It Works: ai-gateway/1.2.0/how-it-works.md
         - Setup and Deployment:
             - ai-gateway/1.2.0/setup-and-deployment/index.md
@@ -1180,7 +1180,7 @@ nav:
                 - Resources and Scaling: ai-gateway/1.2.0/setup-and-deployment/production-deployment/resources-and-scaling.md
                 - Tune for AI Traffic: ai-gateway/1.2.0/setup-and-deployment/production-deployment/ai-workload-tuning.md
                 - Deploy and Verify: ai-gateway/1.2.0/setup-and-deployment/production-deployment/deploy-and-verify.md
-                - Connect to AI Workspace: ai-gateway/1.2.0/setup-and-deployment/production-deployment/control-plane-connection.md
+                - Connect to AI & Agent Control Plane: ai-gateway/1.2.0/setup-and-deployment/production-deployment/control-plane-connection.md
             - Sizing and Performance:
                 - ai-gateway/1.2.0/setup-and-deployment/sizing-and-performance/index.md
                 - AI Gateway runtime with two CPUs: ai-gateway/1.2.0/setup-and-deployment/sizing-and-performance/ai-gateway-runtime-with-two-cpus.md
