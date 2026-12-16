@@ -109,9 +109,9 @@ The Helm chart deploys Kubernetes `Service` objects for the Gateway Runtime and 
 
 At a minimum, expose the Gateway Runtime service on port **8443** (HTTPS) to route inbound API traffic.
 
-If you are using the [bottom-up deployment](./deploying-apis/bottom-up-api-deployment.md) approach or running the gateway in standalone mode, also expose the Controller REST API service (port **9090**) to enable developers to deploy APIs directly to the gateway.
+If you are using the [bottom-up deployment](./deploying-apis/bottom-up-api-deployment.md) approach or standalone mode, also expose the Controller REST API service (port `9090`). This lets developers deploy APIs directly to the gateway.
 
-Since this is a management-plane interface, expose it on a separate ingress reachable only from your internal developer network, and restrict access with network-level controls appropriate for your environment, such as source address restrictions, a private load balancer, or other equivalent mechanisms. See [Management Port Exposure](./production-deployment/security-hardening.md#management-port-exposure).
+This is a management-plane interface. Expose it on a separate ingress reachable only from your internal developer network. Restrict access with network-level controls that suit your environment, such as source address restrictions, a private load balancer, or other equivalent mechanisms. See [Management port exposure](./production-deployment/security-hardening.md#management-port-exposure).
 
 ## Before You Begin
 
@@ -177,7 +177,7 @@ Setting this field injects the named Secret into the `imagePullSecrets` block of
 
 Complete the following steps to configure a production-ready deployment:
 
-1. [Security Hardening](./production-deployment/security-hardening.md) — encryption keys, TLS, management port exposure, and authentication
+1. [Security Hardening](./production-deployment/security-hardening.md)—encryption keys, TLS, management port exposure, and authentication
 2. [Database Configuration](./production-deployment/database-configuration.md)
 3. [Resources & Scaling](./production-deployment/resources-and-scaling.md)
 4. [Deploy & Verify](./production-deployment/deploy-and-verify.md)

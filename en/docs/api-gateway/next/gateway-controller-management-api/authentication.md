@@ -26,7 +26,7 @@ You can enable one (or both) of the following:
 - **Basic Auth (local users)**: Define usernames/passwords and assign local roles.
 - **IDP/JWT (external users)**: Validate incoming JWTs using `jwks_url`, and optionally `issuer` and `audience`.
 
-Restrict the controller's management ports to your private network as described in [Management Port Exposure](../deployment/production-deployment/security-hardening.md#management-port-exposure).
+Restrict the controller's management ports to your private network as described in [Management port exposure](../deployment/production-deployment/security-hardening.md#management-port-exposure).
 
 ### Authorization (Are you allowed?)
 Gateway Controller routes are protected using **local roles** (for example `admin`, `developer`, `consumer`).
