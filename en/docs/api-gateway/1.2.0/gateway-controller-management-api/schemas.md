@@ -1,12 +1,12 @@
 ---
 title: "Management API Schemas"
-description: "JSON schema definitions for all API Platform Gateway Controller management API request and response objects."
+description: "JSON schema definitions for all API Gateway Controller management API request and response objects."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/gateway-controller-management-api/schemas/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/gateway-controller-management-api/schemas.md
 tags:
   - api-gateway
   - management-api
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-19
 content_type: "reference"
 ---
