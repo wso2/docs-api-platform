@@ -176,11 +176,13 @@ gateway:
 
 ## Management port exposure
 
-The gateway controller serves the management REST API on port `9090`, the admin API on `9092`, and metrics on `9091`. It also serves xDS, the set of discovery service APIs that configure the gateway runtime, on `18000` and `18001`.
+The gateway controller exposes the management REST API on port `9090`, the admin API on `9092`, and metrics on `9091`. It also exposes xDS interfaces on ports `18000` and `18001`, which are used to distribute configuration to the gateway runtime.
 
-The gateway runtime serves the Envoy admin interface on `9901`, the policy engine admin API on `9002`, and policy engine metrics on `9003`.
+The gateway runtime exposes the Envoy admin interface on port `9901`, the policy engine admin API on `9002`, and policy engine metrics on `9003`.
 
-Only the data plane ports (`8080`, `8443`, and `8081`) of the gateway runtime are intended for external traffic. Keep all management and internal ports within your internal network, allowing access to management interfaces only from trusted administrative networks and access to xDS interfaces only from the gateway runtime. In addition to these network restrictions, make sure to configure authentication for the controller REST API as described in the following section.
+These interfaces are intended for gateway administration, monitoring, and internal communication and should not be exposed to external or untrusted networks. Restrict access to management interfaces to trusted administrative networks and access to xDS interfaces to the gateway runtime. Only the data plane ports (`8080`, `8443`, and `8081`) should be exposed to external networks as required.
+
+In addition to network-level access restrictions, configure authentication for the controller REST API as described in the following section.
 
 ---
 
