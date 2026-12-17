@@ -58,7 +58,7 @@ A delivery whose pod dies mid-flight is not lost: one left `IN_FLIGHT` for more 
 
 ## Publishing into the portal
 
-The calls above go out from the portal. Publishing goes the other way: a control plane, such as the Platform API or the AI Control Plane, calls the portal's REST API to publish its APIs and MCP servers into an organization. It authenticates with an **Access Key**, which an admin of that organization creates in **Settings** → **Access Keys** and pastes into the control plane. The key decides which organization the control plane publishes into. See [Access Keys](../admin-settings/access-keys.md).
+The calls above go out from the portal. Publishing goes the other way: a control plane, such as the Platform API or the AI Control Plane, calls the portal's REST API to publish its APIs, MCP servers, and agents into an organization. It authenticates with an **Access Key**, which an admin of that organization creates in **Settings** → **Access Keys** and pastes into the control plane. The key decides which organization the control plane publishes into. See [Access Keys](../admin-settings/access-keys.md).
 
 ## Local authentication (development only)
 
