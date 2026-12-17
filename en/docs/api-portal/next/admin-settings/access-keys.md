@@ -1,6 +1,6 @@
 ---
 title: "Access Keys"
-description: "Create, rotate, and revoke the Access Keys that let a control plane publish APIs and MCP servers into an API Portal & AI Hub organization."
+description: "Create, rotate, and revoke the Access Keys that let a control plane publish APIs, MCP servers, and agents into an API Portal & AI Hub organization."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/access-keys/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/access-keys.md
 tags:
@@ -15,7 +15,7 @@ content_type: "how-to"
 
 # Access Keys
 
-An Access Key lets a control plane publish into one organization of the portal. The Platform API publishes APIs and MCP servers this way, and the AI Control Plane publishes its MCP servers. An admin of the organization creates the key in **Settings** → **Access Keys** and pastes it into the control plane.
+An Access Key lets a control plane publish into one organization of the portal. The Platform API publishes APIs and MCP servers this way, and the AI Control Plane publishes its MCP servers and agents. An admin of the organization creates the key in **Settings** → **Access Keys** and pastes it into the control plane.
 
 The control plane sends the key in the `Authorization` header of every call:
 
@@ -71,7 +71,7 @@ An organization can have up to 10 Access Keys (key groups).
 
 ## What an Access Key can do
 
-An Access Key has the same rights as the instance key: both authenticate as the `platform-api-system` role in `role-to-scope-mapping.yaml`. That role publishes APIs and MCP servers, with their content, subscription plans, meters, and webhook subscribers.
+An Access Key has the same rights as the instance key: both authenticate as the `platform-api-system` role in `role-to-scope-mapping.yaml`. That role publishes APIs, MCP servers, and agents, with their content, subscription plans, meters, and webhook subscribers.
 
 A key can't create, list, or delete Access Keys, even with authorization turned off. While authorization is on, it can't do anything else an admin does either.
 

@@ -1,6 +1,6 @@
 ---
 title: "AI agent API discovery"
-description: "Expose published APIs, MCP servers, and workflows through llms.txt and machine-readable Markdown endpoints so AI agents can discover and invoke them."
+description: "Expose published APIs, MCP servers, workflows, and agents through llms.txt, machine-readable Markdown endpoints, and an ARD manifest so AI agents can discover and invoke them."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/ai-agent-discovery/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/ai-agent-discovery.md
 tags:
@@ -8,13 +8,13 @@ tags:
   - api-portal
   - ai-discovery
 author: Choreo API Management Documentation Team
-last_updated: 2026-07-31
+last_updated: 2026-12-17
 content_type: "concept"
 ---
 
 # AI agent API discovery
 
-The API Portal & AI Hub has built-in support for AI agent discoverability. Every published API, MCP server, and API workflow is exposed through a set of machine-readable endpoints that AI agents, large language model (LLM)-powered assistants, and agentic frameworks can use to discover, understand, and invoke them without human assistance.
+The API Portal & AI Hub has built-in support for AI agent discoverability. Every published API, MCP server, API workflow, and agent is exposed through a set of machine-readable endpoints that AI agents, large language model (LLM)-powered assistants, and agentic frameworks can use to discover, understand, and invoke them without human assistance.
 
 This page explains what those endpoints return and how agents navigate the portal.
 
@@ -37,6 +37,7 @@ The file opens with the portal's name and description, both configured through [
 | API Workflows | Published, agent-visible workflows, each linking to `/api-workflows/{handle}.md` |
 | APIs | REST APIs, each linking to `/api/{apiHandle}.md` |
 | MCPs | MCP servers, each linking to `/mcp/{apiHandle}.md` |
+| Agents | Agents, each linking to `/agent/{agentHandle}.md`. Present only when the portal serves agents |
 | GraphQL APIs | GraphQL APIs, each linking to `/api/{apiHandle}.md` |
 | Async / WebSocket APIs | WebSocket APIs, each linking to `/api/{apiHandle}.md` |
 | WebSub APIs | WebSub APIs, each linking to `/api/{apiHandle}.md` |
@@ -90,6 +91,38 @@ The specification format follows the API type, so each API serves exactly one ex
 
 For REST, WebSocket, and WebSub APIs, the portal substitutes the API's live production and sandbox URLs into the specification it serves, so an agent doesn't have to resolve placeholder server entries.
 
+### Agents
+
+When the portal serves [agents](agents/overview.md), each published agent that is visible to AI clients is listed in `llms.txt` and has its own Markdown document:
+
+| Endpoint | Description |
+|---|---|
+| `/api-portal/{orgName}/views/{viewName}/agents.md` | Every AI-visible agent in the view, as a single Markdown document |
+| `/api-portal/{orgName}/views/{viewName}/agent/{agentHandle}.md` | One agent in Markdown, with how to use it and an example call |
+
+### Agentic Resource Discovery (ARD) manifest
+
+Besides `llms.txt`, each organization publishes an [Agentic Resource Discovery](https://agenticresourcediscovery.org/spec/) (ARD) manifest: a standard, machine-readable catalog of its agents. An AI client that supports ARD reads this one file to find every agent the organization offers, without crawling the portal's pages.
+
+**Endpoint:**
+
+```text
+GET /api-portal/{orgName}/.well-known/ard.json
+```
+
+The manifest lists the organization's AI-visible agents from every view whose AI features are on, each agent once. Each entry tells the client where to read about the agent:
+
+| Agent | Entry points to |
+|---|---|
+| An A2A agent | Its Agent Card, so an A2A client can connect to it directly |
+| Any other agent | Its Markdown document |
+
+AI clients can find the manifest on their own: every page of the organization links to it, and so do `llms.txt` and `robots.txt`.
+
+!!! tip
+    Set `[api_portal.server] base_url` to the portal's public URL. The manifest's agent identifiers are built from it, so they stay the same whichever host a request uses.
+
+
 ### API workflows
 
 | Endpoint | Description |
@@ -118,7 +151,7 @@ The **Try with AI** button on an [API's overview page](discover-apis/browse-apis
 
 Three separate controls decide what agents see:
 
-- **Per-artifact agent visibility.** All published APIs, MCP servers, and workflows are agent-visible by default. Setting an artifact to hidden removes it from `llms.txt`, the catalogs, and every Markdown and specification endpoint, while leaving it visible to human users in the portal. For APIs, see [Make an API AI-Ready](../../cloud/develop-api-proxy/make-api-ai-ready.md). For workflows, see [Managing API Workflows](admin-settings/manage-api-workflows.md).
+- **Per-artifact agent visibility.** All published APIs, MCP servers, workflows, and agents are agent-visible by default. Setting an artifact to hidden removes it from `llms.txt`, the catalogs, and every Markdown and specification endpoint, while leaving it visible to human users in the portal. For APIs, see [Make an API AI-Ready](../../cloud/develop-api-proxy/make-api-ai-ready.md). For workflows, see [Managing API Workflows](admin-settings/manage-api-workflows.md). For agents, see [Manage agents](admin-settings/manage-agents.md#details); a hidden agent is also left out of the ARD manifest.
 - **Portal-wide AI discoverability.** Turning off **Portal is AI-discoverable** under [LLM Instructions](admin-settings/llm-instructions.md) makes every endpoint on this page return `404`, including `llms.txt` itself.
 - **Served artifact types.** A deployment that doesn't serve a given artifact type returns `404` for that type's catalog, Markdown, and specification endpoints. See [Artifact types](setting-up/artifact-types.md).
 
@@ -130,3 +163,4 @@ Three separate controls decide what agents see:
 - [Make an API AI-Ready](../../cloud/develop-api-proxy/make-api-ai-ready.md): publisher guidance on descriptions, specifications, and visibility settings
 - [MCP Servers](mcp-servers/overview.md): how MCP servers are published, discovered, and connected to
 - [MCP Registry API](mcp-registry.md): discover the same servers in the Model Context Protocol registry format
+- [Agents](agents/overview.md): how agents are published, discovered, and connected to
