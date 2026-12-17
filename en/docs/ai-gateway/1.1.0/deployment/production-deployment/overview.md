@@ -76,7 +76,7 @@ The chart creates Kubernetes `Service` objects for the Gateway Runtime and the c
 
 At a minimum, expose the Gateway Runtime service on port `8443` (HTTPS) for inbound LLM and MCP traffic.
 
-Expose the controller REST API service on port `9090` as well, if developers deploy artifacts directly to the gateway through the management API. Ensure that this management-plane interface is accessible only within the internal network.
+If developers deploy artifacts directly to the gateway through the management API, expose the controller REST API service on port `9090` as well. Ensure that this management-plane interface is accessible only within the internal network.
 
 !!! warning "Keep the admin ports internal"
     Leave `gateway.controller.service.expose.admin`, `gateway.gatewayRuntime.service.expose.routerAdmin`, and `gateway.gatewayRuntime.service.expose.policyEngineAdmin` off. The router admin port serves mutating endpoints such as `/quitquitquit` and `/runtime_modify`. Reach these ports with `kubectl port-forward` when you need them.
