@@ -104,7 +104,7 @@ Use the switch in the **Status** column. An inactive plan can't be attached to m
 
 ## Deprecate a plan
 
-Plans aren't deleted. You deprecate a plan you no longer want to offer, and its current subscribers keep it.
+The console doesn't delete plans. You deprecate a plan you no longer want to offer, and its current subscribers keep it. Through the REST API, `POST /subscription-plans/deprecate` with `{"id": "<plan id>"}` deprecates a plan, and `DELETE /subscription-plans/{subscriptionPlanId}` deletes one only while nothing uses it: no API attaches it, no API Portal draft or publication offers it, and it has no subscriptions (otherwise `409 SUBSCRIPTION_PLAN_IN_USE`).
 
 1. Select the plan's **Deprecate** action. When APIs have the plan attached, the dialog says how many, for example **It is attached to 3 APIs, which can no longer publish it.**
 2. Type the plan name to confirm, and then select **Deprecate**.

@@ -89,7 +89,7 @@ Once an API Portal offers a plan, or a subscriber is on it, parts of the plan ca
 
 Attaching a plan to an API locks nothing. A current plan's description and status can always change; a deprecated plan can't change at all. Pricing never changes. To change what a plan allows, create a new plan, attach it, and move subscribers to it. For the full rules, see [Edit a plan](create-subscription-plans.md#edit-a-plan).
 
-Plans aren't deleted: a plan you no longer offer is deprecated, and its subscribers keep it. See [Deprecate a plan](create-subscription-plans.md#deprecate-a-plan).
+A plan you no longer offer is deprecated, and its subscribers keep it. Only a plan nothing uses can be deleted, through the REST API. See [Deprecate a plan](create-subscription-plans.md#deprecate-a-plan).
 
 ## How plans reach the gateway
 

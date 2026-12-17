@@ -41,7 +41,7 @@ The page lists the organization's active plans in a table:
 | **Conditions** | One chip per limit, for example **Requests** `100 / min`. Hover over **+N** for the rest. A plan with no conditions shows **Unlimited**. |
 | **Pricing** | Free, or the plan's price. |
 
-Deprecated and inactive plans aren't offered for attaching. Plans deleted before plans were deprecated instead are not shown.
+Deprecated and inactive plans aren't offered for attaching. A deleted plan is no longer shown.
 
 If no active plans exist, the page shows **No subscription plans**, with a pointer to **Manage** > **Subscription Plans**.
 

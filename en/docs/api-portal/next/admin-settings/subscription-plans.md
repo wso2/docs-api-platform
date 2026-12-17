@@ -88,14 +88,14 @@ Click a plan's name or the pencil icon to edit it, and then click **Save changes
 
 Once a plan has subscriptions, only its description can change, so its subscribers keep the name and conditions they subscribed to. The plan's other fields are read-only, and a request that changes them gets `409` with the code `PLAN_SUBSCRIBED`. To offer different limits, create a new plan and move subscribers to it.
 
-Plans aren't deleted. Click a plan's **Deprecate** icon, and then **Deprecate plan**, to stop offering it. A deprecated plan:
+The settings page doesn't delete plans. Click a plan's **Deprecate** icon, and then **Deprecate plan**, to stop offering it (the REST API's `POST /subscription-plans/deprecate`). A plan nothing uses, that no API offers and with no subscriptions, can be deleted through the REST API (`DELETE /subscription-plans/{planId}`); see [Subscription Plans](../rest-api/subscription-plans.md). A deprecated plan:
 
 - keeps working for its current subscribers, who can still use and regenerate their keys;
 - is marked **Deprecated** in place of its edit and deprecate icons, is listed after the current plans, and can't be edited;
 - isn't shown on API pages, and can't be subscribed to, chosen in a plan change or checked out;
 - stays on the APIs that already offer it, but can't be added to another API.
 
-Deprecating can't be undone. When the portal is connected to the API Control Plane, it reports the deprecation there, and the control plane deprecates its copy of the plan too.
+Deprecating can't be undone. When the portal is connected to the API Control Plane, it reports the deprecation there (`subscription_plan.deprecated`), and the control plane deprecates its copy of the plan too. A plan deleted through the REST API is reported as `subscription_plan.deleted`, and the control plane deletes its copy.
 
 ## Attach plans to an API
 
