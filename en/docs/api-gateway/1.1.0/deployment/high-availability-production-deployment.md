@@ -116,7 +116,7 @@ At a minimum, expose the Gateway Runtime service on port `8443` (HTTPS) to route
 
 If you are using the [bottom-up deployment](./deploying-apis/bottom-up-api-deployment.md) approach or standalone mode, also expose the Controller REST API service (port `9090`). This lets developers deploy APIs directly to the gateway.
 
-This is a management-plane interface. Expose it on a separate ingress reachable only from your internal developer network. Restrict access with network-level controls that suit your environment, such as source address restrictions, a private load balancer, or other equivalent mechanisms. See [Management port exposure](./production-deployment/security-hardening.md#management-port-exposure).
+Ensure that this management-plane interface is accessible only within the internal network. See [Management port exposure](./production-deployment/security-hardening.md#management-port-exposure).
 
 ## Before You Begin
 
