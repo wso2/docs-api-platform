@@ -26,7 +26,7 @@ You can enable one (or both) of the following:
 - **Basic Auth (local users)**: Define usernames/passwords and assign local roles.
 - **IDP/JWT (external users)**: Validate incoming JWTs using `jwks_url` optionally `issuer`.
 
-**No Authentication (open access)**: If BOTH `basic.enabled` and `idp.enabled` are set to `false`, all requests to the gateway controller are allowed without authentication.
+Restrict the controller's management ports to your internal network as described in [Ingress configuration](./production-deployment/index.md#ingress-configuration).
 
 ### Authorization (Are you allowed?)
 Gateway Controller routes are protected using **local roles** (for example `admin`, `developer`, `consumer`).
