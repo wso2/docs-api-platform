@@ -8,13 +8,13 @@ tags:
   - api-management
   - devops
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-06-11
+last_updated: 2026-12-16
 content_type: "how-to"
 ---
 
 # Security Hardening
 
-This page covers the three security areas that must be configured before a production deployment: encryption keys for data at rest, TLS for data in transit, and authentication for access control.
+This page covers four security areas to configure before a production deployment. These are encryption keys for data at rest, TLS for data in transit, network isolation for management interfaces, and authentication for access control.
 
 ## Encryption Keys
 
@@ -171,6 +171,18 @@ gateway:
       enabled: true
       configMapName: gateway-upstream-certs
 ```
+
+---
+
+## Management port exposure
+
+The gateway controller exposes the management REST API on port `9090`, the admin API on `9092`, and metrics on `9091`. It also exposes xDS interfaces on ports `18000` and `18001`, which are used to distribute configuration to the gateway runtime.
+
+The gateway runtime exposes the Envoy admin interface on port `9901`, the policy engine admin API on `9002`, and policy engine metrics on `9003`.
+
+These interfaces are intended for gateway administration, monitoring, and internal communication and should not be exposed to external or untrusted networks. Restrict access to management interfaces to trusted administrative networks and access to xDS interfaces to the gateway runtime. Only the data plane ports (`8080`, `8443`, and `8081`) should be exposed to external networks as required.
+
+In addition to network-level access restrictions, configure authentication for the controller REST API as described in the following section.
 
 ---
 
