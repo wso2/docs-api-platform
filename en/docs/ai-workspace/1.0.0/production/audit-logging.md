@@ -1,6 +1,6 @@
 ---
 title: "Configure audit logging"
-description: "Record who changed what in AI Workspace, and send audit records to your log pipeline."
+description: "Record who changed what in AI & Agent Control Plane, and send audit records to your log pipeline."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/audit-logging/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/audit-logging.md
 tags:
@@ -9,7 +9,7 @@ tags:
   - observability
   - audit
   - security
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-11-09
 content_type: "how-to"
 ---
@@ -17,7 +17,7 @@ content_type: "how-to"
 {% raw %}
 # Configure audit logging
 
-Audit logging records the changes people make in AI Workspace. Each record shows who made the change, what changed, and when. The Platform API stores every record in its database and can also send it to your log pipeline.
+Audit logging records the changes people make in AI & Agent Control Plane. Each record shows who made the change, what changed, and when. The Platform API stores every record in its database and can also send it to your log pipeline.
 
 !!! info "Availability"
     Audit logging is available from **update level 1.0.0.7** onwards.
@@ -54,7 +54,7 @@ platform-api:
 
 Apply it with the same `helm upgrade --install` command you used to install the chart, as in [Deploy on Kubernetes](deploy-on-kubernetes.md#step-7-start-the-deployment).
 
-From now on, each change made in AI Workspace adds a record to the `audit` table in the Platform API database. Each record also appears as a JSON line in the Platform API log.
+From now on, each change made in AI & Agent Control Plane adds a record to the `audit` table in the Platform API database. Each record also appears as a JSON line in the Platform API log.
 
 ## Configuration
 
@@ -246,7 +246,7 @@ For the `file` output, the chart mounts a volume at `/var/log/wso2`. Each pod ha
 
 ## Related
 
-- [Operate the deployment](operate.md): structured logs, health signals, and alerts for AI Workspace
+- [Operate the deployment](operate.md): structured logs, health signals, and alerts for AI & Agent Control Plane
 - [Configuration and environment interpolation](../setting-up/configuration.md): how `{{ env }}` and `{{ file }}` tokens resolve
 - [Provision secrets and keys](secrets-and-keys.md): how to create and store credentials
 

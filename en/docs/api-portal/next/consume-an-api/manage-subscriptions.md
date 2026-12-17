@@ -1,5 +1,5 @@
 ---
-title: "Manage subscriptions in the API Portal & MCP Hub"
+title: "Manage subscriptions in the API Portal & AI Hub"
 description: "Subscribe to an API under a plan, use the subscription token it issues, and switch, suspend, or cancel the subscription later."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/consume-an-api/manage-subscriptions/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/consume-an-api/manage-subscriptions.md
@@ -7,7 +7,7 @@ tags:
   - cloud
   - api-portal
   - subscriptions
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-16
 content_type: "how-to"
 ---
@@ -20,7 +20,7 @@ Subscriptions belong to you, not to an application. You don't need to create an 
 
 ## Subscribe to an API
 
-1. Sign in to the API Portal & MCP Hub.
+1. Sign in to the API Portal & AI Hub.
 2. Click **APIs** (or **MCP Servers**) in the sidebar.
 3. Click **Subscribe** on the API's card, or open the API and click **Subscribe** in its header.
 4. In **Choose a plan**, select the plan you want, and then click **Subscribe**.

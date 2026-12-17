@@ -8,7 +8,7 @@ tags:
   - routing
   - llm
   - header-routing
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-20
 content_type: "reference"
 ---
@@ -40,7 +40,7 @@ The header router publishes provider-selection metadata but does not by itself o
 
 ## Policy reference
 
-This policy is documented in the [Policy Hub](https://wso2.com/api-platform/policy-hub), the versioned reference for every API Platform policy. See [LLM Header Router](https://wso2.com/api-platform/policy-hub/policies/llm-header-router) for its complete configuration.
+This policy is documented in the [Policy Hub](https://wso2.com/api-platform/policy-hub), the versioned reference for every API Management policy. See [LLM Header Router](https://wso2.com/api-platform/policy-hub/policies/llm-header-router) for its complete configuration.
 
 ## Related topics
 

@@ -1,13 +1,13 @@
 ---
 title: "Security Hardening"
-description: "Configure the necessary security areas before deploying API Platform Gateway to production."
+description: "Configure the necessary security areas before deploying API Gateway to production."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/deployment/production-deployment/security-hardening/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/deployment/production-deployment/security-hardening.md
 tags:
   - security
   - api-management
   - devops
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-20
 content_type: "how-to"
 ---

@@ -8,7 +8,7 @@ tags:
   - production
   - ai-gateway
   - networking
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---
@@ -26,7 +26,7 @@ The registration procedure is the same in production as anywhere else, and [Set 
 
 ## How a gateway reaches the control plane
 
-The gateway connects to the Platform API directly. It doesn't go through AI Workspace, and AI Workspace doesn't call the gateway.
+The gateway connects to the Platform API directly. It doesn't go through AI & Agent Control Plane, and AI & Agent Control Plane doesn't call the gateway.
 
 That connection direction explains most of the problems you meet here:
 
@@ -44,7 +44,7 @@ A timeout usually indicates a firewall or routing problem. A certificate error u
 
 ## Step 1: Set the address the workspace shows
 
-AI Workspace fills the setup commands in the **Get Started** section from one configuration key. The key is display-only: nothing in AI Workspace connects to it. A wrong value leaves the workspace working normally and leaves every gateway unable to register.
+AI & Agent Control Plane fills the setup commands in the **Get Started** section from one configuration key. The key is display-only: nothing in AI & Agent Control Plane connects to it. A wrong value leaves the workspace working normally and leaves every gateway unable to register.
 
 For the configuration on each platform, see [Deploy on VMs](deploy-on-vms.md#expose-step-2-expose-the-control-plane-for-gateways), [Deploy on Kubernetes](deploy-on-kubernetes.md#expose-step-2-expose-the-control-plane-for-gateways), and [Deploy on OpenShift](openshift.md#routes).
 
@@ -52,7 +52,7 @@ Write it as a bare `host:port` with no scheme and no path. See [Expose the contr
 
 ## Step 2: Create the gateway and capture its token
 
-Create the gateway in AI Workspace under **AI Gateways**, then copy its registration token.
+Create the gateway in AI & Agent Control Plane under **AI Gateways**, then copy its registration token.
 
 !!! danger "The token is shown once and is single-use"
     Store it in your secret manager the moment you see it. If you lose it, or need to reinstall the gateway, click **Reconfigure** to issue a new one. Reconfiguring revokes the previous token and disconnects the running gateway, so plan it as a change with downtime for that gateway.
@@ -108,5 +108,5 @@ If it stays inactive, work through this in order:
 ## Related
 
 - [Set up an AI Gateway](../ai-gateways/setting-up.md): the full registration procedure and every install method
-- [Expose AI Workspace](expose-the-workspace.md): the route that makes the control plane reachable
-- [Change the ports AI Workspace uses](../setting-up/ports.md#two-keys-that-arent-interchangeable): why the two control plane keys aren't interchangeable
+- [Expose AI & Agent Control Plane](expose-the-workspace.md): the route that makes the control plane reachable
+- [Change the ports AI & Agent Control Plane uses](../setting-up/ports.md#two-keys-that-arent-interchangeable): why the two control plane keys aren't interchangeable

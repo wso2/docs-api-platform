@@ -1,6 +1,6 @@
 ---
 title: "Verify & Upgrade"
-description: "Confirm a production API Portal & MCP Hub deployment is serving, shares sessions, and dispatches each event once, and what to check when you upgrade."
+description: "Confirm a production API Portal & AI Hub deployment is serving, shares sessions, and dispatches each event once, and what to check when you upgrade."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/deployment/deploy-and-verify/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/deployment/deploy-and-verify.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - api-portal
   - deployment
   - kubernetes
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---

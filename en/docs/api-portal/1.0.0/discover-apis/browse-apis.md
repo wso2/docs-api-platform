@@ -1,20 +1,20 @@
 ---
-title: "Browse APIs in the API Portal & MCP Hub"
-description: "Browse and search published APIs in the API Portal & MCP Hub by name, version, type, description, tags, or documentation content."
+title: "Browse APIs in the API Portal & AI Hub"
+description: "Browse and search published APIs in the API Portal & AI Hub by name, version, type, description, tags, or documentation content."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/discover-apis/browse-apis/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/discover-apis/browse-apis.md
 tags:
   - cloud
   - api-portal
   - discover-apis
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-31
 content_type: "how-to"
 ---
 
 # Browse APIs
 
-The API listing page is where you browse everything published to the API Portal & MCP Hub and narrow it down to the API you need.
+The API listing page is where you browse everything published to the API Portal & AI Hub and narrow it down to the API you need.
 
 ## Browse the API listing
 

@@ -1,6 +1,6 @@
 ---
 title: "Serve multiple organizations from one API Portal"
-description: "Run one API Portal & MCP Hub for every organization in your identity provider, with organizations provisioned from the token on first sign-in."
+description: "Run one API Portal & AI Hub for every organization in your identity provider, with organizations provisioned from the token on first sign-in."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/setting-up/authentication/multi-organization/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/setting-up/authentication/multi-organization.md
 tags:
@@ -8,16 +8,16 @@ tags:
   - authentication
   - multi-organization
   - oidc
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-13
 content_type: "how-to"
 ---
 
 # Serve multiple organizations from one API Portal
 
-By default, an API Portal & MCP Hub instance serves exactly one organization: the one named by `[api_portal.organization] handle`. *Multi-organization mode* lets one portal serve every organization in its database instead. Each user works in the organization their identity provider (IdP) says they belong to, and the portal creates an organization it hasn't seen before the first time one of its users signs in.
+By default, an API Portal & AI Hub instance serves exactly one organization: the one named by `[api_portal.organization] handle`. *Multi-organization mode* lets one portal serve every organization in its database instead. Each user works in the organization their identity provider (IdP) says they belong to, and the portal creates an organization it hasn't seen before the first time one of its users signs in.
 
-Use multi-organization mode when one IdP holds many organizations and you want a single portal deployment for all of them—for example, WSO2 Identity Server or Asgardeo with business-to-business (B2B) sub-organizations, or Keycloak with Organizations. This guide is for the administrator who deploys the portal.
+Use multi-organization mode when one IdP holds many organizations and you want a single portal deployment for all of them—for example, Choreo Identity Server or Asgardeo with business-to-business (B2B) sub-organizations, or Keycloak with Organizations. This guide is for the administrator who deploys the portal.
 
 !!! note "Identity provider mode only"
     Multi-organization mode needs `[api_portal.auth] mode = "idp"`. Local authentication has no per-user organization claim to route by, so it stays single-organization even with the setting on, and the portal logs a warning at startup.
@@ -44,7 +44,7 @@ org_handle   = "org_handle"   # optional: its URL handle, taken as is
 audience = "<portal-client-id>"
 ```
 
-`enabled` must be `true` or `false`. Any other value, such as `"yes"`, stops the portal from starting. For a worked example against WSO2 Identity Server, see [Set up WSO2 Identity Server for multiple organizations](wso2-is-as-idp.md).
+`enabled` must be `true` or `false`. Any other value, such as `"yes"`, stops the portal from starting. For a worked example against Choreo Identity Server, see [Set up Choreo Identity Server for multiple organizations](wso2-is-as-idp.md).
 
 ## Deployment requirements
 
@@ -113,7 +113,7 @@ Existing organizations keep working when provisioning is refused.
 Every login returns through the single `auth.idp.callback_url`. In multi-organization mode, the login flow works like this:
 
 - **The configured organization's login page sends no organization hint** to the IdP, so the IdP runs its own login and organization selection. A user whose organization the portal hasn't seen yet signs in from here, because their organization's own pages don't exist yet.
-- **Any other organization's login page** sends that organization's IdP reference ID as the `org` authorization parameter. Only an IdP that accepts `org=<id>` scopes the login by it. WSO2 Identity Server 7.x takes a handle there, not the `org_id` UUID, so with `org_id` keying its users choose their organization on the Identity Server login page instead. The organization check after login is the same either way.
+- **Any other organization's login page** sends that organization's IdP reference ID as the `org` authorization parameter. Only an IdP that accepts `org=<id>` scopes the login by it. Choreo Identity Server 7.x takes a handle there, not the `org_id` UUID, so with `org_id` keying its users choose their organization on the Identity Server login page instead. The organization check after login is the same either way.
 - **`?org=<id>` on a login URL** overrides the hint, which makes it a direct sign-in link for one organization: `/api-portal/default/views/default/login?org=<orgId>`.
 - **After login, the user lands in their own organization**: back on the page they came from if it belongs to that organization, otherwise on its default view.
 - **Silent sign-in** (`auth.idp.silent_sso`, on by default) sends the same hint as a login from the page being browsed. With an IdP that honors the hint, a visitor is signed in silently only on their own organization's pages. With one that ignores it, they're signed in to their own organization wherever they browse, and their session still reaches only their own organization's signed-in pages and data. Either way, a silent sign-in leaves the visitor on the page they were reading.
@@ -124,7 +124,7 @@ The portal reads roles and groups from the access token first, then from the ID 
 
 The portal verifies bearer tokens exactly as in single-organization mode: signed by the keys at `auth.idp.jwks_url` or the pinned `auth.idp.certificate`. When `auth.idp.issuer` is set, the token must be issued by it, and when `auth.idp.audience` is set, the token must be issued for one of its values. Setting both is recommended. The organization is then the one the token's organization claim names.
 
-A token issued under an organization's own issuer—for example, one obtained directly from a WSO2 Identity Server or Asgardeo organization's token endpoint, `.../o/<org-id>/oauth2/token`—is accepted only when you describe those issuers, as in [Accept tokens from per-organization issuers](#accept-tokens-from-per-organization-issuers). Browser sign-ins to every organization go through the configured issuer, so they don't need it.
+A token issued under an organization's own issuer—for example, one obtained directly from a Choreo Identity Server or Asgardeo organization's token endpoint, `.../o/<org-id>/oauth2/token`—is accepted only when you describe those issuers, as in [Accept tokens from per-organization issuers](#accept-tokens-from-per-organization-issuers). Browser sign-ins to every organization go through the configured issuer, so they don't need it.
 
 ### Accept tokens from per-organization issuers
 
@@ -154,7 +154,7 @@ When a bearer token's `iss` matches `issuer_template`, the portal:
 
 A token whose `iss` is `auth.idp.issuer` is verified as before.
 
-Set `template_org_claim` when you key organizations on a different claim from the one in the issuer. WSO2 Identity Server puts the organization's `org_id` in the issuer, so keying organizations on `org_handle` or `org_name` needs `template_org_claim = "org_id"`.
+Set `template_org_claim` when you key organizations on a different claim from the one in the issuer. Choreo Identity Server puts the organization's `org_id` in the issuer, so keying organizations on `org_handle` or `org_name` needs `template_org_claim = "org_id"`.
 
 Keep these in mind:
 
@@ -176,8 +176,8 @@ Check each value against your IdP, because claim names and issuer formats vary b
 
 | Identity provider | `organization` | `org_name` | `org_handle` | Notes |
 |---|---|---|---|---|
-| WSO2 Identity Server 7.x | `org_id` | `org_name` | `org_handle` | Shared root application, with each portal organization an Identity Server organization. See [Set up WSO2 Identity Server for multiple organizations](wso2-is-as-idp.md) |
-| Asgardeo | `org_id` | `org_name` | Check your tokens | The same model as WSO2 Identity Server |
+| Choreo Identity Server 7.x | `org_id` | `org_name` | `org_handle` | Shared root application, with each portal organization an Identity Server organization. See [Set up Choreo Identity Server for multiple organizations](wso2-is-as-idp.md) |
+| Asgardeo | `org_id` | `org_name` | Check your tokens | The same model as Choreo Identity Server |
 | Keycloak (Organizations) | `organization` | — | — | The claim is a list or map of organization aliases, one per user. The portal's `org` login hint isn't a Keycloak parameter, so users pick their organization in Keycloak |
 | Auth0 (Organizations) | `org_id` | `org_name` | — | Auth0 prompts for the organization itself. The portal's `org` hint isn't Auth0's `organization` parameter |
 | Okta | Your custom organization claim | — | — | Add the claim to your authorization server's access and ID tokens |
@@ -203,6 +203,6 @@ These log lines explain why the portal refused an organization claim:
 ## Related topics
 
 - [Connect an identity provider to the API Portal](connect-an-identity-provider.md): the IdP configuration every deployment needs
-- [Set up WSO2 Identity Server for multiple organizations](wso2-is-as-idp.md): a worked example of this mode
+- [Set up Choreo Identity Server for multiple organizations](wso2-is-as-idp.md): a worked example of this mode
 - [Configurations](../../references/configurations.md#multi-organization): the `[api_portal.multi_organization]` table
 - [Organization settings](../../admin-settings/organization-settings.md): an organization's display name and IdP reference ID

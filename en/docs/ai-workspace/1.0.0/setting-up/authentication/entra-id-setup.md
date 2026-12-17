@@ -1,6 +1,6 @@
 ---
 title: "Set up Microsoft Entra ID as your identity provider"
-description: "Configure Microsoft Entra ID for a production AI Workspace deployment: application registration, app roles, and the config.toml settings both services read."
+description: "Configure Microsoft Entra ID for a production AI & Agent Control Plane deployment: application registration, app roles, and the config.toml settings both services read."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/setting-up/authentication/entra-id-setup/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/setting-up/authentication/entra-id-setup.md
 tags:
@@ -9,16 +9,16 @@ tags:
   - authentication
   - oidc
   - entra-id
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-03
 content_type: "how-to"
 ---
 
 # Set up Microsoft Entra ID as your identity provider
 
-This guide walks you through registering a Microsoft Entra ID application and configuring AI Workspace and the Platform API to authenticate against it.
+This guide walks you through registering a Microsoft Entra ID application and configuring AI & Agent Control Plane and the Platform API to authenticate against it.
 
-For background on identity provider (IdP) authentication, see [Authentication in AI Workspace](overview.md). For the configuration common to all identity providers, see [Connect an identity provider to AI Workspace](connect-an-identity-provider.md).
+For background on identity provider (IdP) authentication, see [Authentication in AI & Agent Control Plane](overview.md). For the configuration common to all identity providers, see [Connect an identity provider to AI & Agent Control Plane](connect-an-identity-provider.md).
 
 ## Prerequisites
 
@@ -26,7 +26,7 @@ Before you begin, make sure you have:
 
 - A Microsoft Entra ID tenant.
 - Permission to register applications and grant admin consent.
-- AI Workspace and the Platform API accessible over HTTPS.
+- AI & Agent Control Plane and the Platform API accessible over HTTPS.
 - Access to the `configs/config.toml` file both services read.
 
 This guide uses the following placeholders:
@@ -35,7 +35,7 @@ This guide uses the following placeholders:
 |-------------|-------------|
 | `<TENANT_ID>` | The **Directory (tenant) ID** from the application's **Overview** page |
 | `<CLIENT_ID>` | The **Application (client) ID** from the application's **Overview** page |
-| `<AIW_HOST>` | The AI Workspace host as the browser reaches it, including the port when it isn't `443`—for example, `localhost:9643` |
+| `<AIW_HOST>` | The AI & Agent Control Plane host as the browser reaches it, including the port when it isn't `443`—for example, `localhost:9643` |
 
 ## Configure Microsoft Entra ID
 
@@ -108,7 +108,7 @@ On the **API permissions** page, select **Grant admin consent** and confirm the 
     !!! warning
         Copy the **Value**, not the **Secret ID**. Entra ID shows the secret value only when the secret is created.
 
-Store the secret securely. You configure it in AI Workspace in [Step 10](#step-10-configure-oidc-authentication).
+Store the secret securely. You configure it in AI & Agent Control Plane in [Step 10](#step-10-configure-oidc-authentication).
 
 ### Step 4: Configure version 2.0 access tokens
 
@@ -185,7 +185,7 @@ These values go into the Platform API configuration in the next step.
 
 ### Step 9: Configure Platform API authentication
 
-AI Workspace and the Platform API read the same `configs/config.toml` file. Update the `[platform_api.auth]` tables:
+AI & Agent Control Plane and the Platform API read the same `configs/config.toml` file. Update the `[platform_api.auth]` tables:
 
 ```toml
 # Delegate authentication to the external identity provider.
@@ -218,7 +218,7 @@ roles        = "roles"
 
 All three organization keys map to `tid`, the directory (tenant) ID. `tid` is the only tenant-level identifier a version 2.0 access token carries by default, so every user in the tenant resolves to the same organization. For a readable organization name or slug, add a custom claim that carries the same value for every user in the tenant, then map `org_name` and `org_handle` to it.
 
-## Configure AI Workspace
+## Configure AI & Agent Control Plane
 
 ### Step 10: Configure OIDC authentication
 
@@ -285,7 +285,7 @@ For more information, see [Sensitive values in `config.toml`](../configuration.m
 
 ### Step 11: Restart the services
 
-Restart AI Workspace and the Platform API so they load the updated configuration. For Docker Compose:
+Restart AI & Agent Control Plane and the Platform API so they load the updated configuration. For Docker Compose:
 
 ```bash
 docker compose up --force-recreate

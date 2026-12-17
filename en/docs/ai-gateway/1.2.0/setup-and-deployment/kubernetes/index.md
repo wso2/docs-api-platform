@@ -1,37 +1,37 @@
 ---
 title: "AI Gateway Kubernetes Deployment Modes"
-description: "Choose between standalone and operator-managed Kubernetes deployment modes for API Platform AI Gateway."
+description: "Choose between standalone and operator-managed Kubernetes deployment modes for AI Gateway."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/kubernetes/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/kubernetes.md
 tags:
   - ai-gateway
   - kubernetes
   - deployment
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-21
 content_type: "overview"
 ---
 
 # API Platform Kubernetes Gateway (V2.0.0)
 
-API Platform Gateway is the latest evolution of the WSO2 Kubernetes gateway(APK) experience.  
-If you are coming from WSO2 Kubernetes Gateway `1.3.0`, treat this as the successor track with a broader API Platform integration model and improved Kubernetes-native workflows.
+API Gateway is the latest evolution of the Choreo Kubernetes gateway(APK) experience.  
+If you are coming from Choreo Kubernetes Gateway `1.3.0`, treat this as the successor track with a broader API Management integration model and improved Kubernetes-native workflows.
 
-- Previous generation (reference): [WSO2 APK 1.3.0 docs](https://apk.docs.wso2.com/en/latest/)
+- Previous generation (reference): [Choreo APK 1.3.0 docs](https://apk.docs.wso2.com/en/latest/)
 - Current generation: API Platform Kubernetes Gateway V2.0.0 (this documentation set)
 
 ## What Is New in V2.0.0
 
-- Unified API Platform gateway model for both standalone and operator-driven deployments.
+- Unified API Gateway model for both standalone and operator-driven deployments.
 - Native support for Kubernetes Operator workflows and GitOps-style resource management.
 - Flexible API exposure model:
-  - API Platform CRDs (`APIGateway`, `RestApi`, and related CRDs)
+  - API Management CRDs (`APIGateway`, `RestApi`, and related CRDs)
   - Kubernetes Gateway API (`GatewayClass`, `Gateway`, `HTTPRoute`, optional `APIPolicy`)
 - Improved extensibility for policies and secret/config-based parameter references.
 
 ## Benefits of API Platform Kubernetes Gateway V2.0.0
 
-### Unified API Platform Model
+### Unified API Management Model
 
 - Single gateway model covering both standalone and operator-driven deployments, removing the fragmentation from the APK 1.3.0 era.
 
@@ -41,7 +41,7 @@ If you are coming from WSO2 Kubernetes Gateway `1.3.0`, treat this as the succes
 
 ### Flexible API Exposure Model
 
-- Supports both WSO2-native CRDs and the standard Kubernetes Gateway API, avoiding vendor lock-in.
+- Supports both Choreo-native CRDs and the standard Kubernetes Gateway API, avoiding vendor lock-in.
 
 ### Extensible Policy Engine
 
@@ -81,7 +81,7 @@ Use this mode when you want operator-managed lifecycle, declarative resources, a
 
 - Installs the Gateway Operator via Helm.
 - Supports:
-  - API Platform CRD path (`APIGateway` + `RestApi`)
+  - API Management CRD path (`APIGateway` + `RestApi`)
   - Kubernetes Gateway API path (`Gateway` + `HTTPRoute`)
 - Guide: [`gateway-operator.md`](./gateway-operator.md)
 

@@ -1,13 +1,13 @@
 ---
 title: "Manage API keys"
-description: "Generate, rotate, revoke, and associate API keys for a subscribed API in the API Portal & MCP Hub."
+description: "Generate, rotate, revoke, and associate API keys for a subscribed API in the API Portal & AI Hub."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/consume-an-api/manage-api-keys/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/consume-an-api/manage-api-keys.md
 tags:
   - cloud
   - api-portal
   - api-keys
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-24
 content_type: "how-to"
 ---
@@ -22,7 +22,7 @@ The API must have API key authentication enabled—check the API's documentation
 
 ## Generate an API key
 
-1. Sign in to the API Portal & MCP Hub.
+1. Sign in to the API Portal & AI Hub.
 2. Click **APIs** from the sidebar and open the API you want to invoke.
 3. In the API's submenu, click **API Keys**.
 4. Click **Generate API key**.

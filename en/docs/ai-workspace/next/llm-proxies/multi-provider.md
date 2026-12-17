@@ -8,7 +8,7 @@ tags:
   - ai-workspace
   - llm-proxies
   - routing
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-01
 content_type: "how-to"
 ---
@@ -118,9 +118,9 @@ For the routing policy itself - which header it reads, how to map header values 
 
 Click **Add** in a provider's **Transformer policy** column to open the **Transformers** panel. It is pre-filtered to the **LLM Transformation** category with an empty search box, and lists both the transformers shipped with the product and any custom policies deployed on your gateway.
 
-![Transformers panel filtered to the LLM Transformation category, listing custom and WSO2 transformer policies with their versions](../../../assets/img/ai-workspace/proxy-creation/transformer-picker.png)
+![Transformers panel filtered to the LLM Transformation category, listing custom and Choreo Labs (formerly WSO2) transformer policies with their versions](../../../assets/img/ai-workspace/proxy-creation/transformer-picker.png)
 
-Each entry shows its source - **WSO2** for a catalogue policy, **Custom** for one built for your gateway - and its version. Clearing the category filter widens the list to every policy. Selecting a transformer opens its parameters for configuration.
+Each entry shows its source - Choreo Labs (formerly **WSO2**) for a catalogue policy, **Custom** for one built for your gateway - and its version. Clearing the category filter widens the list to every policy. Selecting a transformer opens its parameters for configuration.
 
 A transformer is recorded on the proxy only when it is attached. On a gateway at **2026.09.24** or later, a provider left showing **Required** still receives requests, but they arrive untranslated in the proxy's inbound format. Earlier gateways reach it only by accident.
 

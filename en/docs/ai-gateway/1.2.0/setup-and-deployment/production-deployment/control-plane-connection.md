@@ -1,6 +1,6 @@
 ---
-title: "Connect to AI Workspace"
-description: "Register a production AI Gateway with AI Workspace: the registration token as a Kubernetes Secret, the control plane address, TLS trust, and sync behavior."
+title: "Connect to AI & Agent Control Plane"
+description: "Register a production AI Gateway with AI & Agent Control Plane: the registration token as a Kubernetes Secret, the control plane address, TLS trust, and sync behavior."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/production-deployment/control-plane-connection/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/setup-and-deployment/production-deployment/control-plane-connection.md
 tags:
@@ -8,33 +8,33 @@ tags:
   - production
   - ai-workspace
   - control-plane
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-26
 content_type: "how-to"
 ---
 
-# Connect to AI Workspace
+# Connect to AI & Agent Control Plane
 
 !!! note
     This step is optional. The gateway routes large language model (LLM) and Model Context Protocol (MCP) traffic without a control plane. Connect it when you want to govern several gateways from one place.
 
-[AI Workspace](../../../../ai-workspace/1.0.0/overview.md) is the control plane for AI traffic across an organization. One console covers LLM providers, App LLM proxies, MCP proxies, policies such as guardrails and token-based rate limits, and the credentials behind them. A connected gateway keeps serving traffic on its own, and the control plane governs what runs on it.
+[AI & Agent Control Plane](../../../../ai-workspace/1.0.0/overview.md) is the control plane for AI traffic across an organization. One console covers LLM providers, App LLM proxies, MCP proxies, policies such as guardrails and token-based rate limits, and the credentials behind them. A connected gateway keeps serving traffic on its own, and the control plane governs what runs on it.
 
 The connection works in both directions, and you can use both at once:
 
-- **Top-down.** Configure an artifact in AI Workspace, attach policies, and deploy it to one or more gateways.
-- **Bottom-up.** Keep deploying through the management API. Artifacts created on the gateway sync up to AI Workspace automatically and appear there as copies the gateway owns. See [Manage gateway-deployed AI artifacts](../../../../ai-workspace/1.0.0/sync-gateway-created-artifacts.md).
+- **Top-down.** Configure an artifact in AI & Agent Control Plane, attach policies, and deploy it to one or more gateways.
+- **Bottom-up.** Keep deploying through the management API. Artifacts created on the gateway sync up to AI & Agent Control Plane automatically and appear there as copies the gateway owns. See [Manage gateway-deployed AI artifacts](../../../../ai-workspace/1.0.0/sync-gateway-created-artifacts.md).
 
-If AI Workspace becomes unreachable, the gateway carries on serving traffic and the sync catches up once the connection is restored.
+If AI & Agent Control Plane becomes unreachable, the gateway carries on serving traffic and the sync catches up once the connection is restored.
 
-This page covers a Helm installation. For what connecting adds and which connection path suits which runtime, see [Extend your gateway with AI Workspace](../../ai-workspace/extend-your-gateway-with-ai-workspace.md) and [Connect the gateway to AI Workspace](../../ai-workspace/connect-the-gateway.md).
+This page covers a Helm installation. For what connecting adds and which connection path suits which runtime, see [Extend your gateway with AI & Agent Control Plane](../../ai-workspace/extend-your-gateway-with-ai-workspace.md) and [Connect the gateway to AI & Agent Control Plane](../../ai-workspace/connect-the-gateway.md).
 
 ## Before you begin
 
-- A running AI Workspace deployment. For the control plane side of this connection — reachable addresses, WebSocket traversal, and certificate trust — see [Connect AI gateways in production](../../../../ai-workspace/1.0.0/production/connect-gateways.md).
-- A gateway registered in AI Workspace, which is what produces the registration token. Follow [Set up an AI Gateway](../../../../ai-workspace/1.0.0/ai-gateways/setting-up.md).
+- A running AI & Agent Control Plane deployment. For the control plane side of this connection — reachable addresses, WebSocket traversal, and certificate trust — see [Connect AI gateways in production](../../../../ai-workspace/1.0.0/production/connect-gateways.md).
+- A gateway registered in AI & Agent Control Plane, which is what produces the registration token. Follow [Set up an AI Gateway](../../../../ai-workspace/1.0.0/ai-gateways/setting-up.md).
 
-The gateway connects directly to the Platform API. It doesn't go through the AI Workspace user interface, and the workspace never calls the gateway.
+The gateway connects directly to the Platform API. It doesn't go through the AI & Agent Control Plane user interface, and the workspace never calls the gateway.
 
 Because the gateway opens the connection, three things have to hold on the gateway's side. Most connection problems trace back to one of them:
 
@@ -70,7 +70,7 @@ kubectl create secret generic gateway-cp-token \
 Reading the token from a file rather than `--from-literal` keeps it out of your shell history and out of the host's process list. `install -m 600` creates `token.txt` readable only by you. `shred -u` runs only if the Secret is created, so a failed attempt leaves the file in place for a retry.
 
 !!! note
-    The token is single-use. If you need to install or reconfigure the chart again, click **Reconfigure** on the gateway in AI Workspace to issue a replacement. Doing so revokes the previous token and disconnects the gateway until the replacement is applied.
+    The token is single-use. If you need to install or reconfigure the chart again, click **Reconfigure** on the gateway in AI & Agent Control Plane to issue a replacement. Doing so revokes the previous token and disconnects the gateway until the replacement is applied.
 
 ## Step 2: Configure the chart
 
@@ -100,12 +100,12 @@ gateway:
 Two fields decide whether the connection works at all:
 
 - **`controlPlane.host`** is used directly as the HTTPS and WebSocket authority, so include the port unless the control plane is served on 443. Give it as `host:port` with no scheme.
-- **`gateway_name`** must match the name of the gateway you registered in AI Workspace. A mismatch leaves the gateway running and unable to associate itself with its registration.
+- **`gateway_name`** must match the name of the gateway you registered in AI & Agent Control Plane. A mismatch leaves the gateway running and unable to associate itself with its registration.
 
 !!! warning
     Leave `insecure_skip_verify` at `false`. Setting it to `true` disables certificate verification on the channel that carries your artifacts and their credentials. If the control plane presents a certificate from a private CA, add that CA to the gateway's trust rather than skipping verification.
 
-The remaining fields control sync behavior. `deployment_sync_enabled: true` pushes artifacts created on the gateway up to AI Workspace, which is what makes the bottom-up flow work. `polling_interval` sets how often the gateway reconciles its full state with the control plane, independently of the event stream.
+The remaining fields control sync behavior. `deployment_sync_enabled: true` pushes artifacts created on the gateway up to AI & Agent Control Plane, which is what makes the bottom-up flow work. `polling_interval` sets how often the gateway reconciles its full state with the control plane, independently of the event stream.
 
 Apply the change:
 
@@ -119,7 +119,7 @@ helm upgrade ai-gateway oci://ghcr.io/wso2/api-platform/helm-charts/gateway \
 
 ## Step 3: Verify the connection
 
-In AI Workspace, open **AI Gateways** and find your gateway. Its status changes from **Not Active** to **Active** once the runtime connects.
+In AI & Agent Control Plane, open **AI Gateways** and find your gateway. Its status changes from **Not Active** to **Active** once the runtime connects.
 
 From the cluster, check the controller logs for the control plane connection:
 
@@ -129,12 +129,12 @@ kubectl logs -n ai-gateway deploy/ai-gateway-controller | grep -i controlplane
 
 Then confirm the sync in both directions:
 
-- Deploy an LLM proxy from AI Workspace to this gateway and call it through the gateway's external address.
-- Deploy a proxy through the management API, as in [Deploy and verify](./deploy-and-verify.md#verify-with-real-ai-traffic), and confirm it appears in AI Workspace.
+- Deploy an LLM proxy from AI & Agent Control Plane to this gateway and call it through the gateway's external address.
+- Deploy a proxy through the management API, as in [Deploy and verify](./deploy-and-verify.md#verify-with-real-ai-traffic), and confirm it appears in AI & Agent Control Plane.
 
 ## Connect several gateways
 
-One AI Workspace governs many gateways. Register each one separately, give each its own registration token and its own `gateway_name`, and keep `gateway_id` unique across the estate. A development gateway, a staging gateway, and a production gateway in different clusters can all report to the same control plane while serving their own traffic.
+One AI & Agent Control Plane governs many gateways. Register each one separately, give each its own registration token and its own `gateway_name`, and keep `gateway_id` unique across the estate. A development gateway, a staging gateway, and a production gateway in different clusters can all report to the same control plane while serving their own traffic.
 
 ---
 

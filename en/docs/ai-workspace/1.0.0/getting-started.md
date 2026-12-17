@@ -1,6 +1,6 @@
 ---
-title: "AI Workspace quick start guide"
-description: "Run AI Workspace locally with Docker Compose, connect an AI Gateway, configure an LLM provider, and run your first prompt through it."
+title: "AI & Agent Control Plane quick start guide"
+description: "Run AI & Agent Control Plane locally with Docker Compose, connect an AI Gateway, configure an LLM provider, and run your first prompt through it."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/getting-started/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/getting-started.md
 tags:
@@ -8,47 +8,47 @@ tags:
   - ai-workspace
   - quickstart
   - docker
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-31
 content_type: "quickstart"
 ---
 
-# AI Workspace quick start guide
+# AI & Agent Control Plane quick start guide
 
-AI Workspace lets you manage the AI Gateways and large language model (LLM) providers your applications call. It's the control plane that configures those gateways and providers, then deploys the configuration to the gateway.
+AI & Agent Control Plane lets you manage the AI Gateways and large language model (LLM) providers your applications call. It's the control plane that configures those gateways and providers, then deploys the configuration to the gateway.
 
 ## Overview
 
 This guide walks you through:
 
-- [Part 1: Deploy AI Workspace](#part-1-deploy-ai-workspace)
+- [Part 1: Deploy AI & Agent Control Plane](#part-1-deploy-ai-workspace)
 - [Part 2: Connect an AI Gateway](#part-2-connect-an-ai-gateway)
 - [Part 3: Configure an LLM provider](#part-3-configure-an-llm-provider)
 - [Part 4: Run your first prompt](#part-4-run-your-first-prompt)
 
-By the end, you'll have a local AI Workspace deployment managing an AI Gateway connected to an LLM provider. You'll send a real chat completion request through the resulting endpoint.
+By the end, you'll have a local AI & Agent Control Plane deployment managing an AI Gateway connected to an LLM provider. You'll send a real chat completion request through the resulting endpoint.
 
-It's written for platform engineers, developers, and anyone evaluating a self-hosted AI governance layer. No prior WSO2 API Platform experience is required. For optional background on the concepts this guide uses, see:
+It's written for platform engineers, developers, and anyone evaluating a self-hosted AI governance layer. No prior Choreo API Management experience is required. For optional background on the concepts this guide uses, see:
 
-- [AI Workspace and how it relates to the AI Gateway](overview.md)
+- [AI & Agent Control Plane and how it relates to the AI Gateway](overview.md)
 - [LLM providers](llm-providers/overview.md)
 
 ## Prerequisites
 
 - Install [Docker](https://docs.docker.com/get-docker/) with the Compose plugin, or another Compose-compatible container runtime such as Podman.
-- Free up ports 9643 and 9243 on your machine. If either one is taken, see [Change the ports AI Workspace uses](setting-up/ports.md).
+- Free up ports 9643 and 9243 on your machine. If either one is taken, see [Change the ports AI & Agent Control Plane uses](setting-up/ports.md).
 - Install `curl`, `unzip`, and `openssl`. On macOS and most Linux distributions, `openssl` is already installed.
 - An API key from an LLM provider. This guide uses Mistral AI as the worked example, but any of the seven built-in providers works. Sign up with your chosen provider and generate a key before [Part 3](#part-3-configure-an-llm-provider).
 
 This guide shows commands with `docker compose`. If you use Podman or another Compose-compatible runtime, run the equivalent Compose command instead, such as `podman compose up -d`.
 
-## Part 1: Deploy AI Workspace
+## Part 1: Deploy AI & Agent Control Plane { #part-1-deploy-ai-workspace }
 
-This part downloads AI Workspace, runs its setup script, starts the stack with Docker Compose, confirms you can sign in, and previews the first-run tour.
+This part downloads AI & Agent Control Plane, runs its setup script, starts the stack with Docker Compose, confirms you can sign in, and previews the first-run tour.
 
-### Step 1: Download AI Workspace
+### Step 1: Download AI & Agent Control Plane { #step-1-download-ai-workspace }
 
-Run this command in your terminal to download and unzip AI Workspace:
+Run this command in your terminal to download and unzip AI & Agent Control Plane:
 
 ```bash
 curl -sLO https://github.com/wso2/api-platform/releases/download/portals/ai-workspace/v1.0.0/wso2apip-ai-workspace-1.0.0.zip && \
@@ -98,7 +98,7 @@ Rerunning `./scripts/setup.sh` later is safe. See [Rerun the setup script](setti
     powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
     ```
 
-### Step 3: Start AI Workspace
+### Step 3: Start AI & Agent Control Plane
 
 ```bash
 docker compose up -d
@@ -120,7 +120,7 @@ This starts two containers: `platform-api` (the backend, on port 9243) and `ai-w
     Get-NetTCPConnection -State Listen -LocalPort 9643,9243 | Select-Object LocalAddress, LocalPort, OwningProcess
     ```
 
-    Stop the conflicting service, or remap the host-side `ports:` mapping in `docker-compose.yaml`. If you remap the Platform API's port, also make the matching `configs/config.toml` change so the gateway setup commands in [Part 2](#part-2-connect-an-ai-gateway) carry the new port: see [Change the ports AI Workspace uses](setting-up/ports.md). Use the new number wherever this guide shows `9243` or `9643`, such as the health checks in [Step 4](#step-4-verify-the-installation) and the sign-in URL in [Step 5](#step-5-sign-in-to-ai-workspace).
+    Stop the conflicting service, or remap the host-side `ports:` mapping in `docker-compose.yaml`. If you remap the Platform API's port, also make the matching `configs/config.toml` change so the gateway setup commands in [Part 2](#part-2-connect-an-ai-gateway) carry the new port: see [Change the ports AI & Agent Control Plane uses](setting-up/ports.md). Use the new number wherever this guide shows `9243` or `9643`, such as the health checks in [Step 4](#step-4-verify-the-installation) and the sign-in URL in [Step 5](#step-5-sign-in-to-ai-workspace).
 
 ### Step 4: Verify the installation
 
@@ -145,7 +145,7 @@ Sign in with the **Username** and **Password** fields, using the admin credentia
 
 ![AI Workspace file-based login window with Username and Password fields](../../assets/img/ai-gateway/standalone-ai-workspace/authentication/filebased-login.png)
 
-This file-based sign-in is intended for trying out AI Workspace, not for production or shared use. It supports a single organization with a static, manually managed user list. Before you share this instance with a team, connect an identity provider instead. See [Authentication in AI Workspace](setting-up/authentication/overview.md).
+This file-based sign-in is intended for trying out AI & Agent Control Plane, not for production or shared use. It supports a single organization with a static, manually managed user list. Before you share this instance with a team, connect an identity provider instead. See [Authentication in AI & Agent Control Plane](setting-up/authentication/overview.md).
 
 ### Step 6: Take the first-run tour
 
@@ -165,7 +165,7 @@ This guide doesn't follow the wizard directly. It walks through the same underly
 
 ## Part 2: Connect an AI Gateway
 
-An AI Gateway is the runtime that routes requests to LLM providers. You need at least one connected and active before you can send a real request. This part registers a gateway in AI Workspace, then installs and starts its runtime so it shows a status of **Active**.
+An AI Gateway is the runtime that routes requests to LLM providers. You need at least one connected and active before you can send a real request. This part registers a gateway in AI & Agent Control Plane, then installs and starts its runtime so it shows a status of **Active**.
 
 ### Step 7: Register the gateway
 
@@ -175,7 +175,7 @@ An AI Gateway is the runtime that routes requests to LLM providers. You need at 
     - **Gateway Version**: leave this at its default selection.
     - **Name**: a unique name, for example `local-test-gateway`.
     - **Description**: optional.
-    - **URL**: the address the gateway is reachable at once it's running, for example `https://localhost:8443`. AI Workspace uses this to build the Invoke URL you'll call from your own terminal in [Part 4](#part-4-run-your-first-prompt). Use an address your terminal can actually reach, not `host.docker.internal`. That hostname only resolves from inside a container, not from your host machine.
+    - **URL**: the address the gateway is reachable at once it's running, for example `https://localhost:8443`. AI & Agent Control Plane uses this to build the Invoke URL you'll call from your own terminal in [Part 4](#part-4-run-your-first-prompt). Use an address your terminal can actually reach, not `host.docker.internal`. That hostname only resolves from inside a container, not from your host machine.
 
 4. Click **Add Gateway**.
 
@@ -200,7 +200,7 @@ Its **Configure the gateway** command includes a single-use registration token. 
     unzip wso2apip-ai-gateway-1.2.0.zip
     ```
 
-2. **Set up the gateway.** This one-time script provisions the Advanced Encryption Standard (AES)-256 at-rest encryption key, the gateway's HTTPS listener certificate, the gateway-controller admin credentials, and `api-platform.env`. Like AI Workspace, the gateway fails closed if any of these is missing. The admin password is printed once. Copy it: it authenticates directly to the gateway controller, which this guide doesn't use again.
+2. **Set up the gateway.** This one-time script provisions the Advanced Encryption Standard (AES)-256 at-rest encryption key, the gateway's HTTPS listener certificate, the gateway-controller admin credentials, and `api-platform.env`. Like AI & Agent Control Plane, the gateway fails closed if any of these is missing. The admin password is printed once. Copy it: it authenticates directly to the gateway controller, which this guide doesn't use again.
 
     ```bash
     cd wso2apip-ai-gateway-1.2.0 && ./scripts/setup.sh
@@ -240,7 +240,7 @@ Give the gateway a few seconds to start and register itself. Back in AI Workspac
 
 ## Part 3: Configure an LLM provider
 
-An LLM provider connects AI Workspace to an AI service platform, such as OpenAI, Anthropic, or Mistral AI. This part creates a provider, allows a model, deploys the provider to your gateway, and generates an API key.
+An LLM provider connects AI & Agent Control Plane to an AI service platform, such as OpenAI, Anthropic, or Mistral AI. This part creates a provider, allows a model, deploys the provider to your gateway, and generates an API key.
 
 ### Step 9: Configure an LLM provider
 
@@ -261,7 +261,7 @@ This section configures Mistral AI as a worked example. The same steps apply to 
 
 4. Click **Add Provider**.
 
-AI Workspace encrypts the API key before storing it. The plaintext value is never saved. See [Secrets management](secrets-management.md) for how that works. AI Workspace also imports the provider's OpenAPI specification automatically. It shows a progress tracker with three remaining steps: **Add Guardrails**, **Deploy to Gateway**, and **Consume LLM Provider**. For other providers, including the Azure OpenAI, Azure AI Foundry, and AWS Bedrock fields, see [Configure an LLM provider](llm-providers/configure-provider.md).
+AI & Agent Control Plane encrypts the API key before storing it. The plaintext value is never saved. See [Secrets management](secrets-management.md) for how that works. AI & Agent Control Plane also imports the provider's OpenAPI specification automatically. It shows a progress tracker with three remaining steps: **Add Guardrails**, **Deploy to Gateway**, and **Consume LLM Provider**. For other providers, including the Azure OpenAI, Azure AI Foundry, and AWS Bedrock fields, see [Configure an LLM provider](llm-providers/configure-provider.md).
 
 ### Step 10: Add a model
 
@@ -339,20 +339,20 @@ A successful response returns `200 OK` with a chat completion:
 
 Your response's `id`, `created` timestamp, and `content` differ. That's expected. What matters is a `200` status and a `choices` array with a real model reply.
 
-At this point, you have a local AI Workspace deployment managing an AI Gateway connected to Mistral AI. You just sent a real chat completion through that gateway with a key you generated yourself. AI Workspace, the AI Gateway, and the upstream provider all worked together to complete that request.
+At this point, you have a local AI & Agent Control Plane deployment managing an AI Gateway connected to Mistral AI. You just sent a real chat completion through that gateway with a key you generated yourself. AI & Agent Control Plane, the AI Gateway, and the upstream provider all worked together to complete that request.
 
 ## Verify everything works end to end
 
 To confirm every piece is in place:
 
-- [ ] Both AI Workspace containers (`platform-api` and `ai-workspace`) report healthy.
+- [ ] Both AI & Agent Control Plane containers (`platform-api` and `ai-workspace`) report healthy.
 - [ ] You can sign in to the AI Workspace UI with the admin credentials `setup.sh` generated.
 - [ ] An AI Gateway is registered and shows a status of **Active**.
 - [ ] An LLM provider is configured with at least one model on its **Models** tab.
 - [ ] The provider is deployed to your gateway, with a deployment status of **Active**.
 - [ ] A generated API key successfully authenticates a real chat completion request through the gateway.
 
-## Stopping AI Workspace
+## Stopping AI & Agent Control Plane
 
 When you're done, you have two options, from the directory you extracted in [Step 1](#step-1-download-ai-workspace):
 
@@ -382,10 +382,10 @@ The AI Gateway you connected in [Part 2](#part-2-connect-an-ai-gateway) is a sep
 - [Invoke providers and proxies via SDKs](using-sdks.md): call your deployed endpoint from the OpenAI, Anthropic, Gemini, Mistral, Azure OpenAI (including Azure AI Foundry), or LangChain software development kits (SDKs)
 - [MCP Proxies overview](mcp-proxies/overview.md): govern access to a Model Context Protocol (MCP) server through the same gateway
 - [GenAI applications](genai-applications.md): group API keys under a named application for usage visibility and governance
-- [Change the ports AI Workspace uses](setting-up/ports.md): remap the default `9643` and `9243` ports
+- [Change the ports AI & Agent Control Plane uses](setting-up/ports.md): remap the default `9643` and `9243` ports
 - [Connect a database to the Platform API](setting-up/database.md): move off the default SQLite store to PostgreSQL or SQL Server for production
-- [Authentication in AI Workspace](setting-up/authentication/overview.md): connect an identity provider before sharing this instance with a team
+- [Authentication in AI & Agent Control Plane](setting-up/authentication/overview.md): connect an identity provider before sharing this instance with a team
 - [Configure inbound authentication](configure-inbound-auth.md): change the header name your applications use to call a provider or proxy
-- [AI Workspace CI/CD overview](ci-cd/overview.md): manage providers and proxies as version-controlled files with the `ap` command-line interface (CLI)
+- [AI & Agent Control Plane CI/CD overview](ci-cd/overview.md): manage providers and proxies as version-controlled files with the `ap` command-line interface (CLI)
 - [Production deployment overview](production/overview.md): take this deployment to a virtual machine or Kubernetes, with high availability and hardening
-- [Troubleshoot AI Workspace](troubleshooting.md): fixes for the most common setup problems
+- [Troubleshoot AI & Agent Control Plane](troubleshooting.md): fixes for the most common setup problems

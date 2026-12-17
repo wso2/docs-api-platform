@@ -1,22 +1,22 @@
 ---
 title: "Write a Custom Gateway Policy"
-description: "Write a custom API Platform Gateway policy with the Go SDK: request and response hooks, and fault hooks that run when a request fails."
+description: "Write a custom API Gateway policy with the Go SDK: request and response hooks, and fault hooks that run when a request fails."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/policies/custom-policies/writing-a-custom-policy/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/policies/custom-policies/writing-a-custom-policy.md
 tags:
   - api-gateway
   - policies
   - custom-policies
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-05
 content_type: "how-to"
 ---
 
 # Writing a Custom Policy
 
-This guide shows how to write a custom policy in API Platform Gateway.
+This guide shows how to write a custom policy in API Gateway.
 
-For full API details, see the [API Platform Gateway's Custom Policy SDK Documentation](https://pkg.go.dev/github.com/wso2/api-platform/sdk/core/policy/v1alpha2).
+For full API details, see the [API Gateway's Custom Policy SDK Documentation](https://pkg.go.dev/github.com/wso2/api-platform/sdk/core/policy/v1alpha2).
 
 ## How It Works
 
@@ -516,7 +516,7 @@ return policy.ImmediateResponse{
 | Field | Description |
 |---|---|
 | `IsFault` | Marks the response as a failure. A response with a status of `400` or above is a failure even without it. Set it for a failure that uses a lower status. |
-| `Fault.Code` | A six-digit code. Use a code in the `965000`–`969999` range for your own policies; WSO2 never allocates codes in that range. |
+| `Fault.Code` | A six-digit code. Use a code in the `965000`–`969999` range for your own policies; Choreo never allocates codes in that range. |
 | `Fault.Type` | The failure class, from the `policy.FaultType*` constants, for example `policy.FaultTypeAuthentication`, `policy.FaultTypeValidation`, or `policy.FaultTypeGuardrail`. |
 | `Fault.Direction` | `policy.DirectionRequest` or `policy.DirectionResponse`: which side of the exchange was rejected. |
 | `Fault.Message` | A client-safe summary. |

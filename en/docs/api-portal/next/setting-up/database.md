@@ -1,6 +1,6 @@
 ---
 title: "Set up the database"
-description: "Configure the API Portal & MCP Hub to run on SQLite, PostgreSQL, or Microsoft SQL Server: connection settings, schema, and Transport Layer Security (TLS)."
+description: "Configure the API Portal & AI Hub to run on SQLite, PostgreSQL, or Microsoft SQL Server: connection settings, schema, and Transport Layer Security (TLS)."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/setting-up/database/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/setting-up/database.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - api-portal
   - database
   - setting-up
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-03
 content_type: "how-to"
 ---
@@ -17,7 +17,7 @@ content_type: "how-to"
 
 # Set up the database
 
-The API Portal & MCP Hub stores its organization, catalog, application, subscription, and key data in a relational database. You can run it on any of three drivers:
+The API Portal & AI Hub stores its organization, catalog, application, subscription, and key data in a relational database. You can run it on any of three drivers:
 
 | Driver | `driver` value | Best for |
 |---|---|---|

@@ -1,6 +1,6 @@
 ---
 title: "Outbound HTTP Client and Proxy Configuration"
-description: "Configure connection pooling, timeouts, TLS, and forward-proxy settings for the Platform API's and AI Workspace's outbound HTTP clients."
+description: "Configure connection pooling, timeouts, TLS, and forward-proxy settings for the Platform API's and AI & Agent Control Plane's outbound HTTP clients."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/production/outbound-http-client-and-proxy/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/production/outbound-http-client-and-proxy.md
 tags:
@@ -8,19 +8,19 @@ tags:
   - production
   - configuration
   - proxy
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-09-11
 content_type: "reference"
 ---
 
 # Outbound HTTP Client and Proxy Configuration
 
-The Platform API and the AI Workspace backend for frontend (BFF) each have an outbound HTTP client with its own settings:
+The Platform API and the AI & Agent Control Plane backend for frontend (BFF) each have an outbound HTTP client with its own settings:
 
 | Client | Used by | What it calls |
 |--------|---------|----------------|
 | `platform_api.http_client` | Platform API | Model Context Protocol (MCP) reachability checks, and OpenAPI specs fetched by URL for LLM provider templates. Both destinations are supplied by an organization admin. |
-| `ai_workspace.http_client` | AI Workspace BFF | The Platform API, at the URL configured under `[ai_workspace.control_plane]` |
+| `ai_workspace.http_client` | AI & Agent Control Plane BFF | The Platform API, at the URL configured under `[ai_workspace.control_plane]` |
 
 Both clients take the same settings, but some defaults differ. The tables below list both defaults wherever they differ.
 
@@ -39,7 +39,7 @@ disable_keep_alives     = true
 enable_http2            = false
 ```
 
-| Setting | Platform API default | AI Workspace default | Description |
+| Setting | Platform API default | AI & Agent Control Plane default | Description |
 |---------|------------------------|--------------------------|--------------|
 | `max_idle_conns` | `100` | `100` | Maximum idle (keep-alive) connections across all hosts. |
 | `max_idle_conns_per_host` | `10` | `20` | Maximum idle connections kept open per destination host. |
@@ -63,7 +63,7 @@ expect_continue  = "1s"
 max_response_bytes = -1
 ```
 
-| Setting | Platform API default | AI Workspace default | Description |
+| Setting | Platform API default | AI & Agent Control Plane default | Description |
 |---------|------------------------|--------------------------|--------------|
 | `overall` | `60s` | `30s` | Upper bound for an entire outbound call. |
 | `dial` | `10s` | `10s` | TCP connection establishment timeout. |
@@ -72,9 +72,9 @@ max_response_bytes = -1
 | `expect_continue` | `1s` | `1s` | Time to wait for a `100 Continue` response. |
 | `max_response_bytes` | `-1` (no cap) | `-1` (no cap) | Response body size cap; a negative value disables it. |
 
-Both clients leave `max_response_bytes` uncapped by default. The Platform API limits OpenAPI spec fetches separately through `openapi_spec_max_fetch_bytes`. The AI Workspace client carries streamed LLM responses, which a size cap would cut off.
+Both clients leave `max_response_bytes` uncapped by default. The Platform API limits OpenAPI spec fetches separately through `openapi_spec_max_fetch_bytes`. The AI & Agent Control Plane client carries streamed LLM responses, which a size cap would cut off.
 
-Calls from the AI Workspace BFF to the Platform API time out after 60 seconds regardless of `overall`.
+Calls from the AI & Agent Control Plane BFF to the Platform API time out after 60 seconds regardless of `overall`.
 
 ## TLS for outbound calls
 
@@ -91,7 +91,7 @@ client_key_file   = ""
 
 | Setting | Default | Description |
 |---------|---------|--------------|
-| `min_version` / `max_version` | `TLS1_2` / `TLS1_3` (Platform API); empty (AI Workspace) | Bounds the negotiated TLS version. On the AI Workspace client, empty means a TLS 1.2 minimum and no maximum. |
+| `min_version` / `max_version` | `TLS1_2` / `TLS1_3` (Platform API); empty (AI & Agent Control Plane) | Bounds the negotiated TLS version. On the AI & Agent Control Plane client, empty means a TLS 1.2 minimum and no maximum. |
 | `cipher_suites` | Empty | Comma-separated IANA cipher suite names; only affects TLS 1.2 and below. |
 | `curve_preferences` | Empty | See [Post-quantum cryptography for outbound calls](#post-quantum-cryptography-for-outbound-calls) below. |
 | `root_ca_file` | Empty | PEM certificate authority (CA) bundle trusted for the destination's certificate. Empty uses the system root pool. |
@@ -122,7 +122,7 @@ no_proxy = []
 egress   = ""
 ```
 
-| Setting | Platform API default | AI Workspace default |
+| Setting | Platform API default | AI & Agent Control Plane default |
 |---------|------------------------|--------------------------|
 | `mode` | `none` | `environment` |
 

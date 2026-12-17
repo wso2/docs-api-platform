@@ -1,13 +1,13 @@
 ---
 title: "Enable Distributed Tracing"
-description: "Enable and configure distributed tracing for API Platform Gateway in config.toml by pointing to an OTLP collector endpoint."
+description: "Enable and configure distributed tracing for API Gateway in config.toml by pointing to an OTLP collector endpoint."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/observability/tracing/enabling-tracing/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/observability/tracing/enabling-tracing.md
 tags:
   - api-gateway
   - observability
   - tracing
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-06-17
 content_type: "how-to"
 ---

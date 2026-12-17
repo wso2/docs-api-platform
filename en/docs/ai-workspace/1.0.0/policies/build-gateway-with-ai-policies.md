@@ -7,7 +7,7 @@ tags:
   - cloud
   - ai-workspace
   - custom-policy
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-24
 content_type: "how-to"
 ---
@@ -18,7 +18,7 @@ After [writing a custom AI policy](writing-an-ai-policy.md), build it into the A
 
 ## Install the ap CLI
 
-The `ap` CLI builds a custom gateway image that carries your own policies. It's the same `ap` CLI that [AI Workspace CI/CD](../ci-cd/overview.md) uses for commands such as `ap gateway apply` and `ap ai-workspace build`. If you already have it installed for that workflow, skip ahead to [Configure the build file](#configure-the-build-file). Otherwise, download the binary for your platform from the [AP CLI releases page](https://github.com/wso2/api-platform/releases/tag/ap%2Fv0.7.0) and follow the steps below to install it.
+The `ap` CLI builds a custom gateway image that carries your own policies. It's the same `ap` CLI that [AI & Agent Control Plane CI/CD](../ci-cd/overview.md) uses for commands such as `ap gateway apply` and `ap ai-workspace build`. If you already have it installed for that workflow, skip ahead to [Configure the build file](#configure-the-build-file). Otherwise, download the binary for your platform from the [AP CLI releases page](https://github.com/wso2/api-platform/releases/tag/ap%2Fv0.7.0) and follow the steps below to install it.
 
 === "macOS / Linux"
 
@@ -97,7 +97,7 @@ The `ap` CLI builds a custom gateway image that carries your own policies. It's 
 The `build.yaml` file is included in the AI Gateway package you downloaded when [setting up the AI Gateway](../ai-gateways/setting-up.md). It declares the gateway version and the list of policies to include. Edit this file to add your custom AI policies before building the gateway image.
 
 !!! tip "Sample custom policies"
-    WSO2 provides sample custom policies, including AI-specific examples, in the [api-platform sample policies repository](https://github.com/wso2/api-platform/tree/main/gateway/sample-policies).
+    Choreo provides sample custom policies, including AI-specific examples, in the [api-platform sample policies repository](https://github.com/wso2/api-platform/tree/main/gateway/sample-policies).
 
 ### Structure
 

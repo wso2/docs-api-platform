@@ -1,6 +1,6 @@
 ---
 title: "Enable Metrics"
-description: "Enable and configure Prometheus metrics collection for API Platform Gateway components in config.toml."
+description: "Enable and configure Prometheus metrics collection for API Gateway components in config.toml."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/observability/metrics/enabling-metrics/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/observability/metrics/enabling-metrics.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - observability
   - metrics
   - prometheus
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-06-17
 content_type: "how-to"
 ---

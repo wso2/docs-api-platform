@@ -1,34 +1,34 @@
 ---
-title: "Configure an AI Workspace CI/CD workflow"
-description: "Use the ap CLI to validate and apply AI Workspace artifacts such as LLM providers, App LLM proxies, and MCP proxies from project files."
+title: "Configure an AI & Agent Control Plane CI/CD workflow"
+description: "Use the ap CLI to validate and apply AI & Agent Control Plane artifacts such as LLM providers, App LLM proxies, and MCP proxies from project files."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/ci-cd/configure-ci-cd-workflow/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/ci-cd/configure-ci-cd-workflow.md
 tags:
   - cloud
   - ai-workspace
   - ci-cd
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-08
 content_type: "how-to"
 ---
 
-# Configure an AI Workspace CI/CD workflow
+# Configure an AI & Agent Control Plane CI/CD workflow
 
-This guide shows how to validate and apply AI Workspace artifacts from project files using the `ap` CLI. Use this workflow when you want **LLM providers**, **App LLM proxies**, or **MCP proxies** to be reviewed, versioned, and promoted through a Git-based release process.
+This guide shows how to validate and apply AI & Agent Control Plane artifacts from project files using the `ap` CLI. Use this workflow when you want **LLM providers**, **App LLM proxies**, or **MCP proxies** to be reviewed, versioned, and promoted through a Git-based release process.
 
 ## Prerequisites
 
 !!! info "Before you begin"
     - Install the `ap` CLI and make it available on your `PATH`.
-    - Configure access to the target AI Workspace.
+    - Configure access to the target AI & Agent Control Plane.
     - Configure access to the target gateway.
     - Start the target AI Gateway with deployment synchronization disabled.
-    - For App LLM proxy and MCP proxy artifacts, get the API Platform project ID that the artifact belongs to.
+    - For App LLM proxy and MCP proxy artifacts, get the API Management project ID that the artifact belongs to.
     - Keep secrets out of project files. Use platform-managed secrets or environment variables supported by the CLI.
 
-## Configure the AI Workspace connection
+## Configure the AI & Agent Control Plane connection
 
-Add the AI Workspace connection once, then set it as the active workspace for later commands.
+Add the AI & Agent Control Plane connection once, then set it as the active workspace for later commands.
 
 === "Template"
     ```shell
@@ -50,7 +50,7 @@ Add the AI Workspace connection once, then set it as the active workspace for la
     ap ai-workspace use --display-name dev-aiws
     ```
 
-The AI Workspace CLI supports `basic`, `oauth`, and `api-key` authentication. Environment variables override credentials stored in the CLI configuration.
+The AI & Agent Control Plane CLI supports `basic`, `oauth`, and `api-key` authentication. Environment variables override credentials stored in the CLI configuration.
 
 | Auth type | Environment variables |
 |-----------|-----------------------|
@@ -89,7 +89,7 @@ When using this CI/CD flow, start the AI Gateway with control-plane deployment s
 deployment_sync_enabled = false
 ```
 
-In **declarative CI/CD**, the AI Workspace artifact operation and the gateway runtime operation run **independently of each other**. Both read from the same project files. Each operation runs **synchronously**. Neither one relies on output from another service or on **asynchronous gateway-to-control-plane synchronization**. Disabling deployment synchronization keeps the gateway from synchronizing deployed artifacts back to AI Workspace while CI/CD owns the artifact lifecycle.
+In **declarative CI/CD**, the AI & Agent Control Plane artifact operation and the gateway runtime operation run **independently of each other**. Both read from the same project files. Each operation runs **synchronously**. Neither one relies on output from another service or on **asynchronous gateway-to-control-plane synchronization**. Disabling deployment synchronization keeps the gateway from synchronizing deployed artifacts back to AI & Agent Control Plane while CI/CD owns the artifact lifecycle.
 
 ## Create or update the project
 
@@ -117,7 +117,7 @@ Create a project if you don't already have one.
     cd wso2-claude-proxy
     ```
 
-The project contains the files used by the AI Workspace build and apply commands.
+The project contains the files used by the AI & Agent Control Plane build and apply commands.
 
 ```text
 wso2-claude-proxy/
@@ -130,9 +130,9 @@ wso2-claude-proxy/
     `-- config.yaml
 ```
 
-## Author the AI Workspace artifact
+## Author the AI & Agent Control Plane artifact
 
-Update `metadata.yaml`, `runtime.yaml`, and `definition.yaml` for the AI Workspace artifact you want to publish.
+Update `metadata.yaml`, `runtime.yaml`, and `definition.yaml` for the AI & Agent Control Plane artifact you want to publish.
 
 The artifact kind in `metadata.yaml` must match the artifact kind in `runtime.yaml` after the `Metadata` suffix is removed.
 
@@ -170,7 +170,7 @@ spec:
     id: openai-provider
 ```
 
-Add the OpenAPI or MCP capability definition to `definition.yaml`. The AI Workspace build requires this file for all supported artifact types.
+Add the OpenAPI or MCP capability definition to `definition.yaml`. The AI & Agent Control Plane build requires this file for all supported artifact types.
 
 ## Validate the artifact
 
@@ -215,9 +215,9 @@ Apply `runtime.yaml` to the selected gateway so the runtime changes described in
     ap gateway apply -f /path/to/wso2-claude-proxy/runtime.yaml
     ```
 
-This deploys or updates the runtime artifact on the active gateway. The AI Workspace apply step is separate and can be run before or after the gateway apply step in the same pipeline, depending on how you structure promotion for the environment.
+This deploys or updates the runtime artifact on the active gateway. The AI & Agent Control Plane apply step is separate and can be run before or after the gateway apply step in the same pipeline, depending on how you structure promotion for the environment.
 
-## Apply the artifact to AI Workspace
+## Apply the artifact to AI & Agent Control Plane
 
 Run `ap ai-workspace apply` from the project root, or pass the project directory with `-f`.
 
@@ -265,9 +265,9 @@ For App LLM proxies and MCP proxies, include the project ID.
       --project-id customer-support-project
     ```
 
-The apply command validates the project, builds the request payload in memory, and creates or updates the artifact in AI Workspace.
+The apply command validates the project, builds the request payload in memory, and creates or updates the artifact in AI & Agent Control Plane.
 
-| Runtime kind | AI Workspace endpoint |
+| Runtime kind | AI & Agent Control Plane endpoint |
 |--------------|-----------------------|
 | `LlmProvider` | `/llm-providers` |
 | `LlmProxy` | `/llm-proxies` |
@@ -306,11 +306,11 @@ For `ap ai-workspace apply`, the CLI resolves placeholders from the file passed 
 `ap gateway apply` takes a single `runtime.yaml` rather than a project directory, and the examples in this guide pass no env file to it. Run `ap gateway apply --help` for the placeholder options your CLI version supports. If it offers none, resolve the placeholders in `runtime.yaml` in your pipeline before the apply step, so the gateway receives a file with no unresolved `ENV_CLI_` references.
 
 !!! warning "Don't store secrets in project files"
-    `ENV_CLI_` placeholders are intended for environment-specific configuration values that are sent to AI Workspace. Don't use them for API keys, tokens, or other secrets. Use platform-managed secrets for sensitive values.
+    `ENV_CLI_` placeholders are intended for environment-specific configuration values that are sent to AI & Agent Control Plane. Don't use them for API keys, tokens, or other secrets. Use platform-managed secrets for sensitive values.
 
 ## Example pipeline
 
-The following example validates an App LLM proxy or MCP proxy project, applies the runtime artifact to the selected gateway, and applies the AI Workspace artifact to the selected workspace.
+The following example validates an App LLM proxy or MCP proxy project, applies the runtime artifact to the selected gateway, and applies the AI & Agent Control Plane artifact to the selected workspace.
 
 === "Template"
     ```shell
@@ -360,7 +360,7 @@ For an LLM provider project, omit `--project-id`.
 
 ## Verify the applied artifact
 
-Use the AI Workspace get or list commands to verify the result.
+Use the AI & Agent Control Plane get or list commands to verify the result.
 
 === "Template"
     ```shell
@@ -386,19 +386,19 @@ Use the AI Workspace get or list commands to verify the result.
     ap ai-workspace mcp-proxy list --project-id customer-support-project
     ```
 
-## AI Workspace CLI commands
+## AI & Agent Control Plane CLI commands
 
-The following table summarizes the AI Workspace commands available in the `ap` CLI.
+The following table summarizes the AI & Agent Control Plane commands available in the `ap` CLI.
 
 | Command | Description |
 |---------|-------------|
-| `ap ai-workspace add` | Add an AI Workspace connection to the CLI configuration. |
-| `ap ai-workspace list` | List configured AI Workspace connections. |
-| `ap ai-workspace remove` | Remove an AI Workspace connection from the CLI configuration. |
-| `ap ai-workspace use` | Set the active AI Workspace connection. |
-| `ap ai-workspace current` | Show the active AI Workspace connection. |
-| `ap ai-workspace build` | Validate the AI Workspace artifact files in a project. |
-| `ap ai-workspace apply` | Create or update an AI Workspace artifact from project files. |
+| `ap ai-workspace add` | Add an AI & Agent Control Plane connection to the CLI configuration. |
+| `ap ai-workspace list` | List configured AI & Agent Control Plane connections. |
+| `ap ai-workspace remove` | Remove an AI & Agent Control Plane connection from the CLI configuration. |
+| `ap ai-workspace use` | Set the active AI & Agent Control Plane connection. |
+| `ap ai-workspace current` | Show the active AI & Agent Control Plane connection. |
+| `ap ai-workspace build` | Validate the AI & Agent Control Plane artifact files in a project. |
+| `ap ai-workspace apply` | Create or update an AI & Agent Control Plane artifact from project files. |
 | `ap ai-workspace llm-provider list` | List LLM providers in the active organization. |
 | `ap ai-workspace llm-provider get` | Get a single LLM provider by ID, or list providers when no ID is provided. |
 | `ap ai-workspace llm-provider delete` | Delete an LLM provider by ID. |
@@ -423,10 +423,10 @@ ap ai-workspace app-llm-proxy list --help
 - Use pipeline variables for target workspace names, gateway names, project IDs, and environment-specific values.
 - Keep `metadata.yaml`, `runtime.yaml`, and `definition.yaml` aligned to avoid build failures.
 - Avoid changing the same artifact manually in the UI and through CI/CD at the same time.
-- Avoid running another synchronization path that updates the same AI Workspace artifact while CI/CD owns it.
+- Avoid running another synchronization path that updates the same AI & Agent Control Plane artifact while CI/CD owns it.
 
 ## Next steps
 
-- [AI Workspace CI/CD overview](overview.md): how the Git-based flow works
+- [AI & Agent Control Plane CI/CD overview](overview.md): how the Git-based flow works
 - [Configure an LLM provider](../llm-providers/configure-provider.md): create and deploy providers from the UI
 - [Manage an App LLM proxy](../llm-proxies/manage-proxy.md): manage an App LLM proxy after you create it

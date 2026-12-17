@@ -1,13 +1,13 @@
 ---
-title: "Manage APIs in the API Portal & MCP Hub"
-description: "Add, edit, publish, deprecate, and delete the REST, WebSocket, GraphQL, WebSub, and SOAP APIs visible in the API Portal & MCP Hub."
+title: "Manage APIs in the API Portal & AI Hub"
+description: "Add, edit, publish, deprecate, and delete the REST, WebSocket, GraphQL, WebSub, and SOAP APIs visible in the API Portal & AI Hub."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/admin-settings/manage-apis/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/admin-settings/manage-apis.md
 tags:
   - cloud
   - api-portal
   - publish-apis
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-23
 content_type: "how-to"
 ---

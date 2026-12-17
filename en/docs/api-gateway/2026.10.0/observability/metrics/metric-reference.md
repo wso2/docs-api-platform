@@ -1,13 +1,13 @@
 ---
 title: "Metric Reference"
-description: "Complete reference for all Prometheus metrics exposed by API Platform Gateway controller, router, and policy engine components."
+description: "Complete reference for all Prometheus metrics exposed by API Gateway controller, router, and policy engine components."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/observability/metrics/metric-reference/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/observability/metrics/metric-reference.md
 tags:
   - api-gateway
   - observability
   - metrics
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-06-17
 content_type: "reference"
 ---

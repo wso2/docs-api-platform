@@ -1,20 +1,20 @@
 ---
-title: "Authentication in the API Portal & MCP Hub"
-description: "Understand the two ways users sign in to the API Portal & MCP Hub: local authentication against the Platform API for development, and an OIDC identity provider for production."
+title: "Authentication in the API Portal & AI Hub"
+description: "Understand the two ways users sign in to the API Portal & AI Hub: local authentication against the Platform API for development, and an OIDC identity provider for production."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/setting-up/authentication/overview/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/setting-up/authentication/overview.md
 tags:
   - cloud
   - api-portal
   - authentication
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-13
 content_type: "concept"
 ---
 
-# Authentication in the API Portal & MCP Hub
+# Authentication in the API Portal & AI Hub
 
-The API Portal & MCP Hub reads its settings from a single `config.toml` file, under the `[api_portal.*]` tables. Authentication is controlled by `mode` in the `[api_portal.auth]` table, which selects between two backends. A running instance uses one mode at a time.
+The API Portal & AI Hub reads its settings from a single `config.toml` file, under the `[api_portal.*]` tables. Authentication is controlled by `mode` in the `[api_portal.auth]` table, which selects between two backends. A running instance uses one mode at a time.
 
 | Mode | `[api_portal.auth] mode` | Best for |
 |------|-------------------------------|----------|
@@ -67,7 +67,7 @@ Local authentication is intended for development and local testing only. Move to
 
 ## Identity provider authentication
 
-For production, configure the portal to delegate login to an identity provider (IdP) over OpenID Connect (OIDC). The API Portal & MCP Hub works with any OIDC-compliant IdP—such as Asgardeo, Keycloak, Auth0, or Okta—that meets these requirements:
+For production, configure the portal to delegate login to an identity provider (IdP) over OpenID Connect (OIDC). The API Portal & AI Hub works with any OIDC-compliant IdP—such as Asgardeo, Keycloak, Auth0, or Okta—that meets these requirements:
 
 | Requirement | Details |
 |-------------|---------|
@@ -81,7 +81,7 @@ When `mode = "idp"`, the portal reads the `[api_portal.auth.idp]` block for the 
 
 [Connect an identity provider to the API Portal](connect-an-identity-provider.md) covers the configuration every IdP needs. For a worked example against one specific provider, see [Set up Asgardeo as your identity provider](asgardeo-as-idp.md).
 
-In identity provider mode, one portal can also serve every organization your IdP holds, provisioning each one on its users' first sign-in. See [Serve multiple organizations from one API Portal](multi-organization.md), and [Set up WSO2 Identity Server for multiple organizations](wso2-is-as-idp.md) for a worked example.
+In identity provider mode, one portal can also serve every organization your IdP holds, provisioning each one on its users' first sign-in. See [Serve multiple organizations from one API Portal](multi-organization.md), and [Set up Choreo Identity Server for multiple organizations](wso2-is-as-idp.md) for a worked example.
 
 ## Authorization is configured separately
 
@@ -96,4 +96,4 @@ That section holds the role-to-scope mapping, the switch for Management API scop
 
 ## Choosing a mode
 
-Use local authentication when you're trying out the API Portal & MCP Hub, running a demo, or don't yet have an identity provider available. Move to an identity provider before you deploy to a shared or production environment, need to [serve multiple organizations](multi-organization.md), or want single sign-on with an existing identity system.
+Use local authentication when you're trying out the API Portal & AI Hub, running a demo, or don't yet have an identity provider available. Move to an identity provider before you deploy to a shared or production environment, need to [serve multiple organizations](multi-organization.md), or want single sign-on with an existing identity system.

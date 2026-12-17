@@ -1,20 +1,20 @@
 ---
-title: "Set up an AI Gateway in AI Workspace"
-description: "Register an AI Gateway in AI Workspace, connect the runtime with a registration token, and manage existing gateways."
+title: "Set up an AI Gateway in AI & Agent Control Plane"
+description: "Register an AI Gateway in AI & Agent Control Plane, connect the runtime with a registration token, and manage existing gateways."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/ai-gateways/setting-up/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/ai-gateways/setting-up.md
 tags:
   - cloud
   - ai-workspace
   - ai-gateways
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-23
 content_type: "how-to"
 ---
 
 # Set up an AI Gateway
 
-An AI Gateway is the runtime component that processes and routes requests between your applications and large language model (LLM) providers. Create and manage AI gateways in AI Workspace, then deploy your LLM providers and proxies to them.
+An AI Gateway is the runtime component that processes and routes requests between your applications and large language model (LLM) providers. Create and manage AI gateways in AI & Agent Control Plane, then deploy your LLM providers and proxies to them.
 
 ## Prerequisites
 
@@ -84,10 +84,10 @@ The Get Started section provides setup instructions for multiple deployment opti
 !!! note "Where the control plane address comes from"
     Every method below needs two values from the **Get Started** section: the control plane address the gateway connects to, and this gateway's registration token.
 
-    Self-hosted AI Workspace fills that address into the commands it shows from `[ai_workspace.gateway] controlplane_host` in its own `config.toml`. The key is display-only, and AI Workspace never connects to it. The address has to be reachable from the machine running the gateway, not from the workspace. If the commands carry an address your gateway can't reach, correct that key and reload the page rather than editing the value into the gateway. For the Helm method, put the hostname in `controlPlane.host` and any port in `controlPlane.port`. See [Two keys that aren't interchangeable](../setting-up/ports.md#two-keys-that-arent-interchangeable).
+    Self-hosted AI & Agent Control Plane fills that address into the commands it shows from `[ai_workspace.gateway] controlplane_host` in its own `config.toml`. The key is display-only, and AI & Agent Control Plane never connects to it. The address has to be reachable from the machine running the gateway, not from the workspace. If the commands carry an address your gateway can't reach, correct that key and reload the page rather than editing the value into the gateway. For the Helm method, put the hostname in `controlPlane.host` and any port in `controlPlane.port`. See [Two keys that aren't interchangeable](../setting-up/ports.md#two-keys-that-arent-interchangeable).
 
 !!! note "Gateway version"
-    AI Workspace works with **gateway v1.2 and above**. Those gateways provision their keys and certificates with `./scripts/setup.sh` and take their configuration from `api-platform.env`, which Compose loads through the `env_file:` directive. The **Get Started** section offers the gateway versions AI Workspace supports and shows the commands for the version you register.
+    AI & Agent Control Plane works with **gateway v1.2 and above**. Those gateways provision their keys and certificates with `./scripts/setup.sh` and take their configuration from `api-platform.env`, which Compose loads through the `env_file:` directive. The **Get Started** section offers the gateway versions AI & Agent Control Plane supports and shows the commands for the version you register.
 
 === "Quick start"
     **Prerequisites:**

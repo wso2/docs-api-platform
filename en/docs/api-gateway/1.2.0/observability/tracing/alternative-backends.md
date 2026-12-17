@@ -1,13 +1,13 @@
 ---
 title: "Export Traces to Alternative Backends"
-description: "Configure API Platform Gateway to export OpenTelemetry traces to alternative backends including Moesif, Datadog, and New Relic."
+description: "Configure API Gateway to export OpenTelemetry traces to alternative backends including Moesif, Datadog, and New Relic."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/observability/tracing/alternative-backends/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/observability/tracing/alternative-backends.md
 tags:
   - api-gateway
   - observability
   - tracing
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-26
 content_type: "how-to"
 ---

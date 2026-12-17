@@ -1,6 +1,6 @@
 ---
 title: "API Portal configuration and environment interpolation"
-description: "How the API Portal & MCP Hub loads its config.toml, injects environment values and mounted files through interpolation tokens, and keeps sensitive values out of the config file."
+description: "How the API Portal & AI Hub loads its config.toml, injects environment values and mounted files through interpolation tokens, and keeps sensitive values out of the config file."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/setting-up/configuration/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/setting-up/configuration.md
 tags:
@@ -8,14 +8,14 @@ tags:
   - api-portal
   - configuration
   - interpolation
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-08-06
 content_type: "reference"
 ---
 
 # API Portal configuration and environment interpolation
 
-The API Portal & MCP Hub reads its configuration from a TOML file (`config.toml`) layered over built-in defaults. The quick start guide runs it alongside a Platform API, which reads the same file, so both are covered here — a standalone production deployment needs only the portal's own section.
+The API Portal & AI Hub reads its configuration from a TOML file (`config.toml`) layered over built-in defaults. The quick start guide runs it alongside a Platform API, which reads the same file, so both are covered here — a standalone production deployment needs only the portal's own section.
 
 This page explains how each service loads its config file. It also covers how environment values and mounted files are injected through interpolation tokens, and how to keep sensitive values out of the file. For the full reference of every supported key, see [Configurations](../references/configurations.md). For provisioning the keys, certificates, and credentials those tokens resolve to, see the [quick start guide](../quickstart-guide.md).
 
@@ -23,12 +23,12 @@ This page explains how each service loads its config file. It also covers how en
 
 Each service reads a TOML file mounted into its container, layered over that service's built-in defaults:
 
-- **API Portal & MCP Hub** — `/app/configs/config.toml`; every key lives under the `[api_portal]` table. Defaults come from `src/config/configDefaults.js`.
+- **API Portal & AI Hub** — `/app/configs/config.toml`; every key lives under the `[api_portal]` table. Defaults come from `src/config/configDefaults.js`.
 - **Platform API** — `/etc/platform-api/config.toml`; every key lives under the `[platform_api]` table.
 
 Precedence runs lowest to highest: built-in defaults, then `configs/config.toml` with its interpolation tokens resolved.
 
-The per-service namespacing (`[api_portal]`, `[platform_api]`, `[ai_workspace]`) lets one `config.toml` hold multiple services' sections side by side without their keys colliding — each service reads only its own table. The shipped stack relies on this: the API Portal and AI Workspace containers mount the same file and each ignore the other's section.
+The per-service namespacing (`[api_portal]`, `[platform_api]`, `[ai_workspace]`) lets one `config.toml` hold multiple services' sections side by side without their keys colliding — each service reads only its own table. The shipped stack relies on this: the API Portal and AI & Agent Control Plane containers mount the same file and each ignore the other's section.
 
 `configs/config-template.toml` documents every supported key with its default as a plain literal. It's a reference copy, not the file the portal reads.
 
@@ -64,7 +64,7 @@ Partial substitution works too — {% raw %}`'foo-{{ env "X" }}'`{% endraw %} re
 A templated value is coerced to its natural type after substitution, so `"true"` becomes a boolean and `"9543"` becomes a number. A plain TOML literal keeps its native type and is never passed through coercion.
 
 !!! note "The variable name is a naming convention, not a prefix override"
-    By convention each token names the key's dotted path, uppercased with dots as underscores, behind a per-service prefix. The prefixes are `APIP_AP_` for the API Portal, `APIP_CP_` for the Platform API, and `APIP_AIW_` for AI Workspace. For example, `[api_portal.server] port` becomes `APIP_AP_SERVER_PORT`. The loader doesn't interpret the prefix — the name is only the literal string you pass to the interpolation function. You can rename any variable, as long as you edit the matching token in `config.toml` to agree.
+    By convention each token names the key's dotted path, uppercased with dots as underscores, behind a per-service prefix. The prefixes are `APIP_AP_` for the API Portal, `APIP_CP_` for the Platform API, and `APIP_AIW_` for AI & Agent Control Plane. For example, `[api_portal.server] port` becomes `APIP_AP_SERVER_PORT`. The loader doesn't interpret the prefix — the name is only the literal string you pass to the interpolation function. You can rename any variable, as long as you edit the matching token in `config.toml` to agree.
 
 ### Which variables your deployment reads
 

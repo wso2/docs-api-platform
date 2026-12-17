@@ -9,7 +9,7 @@ tags:
   - deployment
   - kubernetes
   - helm
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-10-24
 content_type: "how-to"
 ---
@@ -28,7 +28,7 @@ For more information about OpenShift container security and file permissions, se
     2. **cert-manager, or your own TLS Secrets**: by default, cert-manager issues the HTTPS certificates of both components. To use your own Secrets instead, set `tls.certificateProvider: secret` and `tls.secret.name` under both `platform-api` and `api-portal-ui`.
     3. **A StorageClass**: both components store their SQLite databases in PersistentVolumeClaims (PVCs). Either the cluster has a default StorageClass, or you set one explicitly.
     4. **Chart 1.0.1 or later**: earlier charts have no OpenShift values, so they create no Routes and report no error.
-    5. **Images at update level 0.16.0.4 (Platform API) and 1.0.0.7 (API Portal) or later**: you set them in [Step 6](#step-6). The public `1.0.0` API Portal image can't write its log files under the default `restricted-v2` SCC, and it serves the portal without the `/api-portal` path that this guide uses. Update levels are available with a WSO2 subscription.
+    5. **Images at update level 0.16.0.4 (Platform API) and 1.0.0.7 (API Portal) or later**: you set them in [Step 6](#step-6). The public `1.0.0` API Portal image can't write its log files under the default `restricted-v2` SCC, and it serves the portal without the `/api-portal` path that this guide uses. Update levels are available with a Choreo Labs subscription.
 
 ---
 
@@ -179,7 +179,7 @@ For optional inputs, such as database passwords and the OpenID Connect (OIDC) cl
     **Images**: use the update-level images.
 
     !!! note "Use Platform API 0.16.0.4 and API Portal 1.0.0.7 or later"
-        These update levels are verified on OpenShift. With a WSO2 subscription, create the registry pull Secret in the project, as described in [WSO2 Subscription Users](../../../api-gateway/1.2.0/deployment/high-availability-production-deployment.md#wso2-subscription-users), and set it in `global.wso2.subscription.imagePullSecret`. The chart then pulls from `registry.wso2.com/wso2-api-platform/`, but it keeps the default tags, so set the update-level tags too:
+        These update levels are verified on OpenShift. With a Choreo Labs subscription, create the registry pull Secret in the project, as described in [Choreo Labs Subscription Users](../../../api-gateway/1.2.0/deployment/high-availability-production-deployment.md#wso2-subscription-users), and set it in `global.wso2.subscription.imagePullSecret`. The chart then pulls from `registry.wso2.com/wso2-api-platform/`, but it keeps the default tags, so set the update-level tags too:
 
         ```yaml
         global:
@@ -1015,5 +1015,5 @@ api-portal-ui:
 
 - [Security hardening](security-hardening.md)
 - [Database configuration](database-configuration.md)
-- [Deploy the AI Workspace on OpenShift](../../../ai-workspace/1.0.0/production/openshift.md)
+- [Deploy the AI & Agent Control Plane on OpenShift](../../../ai-workspace/1.0.0/production/openshift.md)
 - [Deploy the gateway with the Gateway Operator on OpenShift](../../../api-gateway/1.2.0/deployment/deployment-modes/openshift/gateway-operator.md)

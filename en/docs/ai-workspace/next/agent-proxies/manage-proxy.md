@@ -1,6 +1,6 @@
 ---
 title: "Manage an agent proxy"
-description: "Edit an agent proxy's details and transports, issue and delete API keys, work with gateway-created agent proxies, and delete a proxy in AI Workspace."
+description: "Edit an agent proxy's details and transports, issue and delete API keys, work with gateway-created agent proxies, and delete a proxy in AI & Agent Control Plane."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/agent-proxies/manage-proxy/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/agent-proxies/manage-proxy.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - agent-proxies
   - a2a
   - api-keys
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-19
 content_type: "how-to"
 ---
@@ -39,7 +39,7 @@ The page has four tabs:
 When you change a setting on any tab, a bar at the bottom of the page shows **You have unsaved changes.** Click **Save** to keep your changes, or **Cancel** to discard them.
 
 !!! info "Deploy after you save"
-    Saving updates the proxy in AI Workspace only. The gateway keeps serving the deployed version until you [deploy the proxy again](configure-proxy.md#deploy-the-proxy-to-a-gateway).
+    Saving updates the proxy in AI & Agent Control Plane only. The gateway keeps serving the deployed version until you [deploy the proxy again](configure-proxy.md#deploy-the-proxy-to-a-gateway).
 
 ## Edit the proxy details
 
@@ -85,7 +85,7 @@ The gateway checks API keys only when the proxy has the **API Key Auth** policy.
 !!! danger "Copy the key before you close the dialog"
     AI Workspace shows the key only once. If you lose it, delete the key and generate a new one.
 
-Each key is valid for 90 days. The **Expires At** column shows when each key stops working. AI Workspace sends new keys to every gateway the proxy is deployed to.
+Each key is valid for 90 days. The **Expires At** column shows when each key stops working. AI & Agent Control Plane sends new keys to every gateway the proxy is deployed to.
 
 ### Call the agent with a key
 
@@ -113,16 +113,16 @@ Gateways stop accepting the key. Use a separate key for each client, so you can 
 
 ## Gateway-created agent proxies
 
-An agent you deploy directly on an AI Gateway, through the gateway's management API, also appears in AI Workspace as an agent proxy. To appear, the agent must name an existing project in its `gateway.api-platform.wso2.com/project-id` annotation. For how this sync works, see [Manage Gateway-deployed AI artifacts](../sync-gateway-created-artifacts.md).
+An agent you deploy directly on an AI Gateway, through the gateway's management API, also appears in AI & Agent Control Plane as an agent proxy. To appear, the agent must name an existing project in its `gateway.api-platform.wso2.com/project-id` annotation. For how this sync works, see [Manage Gateway-deployed AI artifacts](../sync-gateway-created-artifacts.md).
 
 The gateway owns these proxies, so AI Workspace shows them as read-only:
 
 - You can edit only the description.
 - The transports, Agent Card, policies, and backend connection are read-only. Each tab shows a banner that says so.
-- You can't deploy, redeploy, restore, or stop the proxy from AI Workspace.
+- You can't deploy, redeploy, restore, or stop the proxy from AI & Agent Control Plane.
 - You can still generate and delete API keys.
 
-To change anything else, update the agent on the gateway. The change syncs to AI Workspace.
+To change anything else, update the agent on the gateway. The change syncs to AI & Agent Control Plane.
 
 ## Delete an agent proxy
 
@@ -132,7 +132,7 @@ To change anything else, update the agent on the gateway. The change syncs to AI
 !!! warning
     Deleting a proxy can't be undone. Clients that call the agent through the proxy stop reaching it.
 
-For a gateway-created proxy, first remove the agent from the gateway it came from. AI Workspace doesn't delete a gateway-created proxy that's still deployed.
+For a gateway-created proxy, first remove the agent from the gateway it came from. AI & Agent Control Plane doesn't delete a gateway-created proxy that's still deployed.
 
 ## Related topics
 

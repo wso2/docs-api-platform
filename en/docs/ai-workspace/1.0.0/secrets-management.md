@@ -1,6 +1,6 @@
 ---
 title: "Secrets management"
-description: "Store and manage encrypted secrets in AI Workspace and reference them securely in artifact configurations without exposing plaintext credentials."
+description: "Store and manage encrypted secrets in AI & Agent Control Plane and reference them securely in artifact configurations without exposing plaintext credentials."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/secrets-management/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/secrets-management.md
 tags:
@@ -8,14 +8,14 @@ tags:
   - ai-workspace
   - secrets
   - security
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-07
 content_type: "how-to"
 ---
 
 # Secrets management
 
-AI Workspace lets you store sensitive credentials as **secrets** and reference them securely in artifact configurations. Secrets are encrypted at rest using the Advanced Encryption Standard with 256-bit keys in Galois/Counter Mode (AES-256-GCM). Plaintext values are never written to the database and are **never returned in any API response**—not even the creation response.
+AI & Agent Control Plane lets you store sensitive credentials as **secrets** and reference them securely in artifact configurations. Secrets are encrypted at rest using the Advanced Encryption Standard with 256-bit keys in Galois/Counter Mode (AES-256-GCM). Plaintext values are never written to the database and are **never returned in any API response**—not even the creation response.
 
 Use secrets to keep raw API keys, tokens, and passwords out of your artifact configurations. They apply to the following:
 

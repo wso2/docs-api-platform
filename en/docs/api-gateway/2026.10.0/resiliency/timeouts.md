@@ -8,14 +8,14 @@ tags:
   - configuration
   - timeouts
   - resiliency
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-06-30
 content_type: "how-to"
 ---
 
 # Configuring Timeouts
 
-This guide explains how to configure **timeouts** for the API Platform Gateway so that requests to slow or unreachable backends, and slow downstream clients, fail within a predictable time instead of hanging indefinitely.
+This guide explains how to configure **timeouts** for the API Gateway so that requests to slow or unreachable backends, and slow downstream clients, fail within a predictable time instead of hanging indefinitely.
 
 Timeouts are configured at **two levels**:
 

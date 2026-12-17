@@ -1,6 +1,6 @@
 ---
 title: "AWS Bedrock"
-description: "Connect API Platform AI Gateway to AWS Bedrock using a bearer API key or AWS Signature Version 4 authentication, then invoke a model through the gateway."
+description: "Connect AI Gateway to AWS Bedrock using a bearer API key or AWS Signature Version 4 authentication, then invoke a model through the gateway."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/gateway-artifacts/llm-provider/supported-providers/aws-bedrock/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/gateway-artifacts/llm-provider/supported-providers/aws-bedrock.md
 tags:
@@ -10,14 +10,14 @@ tags:
   - aws-bedrock
   - authentication
   - troubleshooting
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-17
 content_type: "how-to"
 ---
 
 # AWS Bedrock
 
-Connect API Platform AI Gateway directly to the regional AWS Bedrock Runtime endpoint. You can authenticate the gateway to Bedrock in either of these ways:
+Connect AI Gateway directly to the regional AWS Bedrock Runtime endpoint. You can authenticate the gateway to Bedrock in either of these ways:
 
 - **Bearer authentication** with an AWS Bedrock API key
 - **AWS Signature Version 4 (SigV4)** with IAM credentials or a workload role

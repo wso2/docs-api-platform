@@ -1,6 +1,6 @@
 ---
 title: "TLS Ciphers and Post-Quantum Cryptography"
-description: "Configure the cipher suites and post-quantum key exchange settings on the AI Workspace and Platform API HTTPS listeners."
+description: "Configure the cipher suites and post-quantum key exchange settings on the AI & Agent Control Plane and Platform API HTTPS listeners."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/production/tls-ciphers-and-post-quantum-cryptography/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/production/tls-ciphers-and-post-quantum-cryptography.md
 tags:
@@ -8,14 +8,14 @@ tags:
   - production
   - security
   - tls
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-09-11
 content_type: "reference"
 ---
 
 # TLS Ciphers and Post-Quantum Cryptography
 
-This page covers the cipher suites and post-quantum key exchange settings on the AI Workspace and Platform API HTTPS listeners. For port numbers, see [Change the ports AI Workspace uses](../setting-up/ports.md); for certificate provisioning and where TLS terminates, see [Secure traffic with TLS](tls.md).
+This page covers the cipher suites and post-quantum key exchange settings on the AI & Agent Control Plane and Platform API HTTPS listeners. For port numbers, see [Change the ports AI & Agent Control Plane uses](../setting-up/ports.md); for certificate provisioning and where TLS terminates, see [Secure traffic with TLS](tls.md).
 
 `ai_workspace.server.https` and `platform_api.server.https` accept the same settings.
 
@@ -46,7 +46,7 @@ The two listeners ship with different defaults:
 | `platform_api.server.https` | `X25519MLKEM768,X25519,P-256` | Yes |
 | `ai_workspace.server.https` | `X25519,P-256` | No |
 
-To negotiate the hybrid group on the AI Workspace listener too, set it explicitly:
+To negotiate the hybrid group on the AI & Agent Control Plane listener too, set it explicitly:
 
 ```toml
 [ai_workspace.server.https]
@@ -58,5 +58,5 @@ For the outbound calls each service makes to the other, see [Outbound HTTP Clien
 ## Related
 
 - [Secure traffic with TLS](tls.md): certificate provisioning and where TLS terminates
-- [Change the ports AI Workspace uses](../setting-up/ports.md): port numbers for both listeners
+- [Change the ports AI & Agent Control Plane uses](../setting-up/ports.md): port numbers for both listeners
 - [Outbound HTTP Client and Proxy Configuration](outbound-http-client-and-proxy.md): PQC for the outbound calls each service makes to the other

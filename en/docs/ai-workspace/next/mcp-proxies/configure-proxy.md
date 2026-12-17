@@ -7,7 +7,7 @@ tags:
   - cloud
   - ai-workspace
   - mcp-proxies
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-09-30
 content_type: "how-to"
 ---
@@ -21,7 +21,7 @@ This guide walks you through creating a proxy and deploying it to a gateway.
 ## Prerequisites
 
 !!! info "Before you begin"
-    - Access to AI Workspace with **Admin** or **Developer** role
+    - Access to AI & Agent Control Plane with **Admin** or **Developer** role
 
 ## Create a new proxy
 

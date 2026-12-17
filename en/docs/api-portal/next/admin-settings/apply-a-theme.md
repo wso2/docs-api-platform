@@ -1,13 +1,13 @@
 ---
 title: "Apply a theme to a view"
-description: "Upload a theme ZIP to a view in the API Portal & MCP Hub, download the current theme, or reset to the built-in default."
+description: "Upload a theme ZIP to a view in the API Portal & AI Hub, download the current theme, or reset to the built-in default."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/apply-a-theme/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/apply-a-theme.md
 tags:
   - cloud
   - api-portal
   - theming
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-23
 content_type: "how-to"
 ---

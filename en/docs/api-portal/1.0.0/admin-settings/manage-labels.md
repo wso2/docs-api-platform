@@ -1,5 +1,5 @@
 ---
-title: "Manage labels in the API Portal & MCP Hub"
+title: "Manage labels in the API Portal & AI Hub"
 description: "Create, edit, and delete labels used to group APIs so that views can control which APIs are visible to consumers."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/admin-settings/manage-labels/
 md_url: https://wso2.com/api-platform/docs/api-portal/1.0.0/admin-settings/manage-labels.md
@@ -7,7 +7,7 @@ tags:
   - cloud
   - api-portal
   - labels
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-23
 content_type: "how-to"
 ---

@@ -1,26 +1,26 @@
 ---
 title: "Set up Asgardeo as your identity provider"
-description: "Configure Asgardeo as the identity provider for a production AI Workspace deployment, from application registration to Platform API configuration."
+description: "Configure Asgardeo as the identity provider for a production AI & Agent Control Plane deployment, from application registration to Platform API configuration."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/setting-up/authentication/asgardeo-setup/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/setting-up/authentication/asgardeo-setup.md
 tags:
   - cloud
   - ai-workspace
   - authentication
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-07-23
 content_type: "how-to"
 ---
 
 # Set up Asgardeo as your identity provider
 
-This guide walks you through configuring Asgardeo as the identity provider for a production AI Workspace deployment. For background on how identity provider authentication works, see [Authentication in AI Workspace](overview.md).
+This guide walks you through configuring Asgardeo as the identity provider for a production AI & Agent Control Plane deployment. For background on how identity provider authentication works, see [Authentication in AI & Agent Control Plane](overview.md).
 
 ## Prerequisites
 
 - An Asgardeo account at [console.asgardeo.io](https://console.asgardeo.io)
-- AI Workspace and Platform API accessible at known hostnames
-- The [`register_asgardeo_scopes.sh`](https://github.com/wso2/api-platform/blob/main/portals/ai-workspace/production/scripts/register_asgardeo_scopes.sh) helper script, downloaded from a pinned release tag of the WSO2 API Platform GitHub repository and verified before you run it, as [Step 4](#step-4-register-a-system-application-for-scope-registration) describes
+- AI & Agent Control Plane and Platform API accessible at known hostnames
+- The [`register_asgardeo_scopes.sh`](https://github.com/wso2/api-platform/blob/main/portals/ai-workspace/production/scripts/register_asgardeo_scopes.sh) helper script, downloaded from a pinned release tag of the Choreo API Management GitHub repository and verified before you run it, as [Step 4](#step-4-register-a-system-application-for-scope-registration) describes
 
 ## Step 1: Set up your organization
 
@@ -30,7 +30,7 @@ This guide walks you through configuring Asgardeo as the identity provider for a
 
 ## Step 2: Register the AI Workspace application
 
-AI Workspace runs a backend-for-frontend (BFF) that acts as a confidential OpenID Connect (OIDC) client. The BFF holds the client secret and completes the authorization-code and Proof Key for Code Exchange (PKCE) exchange on the back channel. Register it as a confidential web application, not a single-page application. A single-page application is a public client. The token endpoint rejects the BFF's exchange with this error: "The authenticated client is not authorized to use the requested grant type."
+AI & Agent Control Plane runs a backend-for-frontend (BFF) that acts as a confidential OpenID Connect (OIDC) client. The BFF holds the client secret and completes the authorization-code and Proof Key for Code Exchange (PKCE) exchange on the back channel. Register it as a confidential web application, not a single-page application. A single-page application is a public client. The token endpoint rejects the BFF's exchange with this error: "The authenticated client is not authorized to use the requested grant type."
 
 1. In the root organization, go to **Applications > New Application**.
 2. Choose **Standard-Based Application > OpenID Connect** (Traditional Web Application) and name it `AI Workspace`.
@@ -52,7 +52,7 @@ Note the client ID and client secret from the **Protocol** tab. The BFF needs bo
 
 ## Step 4: Register a system application for scope registration
 
-AI Workspace and the Platform API communicate using `ap:*` scopes. Register these scopes in Asgardeo before assigning them to users, using a dedicated system application.
+AI & Agent Control Plane and the Platform API communicate using `ap:*` scopes. Register these scopes in Asgardeo before assigning them to users, using a dedicated system application.
 
 1. Create a new OIDC application, for example named `AI Platform System`.
 2. Under **API Authorization**, add **API Resource Management API** and **Application Management API**.
@@ -86,7 +86,7 @@ AI Workspace and the Platform API communicate using `ap:*` scopes. Register thes
 
 This registers an API resource in Asgardeo that represents the Platform API, with all `ap:*` scopes registered under it. For local testing, the default `ASGARDEO_RESOURCE_IDENTIFIER=https://localhost:9243` works without changes.
 
-## Step 5: Link scopes to the AI Workspace application
+## Step 5: Link scopes to the AI & Agent Control Plane application
 
 1. Open the AI Workspace application you registered in Step 2.
 2. Under **API Authorization**, add the API resource you created in Step 4.
@@ -102,7 +102,7 @@ For each sub-organization that needs access:
 
 ## Step 7: Configure the Platform API
 
-AI Workspace and the Platform API share a single `configs/config.toml` file. The Platform API reads its own `[platform_api.*]` tables from it and ignores the `[ai_workspace.*]` tables, and AI Workspace does the reverse. Update the `[platform_api.auth]` section:
+AI & Agent Control Plane and the Platform API share a single `configs/config.toml` file. The Platform API reads its own `[platform_api.*]` tables from it and ignores the `[ai_workspace.*]` tables, and AI & Agent Control Plane does the reverse. Update the `[platform_api.auth]` section:
 
 ```toml
 [platform_api.auth]
@@ -122,7 +122,7 @@ org_handle   = "org_handle"
 
 `mode` selects exactly one Platform API auth mode, so setting it to `"idp"` stops the file-based login endpoint from being used. Asgardeo uses `org_id` as the claim for the organization UUID, while the Platform API defaults to `organization`. The claim name override above is required to bridge the two.
 
-## Step 8: Configure AI Workspace
+## Step 8: Configure AI & Agent Control Plane
 
 In the same `configs/config.toml`, update the `[ai_workspace.auth]` tables:
 
@@ -169,7 +169,7 @@ export APIP_AIW_AUTH_OIDC_CLIENT_SECRET
 
 Reading the value from a prompt keeps the secret out of your shell history and out of the process list.
 
-In production, supply the secret from a mounted secret file. Swap the token in `config.toml` for {% raw %}`'{{ file "/secrets/ai-workspace/oidc_client_secret" }}'`{% endraw %}, then mount the secret at that path on the AI Workspace service only. That path is one of the BFF's allowed file sources, and the Platform API can't read it. Resolution fails closed, so a missing or unreadable file aborts startup rather than falling back to an empty credential.
+In production, supply the secret from a mounted secret file. Swap the token in `config.toml` for {% raw %}`'{{ file "/secrets/ai-workspace/oidc_client_secret" }}'`{% endraw %}, then mount the secret at that path on the AI & Agent Control Plane service only. That path is one of the BFF's allowed file sources, and the Platform API can't read it. Resolution fails closed, so a missing or unreadable file aborts startup rather than falling back to an empty credential.
 
 Don't put the client secret in `api-platform.env`. Compose loads that file into every service, so the Platform API and the API Portal would receive a credential only the BFF needs. For local testing, set the variable in the shell you start the stack from, or in an environment file mounted on the `ai-workspace` service alone.
 
@@ -184,7 +184,7 @@ The Asgardeo token carries these claims through to the Platform API:
 | Claim | Purpose | Configured as |
 |-------|---------|----------------|
 | `sub` | User identity | N/A |
-| `org_id` | Organization UUID | `organization` in both `[ai_workspace.auth.claim_mappings]` (AI Workspace) and `[platform_api.auth.claim_mappings]` (Platform API) |
+| `org_id` | Organization UUID | `organization` in both `[ai_workspace.auth.claim_mappings]` (AI & Agent Control Plane) and `[platform_api.auth.claim_mappings]` (Platform API) |
 | `org_name` | Organization display name | `org_name` in both |
 | `org_handle` | Organization slug | `org_handle` in both |
 | `scope` | Space-separated `ap:*` scopes | Validated by the Platform API |

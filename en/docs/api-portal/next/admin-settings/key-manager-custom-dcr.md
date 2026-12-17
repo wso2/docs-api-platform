@@ -1,6 +1,6 @@
 ---
 title: "Set up any DCR-compatible key manager"
-description: "Use the custom driver to connect the API Portal & MCP Hub to any authorization server that implements RFC 7591 and RFC 7592, with Keycloak as a worked example."
+description: "Use the custom driver to connect the API Portal & AI Hub to any authorization server that implements RFC 7591 and RFC 7592, with Keycloak as a worked example."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/key-manager-custom-dcr/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/key-manager-custom-dcr.md
 tags:
@@ -8,21 +8,21 @@ tags:
   - api-portal
   - key-manager
   - keycloak
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-01
 content_type: "how-to"
 ---
 
 # Set up any DCR-compatible key manager
 
-The **`custom`** key manager type connects the API Portal & MCP Hub to any authorization server that implements the Dynamic Client Registration specifications. It assumes nothing beyond them and sends no vendor-specific fields, so it works with servers that have no driver of their own in the portal.
+The **`custom`** key manager type connects the API Portal & AI Hub to any authorization server that implements the Dynamic Client Registration specifications. It assumes nothing beyond them and sends no vendor-specific fields, so it works with servers that have no driver of their own in the portal.
 
 Use it when your key manager implements:
 
 - **[RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591)** — Dynamic Client Registration, for creating OAuth2 applications.
 - **[RFC 7592](https://datatracker.ietf.org/doc/html/rfc7592)** — the client configuration endpoint, for reading, updating and deleting them afterwards.
 
-If your key manager is ThunderID, WSO2 Identity Server or Asgardeo, use the driver built for it instead — those handle behaviour the specifications leave open. See [Key manager types](key-manager-integration.md#key-manager-types).
+If your key manager is ThunderID, Choreo Identity Server or Asgardeo, use the driver built for it instead — those handle behaviour the specifications leave open. See [Key manager types](key-manager-integration.md#key-manager-types).
 
 ## What the key manager has to provide
 

@@ -1,6 +1,6 @@
 ---
 title: "View Metrics in Grafana"
-description: "Access pre-built Grafana dashboards to view and explore API Platform Gateway component metrics."
+description: "Access pre-built Grafana dashboards to view and explore API Gateway component metrics."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/observability/metrics/viewing-metrics-in-grafana/
 md_url: https://wso2.com/api-platform/docs/api-gateway/1.2.0/observability/metrics/viewing-metrics-in-grafana.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - observability
   - metrics
   - grafana
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-06-17
 content_type: "how-to"
 ---

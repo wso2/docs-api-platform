@@ -1,13 +1,13 @@
 ---
 title: "Management API: MCP Proxy Management"
-description: "REST API reference for creating, listing, updating, and deleting MCP proxy configurations in API Platform Gateway."
+description: "REST API reference for creating, listing, updating, and deleting MCP proxy configurations in API Gateway."
 canonical_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/gateway-controller-management-api/mcp-proxy-management/
 md_url: https://wso2.com/api-platform/docs/api-gateway/2026.10.0/gateway-controller-management-api/mcp-proxy-management.md
 tags:
   - api-gateway
   - management-api
   - mcp
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-09-30
 content_type: "reference"
 ---

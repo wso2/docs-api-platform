@@ -8,7 +8,7 @@ tags:
   - guardrails
   - llm-proxy
   - policies
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-20
 content_type: "reference"
 ---
@@ -19,7 +19,7 @@ The gateway ships the guardrails below. Each one validates, filters, or transfor
 
 ## Available guardrails
 
-Guardrail policies are documented in the [Policy Hub](https://wso2.com/api-platform/policy-hub), the versioned reference for every API Platform policy. For policy categories and how policies chain, see the [Policy Hub overview](../../../policy-hub/overview.md).
+Guardrail policies are documented in the [Policy Hub](https://wso2.com/api-platform/policy-hub), the versioned reference for every API Management policy. For policy categories and how policies chain, see the [Policy Hub overview](../../../policy-hub/overview.md).
 
 | Guardrail | What it checks |
 |-----------|----------------|

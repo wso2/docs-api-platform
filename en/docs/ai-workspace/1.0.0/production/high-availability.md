@@ -1,6 +1,6 @@
 ---
 title: "Run in high availability"
-description: "Scale AI Workspace and the Platform API beyond one instance: move to a shared database, add replicas, keep sessions working with affinity, and survive node and host failures."
+description: "Scale AI & Agent Control Plane and the Platform API beyond one instance: move to a shared database, add replicas, keep sessions working with affinity, and survive node and host failures."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/high-availability/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/1.0.0/production/high-availability.md
 tags:
@@ -8,7 +8,7 @@ tags:
   - production
   - high-availability
   - scaling
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-21
 content_type: "how-to"
 ---
@@ -24,13 +24,13 @@ Work through the steps in order. Adding replicas before moving off SQLite corrup
 | Service | Holds state? | What lets it scale |
 |---------|--------------|--------------------|
 | Platform API | Yes, in its database | A shared PostgreSQL or SQL Server instance, instead of the SQLite file |
-| AI Workspace | Yes, in memory: user sessions | Session affinity, so each user keeps reaching the instance holding their session |
+| AI & Agent Control Plane | Yes, in memory: user sessions | Session affinity, so each user keeps reaching the instance holding their session |
 
 The Platform API coordinates across replicas through an event table in the shared database. Each replica polls it, so a change one replica makes reaches the others without direct communication between them.
 
 The following diagram shows the resulting topology, with both services replicated behind ClusterIP Services, an ingress in front, and the shared database behind:
 
-![Two AI Workspace pods and two Platform API pods behind ClusterIP Services, with an ingress in front and a shared database behind](../../../assets/img/ai-gateway/standalone-ai-workspace/production/kubernetes-high-availability.png)
+![Two AI & Agent Control Plane pods and two Platform API pods behind ClusterIP Services, with an ingress in front and a shared database behind](../../../assets/img/ai-gateway/standalone-ai-workspace/production/kubernetes-high-availability.svg)
 
 ## Step 1: Move to a shared database
 
@@ -73,7 +73,7 @@ For the configuration on each platform, see [Deploy on VMs](deploy-on-vms.md#ha-
 
 ## Step 6: Tune the health probes
 
-Both services answer a health endpoint: `/healthz` for AI Workspace, `/health` for the Platform API. The chart defaults suit a fast start. If your first start is slow, such as during a large schema migration, add a startup probe rather than lengthening the liveness delay. A startup probe gives the process time to come up without weakening the liveness check afterward.
+Both services answer a health endpoint: `/healthz` for AI & Agent Control Plane, `/health` for the Platform API. The chart defaults suit a fast start. If your first start is slow, such as during a large schema migration, add a startup probe rather than lengthening the liveness delay. A startup probe gives the process time to come up without weakening the liveness check afterward.
 
 For the configuration on each platform, see [Deploy on VMs](deploy-on-vms.md#ha-step-6-tune-the-health-probes), [Deploy on Kubernetes](deploy-on-kubernetes.md#ha-step-6-tune-the-health-probes), and [Deploy on OpenShift](openshift.md#openshift-ha-step-6-tune-the-health-probes).
 
@@ -86,5 +86,5 @@ For the configuration on each platform, see [Deploy on VMs](deploy-on-vms.md#ha-
 ## Related
 
 - [Connect a database to the Platform API](../setting-up/database.md): the shared database this page depends on
-- [Expose AI Workspace](expose-the-workspace.md): the ingress that carries the affinity settings
+- [Expose AI & Agent Control Plane](expose-the-workspace.md): the ingress that carries the affinity settings
 - [Operate the deployment](operate.md): rolling upgrades across replicas

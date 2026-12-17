@@ -6,7 +6,7 @@ md_url: https://wso2.com/api-platform/docs/ai-workspace/next/platform-api/mcp-pr
 tags:
   - ai-workspace
   - platform-api
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-07
 content_type: "reference"
 ---

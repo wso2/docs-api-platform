@@ -1,13 +1,13 @@
 ---
 title: "LLM Provider Templates"
-description: "Reference for LLM Provider Templates in API Platform AI Gateway, covering built-in templates for OpenAI, Anthropic, Gemini, and more."
+description: "Reference for LLM Provider Templates in AI Gateway, covering built-in templates for OpenAI, Anthropic, Gemini, and more."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/reference/llm-templates/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/1.2.0/reference/llm-templates.md
 tags:
   - ai-gateway
   - llm
   - reference
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-08-17
 content_type: "reference"
 ---
@@ -26,7 +26,7 @@ This page is the reference for that extraction mechanism: which templates ship, 
 
 ## Out-of-the-Box Supported Templates
 
-The API Platform Gateway ships with the following pre-configured LLM provider templates that platform administrators can use immediately without any additional configuration:
+The API Gateway ships with the following pre-configured LLM provider templates that platform administrators can use immediately without any additional configuration:
 
 | Template ID | Display Name | Provider |
 |-------------|--------------|----------|

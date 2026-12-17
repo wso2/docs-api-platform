@@ -1,6 +1,6 @@
 ---
 title: "Deploy on OpenShift with the Gateway Operator"
-description: "Install the API Platform Gateway Operator on Red Hat OpenShift for AI Gateway, and create gateways and APIs that you expose through OpenShift Routes."
+description: "Install the API Gateway Operator on Red Hat OpenShift for AI Gateway, and create gateways and APIs that you expose through OpenShift Routes."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/2026.10.0/setup-and-deployment/openshift/gateway-operator/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/2026.10.0/setup-and-deployment/openshift/gateway-operator.md
 tags:
@@ -10,19 +10,19 @@ tags:
   - operator
   - deployment
   - helm
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-10-24
 content_type: "how-to"
 ---
 
 # Deploy AI Gateway on OpenShift with the Gateway Operator
 
-This guide explains how to run the Gateway Operator on Red Hat OpenShift to create AI Gateways. It's intended for platform engineers who install the operator and create gateways with it. The gateways it creates run the same gateway chart as a standalone AI Gateway, so the AI-specific settings in [AI traffic on OpenShift](openshift-standalone.md#ai-traffic), such as Route timeouts for streaming responses and the connection to AI Workspace, apply to them too. Set them through the gateway's ConfigMap, or through the operator's `gateway.values` for every gateway.
+This guide explains how to run the Gateway Operator on Red Hat OpenShift to create AI Gateways. It's intended for platform engineers who install the operator and create gateways with it. The gateways it creates run the same gateway chart as a standalone AI Gateway, so the AI-specific settings in [AI traffic on OpenShift](openshift-standalone.md#ai-traffic), such as Route timeouts for streaming responses and the connection to AI & Agent Control Plane, apply to them too. Set them through the gateway's ConfigMap, or through the operator's `gateway.values` for every gateway.
 
 The Gateway Operator manages gateways and APIs through Kubernetes resources, and supports two resource models:
 
 - **Kubernetes Gateway API resources:** `GatewayClass`, `Gateway`, and `HTTPRoute`. The operator reconciles the `Gateway` resources whose `gatewayClassName` it manages.
-- **WSO2 API Platform custom resources:** `APIGateway` for gateways, and resources such as `RestApi`, `Mcp`, and `LlmProvider` for the APIs that run on them.
+- **Choreo API Management custom resources:** `APIGateway` for gateways, and resources such as `RestApi`, `Mcp`, and `LlmProvider` for the APIs that run on them.
 
 For either model, the operator installs the gateway Helm chart for each gateway and deploys the APIs to the matching gateways.
 

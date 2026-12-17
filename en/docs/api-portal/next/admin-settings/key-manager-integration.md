@@ -1,5 +1,5 @@
 ---
-title: "Configure key managers in the API Portal & MCP Hub"
+title: "Configure key managers in the API Portal & AI Hub"
 description: "Register the OAuth2 key managers that issue access tokens for your APIs, from the Settings page or from the portal's configuration file."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/key-manager-integration/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/key-manager-integration.md
@@ -7,14 +7,14 @@ tags:
   - cloud
   - api-portal
   - key-manager
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-11-01
 content_type: "how-to"
 ---
 
 # Key managers
 
-A **key manager** is the OAuth2 authorization server that issues access tokens for OAuth2-secured APIs. Registering one tells the API Portal & MCP Hub where to send token requests, and — when the key manager supports [Dynamic Client Registration](https://datatracker.ietf.org/doc/html/rfc7591) — lets the portal create OAuth2 applications on a developer's behalf.
+A **key manager** is the OAuth2 authorization server that issues access tokens for OAuth2-secured APIs. Registering one tells the API Portal & AI Hub where to send token requests, and — when the key manager supports [Dynamic Client Registration](https://datatracker.ietf.org/doc/html/rfc7591) — lets the portal create OAuth2 applications on a developer's behalf.
 
 ## Two ways a developer gets keys
 
@@ -84,7 +84,7 @@ Rows marked **In the portal** apply only when the portal registers applications.
 | Type | Use for |
 |---|---|
 | `thunderid` | ThunderID. A short property list tuned to that key manager — see [Set up ThunderID](key-manager-thunder.md). |
-| `wso2is` | WSO2 Identity Server, using its DCR v1.1 API. |
+| `wso2is` | Choreo Identity Server, using its DCR v1.1 API. |
 | `asgardeo` | Asgardeo. |
 | `custom` | Any key manager implementing RFC 7591 and RFC 7592, with no driver of its own — see [Set up any DCR-compatible key manager](key-manager-custom-dcr.md). |
 | `provision` | No registration at all: developers import a client ID they created elsewhere. |

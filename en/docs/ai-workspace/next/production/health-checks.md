@@ -1,6 +1,6 @@
 ---
 title: "Health Checks"
-description: "Platform API and AI Workspace health endpoints, what they check, and how to use them in Kubernetes probes, load balancers, and monitoring."
+description: "Platform API and AI & Agent Control Plane health endpoints, what they check, and how to use them in Kubernetes probes, load balancers, and monitoring."
 canonical_url: https://wso2.com/api-platform/docs/ai-workspace/next/production/health-checks/
 md_url: https://wso2.com/api-platform/docs/ai-workspace/next/production/health-checks.md
 tags:
@@ -8,19 +8,19 @@ tags:
   - platform-api
   - health-check
   - deployment
-author: WSO2 API Platform Documentation Team
+author: Choreo AI & Agent Management Documentation Team
 last_updated: 2026-11-20
 content_type: "how-to"
 ---
 
 # Health checks
 
-This page is for platform operators who point Kubernetes probes, load balancers, or monitors at an AI Workspace deployment. Both services answer health endpoints without authentication:
+This page is for platform operators who point Kubernetes probes, load balancers, or monitors at an AI & Agent Control Plane deployment. Both services answer health endpoints without authentication:
 
 | Service | Endpoint | Port |
 |---------|----------|------|
 | Platform API | `/health` (liveness), `/ready` (readiness) | `9243` (HTTPS) |
-| AI Workspace | `/healthz` | `9643` (HTTPS) |
+| AI & Agent Control Plane | `/healthz` | `9643` (HTTPS) |
 
 The endpoints sit outside the path prefix, so a probe can reach a container directly. The rest of this page covers the Platform API endpoints, which check the database the whole deployment depends on.
 
@@ -164,7 +164,7 @@ Only the connection's peer address counts, so keep the addresses your probes and
 
 === "Load balancers and monitors"
 
-    - Point the load balancer's health check at `https://<host>:9243/ready` on the Platform API and at `https://<host>:9643/healthz` on AI Workspace. Configure it to remove an instance that fails.
+    - Point the load balancer's health check at `https://<host>:9243/ready` on the Platform API and at `https://<host>:9643/healthz` on AI & Agent Control Plane. Configure it to remove an instance that fails.
     - Treat `503` and a refused connection as unhealthy.
     - Alert when the `database` check is down for longer than a short outage you're willing to absorb.
 

@@ -7,14 +7,14 @@ tags:
   - api-gateway
   - health-check
   - deployment
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-07-31
 content_type: "how-to"
 ---
 
 # Health checks for the Gateway Controller and Gateway Runtime
 
-This guide is for developers and platform operators wiring liveness and readiness checks for the API Platform Gateway into Docker Compose or Kubernetes. The Gateway Controller and the Gateway Runtime each expose HTTP endpoints that report whether that component is ready to handle traffic.
+This guide is for developers and platform operators wiring liveness and readiness checks for the API Gateway into Docker Compose or Kubernetes. The Gateway Controller and the Gateway Runtime each expose HTTP endpoints that report whether that component is ready to handle traffic.
 
 The gateway has three health surfaces:
 
