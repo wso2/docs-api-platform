@@ -1403,6 +1403,7 @@ nav:
                     - Key Managers: api-portal/next/admin-settings/key-manager-integration.md
                     - Set Up ThunderID as a Key Manager: api-portal/next/admin-settings/key-manager-thunder.md
                     - Set Up Any DCR-Compatible Key Manager: api-portal/next/admin-settings/key-manager-custom-dcr.md
+                - Access Keys: api-portal/next/admin-settings/access-keys.md
                 - Webhook Integration: api-portal/next/admin-settings/webhook-integration.md
             - Appearance:
                 - Theming: api-portal/next/admin-settings/theming.md
@@ -1447,6 +1448,7 @@ nav:
                 - API Workflows: api-portal/next/rest-api/api-workflows.md
                 - Webhook Subscribers: api-portal/next/rest-api/webhook-subscribers.md
                 - Webhook Events: api-portal/next/rest-api/webhook-events.md
+                - Access Keys: api-portal/next/rest-api/access-keys.md
                 - Schemas: api-portal/next/rest-api/schemas.md
             - Webhook Event Catalog: api-portal/next/references/webhook-event-catalog.md
             - Get a Bearer Token via curl: api-portal/next/references/get-a-bearer-token-via-curl.md

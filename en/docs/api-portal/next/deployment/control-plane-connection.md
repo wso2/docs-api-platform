@@ -9,7 +9,7 @@ tags:
   - deployment
   - platform-api
 author: Choreo API Management Documentation Team
-last_updated: 2026-10-21
+last_updated: 2026-12-17
 content_type: "how-to"
 ---
 
@@ -56,6 +56,10 @@ Every portal pod runs its own webhook dispatcher and delivery worker, all claimi
 
 A delivery whose pod dies mid-flight is not lost: one left `IN_FLIGHT` for more than five minutes is marked `FAILED` and re-enters the queue on the next cycle. That recovery sweep is scoped to the organization, so pods serving other organizations never reset each other's genuinely in-flight work.
 
+## Publishing into the portal
+
+The calls above go out from the portal. Publishing goes the other way: a control plane, such as the Platform API or the AI Control Plane, calls the portal's REST API to publish its APIs and MCP servers into an organization. It authenticates with an **Access Key**, which an admin of that organization creates in **Settings** → **Access Keys** and pastes into the control plane. The key decides which organization the control plane publishes into. See [Access Keys](../admin-settings/access-keys.md).
+
 ## Local authentication (development only)
 
 This is the portal's one and only outbound call to a Platform API, and production deployments don't make it. The built-in login form posts credentials to the Platform API's portal login endpoint and verifies the returned RS256 token against that component's public key. The portal needs the Platform API's URL, reached over the cluster or Compose network by its Service name and container port, and the Platform API's public key. For the configuration on each platform, see [Deploy on VMs](deploy-on-vms.md#local-authentication), [Deploy on Kubernetes](deploy-on-kubernetes.md#local-authentication), and [Deploy on OpenShift](openshift.md#local-authentication).
@@ -67,5 +71,6 @@ Two details matter if you do run it. Skipping TLS verification on that hop (`ins
 ## Related
 
 - [Webhook integration](../admin-settings/webhook-integration.md): registering and verifying subscribers
+- [Access Keys](../admin-settings/access-keys.md): let a control plane publish into an organization
 - [Authentication](../setting-up/authentication/overview.md): why production uses an identity provider
 - [Security Hardening](security-hardening.md): the identity-provider configuration that replaces local auth
