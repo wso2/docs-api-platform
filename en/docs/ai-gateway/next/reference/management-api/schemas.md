@@ -960,6 +960,51 @@ Details of an API key
 |status|string|true|none|none|
 |message|string|true|none|none|
 
+## SubscriptionPlanCondition
+
+<a id="schemasubscriptionplancondition"></a>
+<a id="schema_SubscriptionPlanCondition"></a>
+<a id="tocSsubscriptionplancondition"></a>
+<a id="tocssubscriptionplancondition"></a>
+
+```json
+{
+  "id": "requests",
+  "type": "request-count",
+  "params": {
+    "limits": [
+      {
+        "count": 100,
+        "timeAmount": 1,
+        "timeUnit": "MINUTE"
+      }
+    ],
+    "onExceed": "reject"
+  }
+}
+
+```
+
+One condition of a subscription plan. A built-in condition (request-count, tool-call-count,<br>token-count) has the id its type fixes (requests, tool-calls, tokens) and<br>its limits as params: {"limits": [{"count", "timeAmount", "timeUnit"}], "onExceed", "tokenType"},<br>with timeUnit one of MINUTE, HOUR, DAY or MONTH, and tokenType for token-count only.<br>A custom condition has an id of its own and key-value pairs as params.
+
+#### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|false|none|none|
+|type|string|true|none|none|
+|params|object|true|none|none|
+|» **additionalProperties**|any|false|none|none|
+
+##### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|request-count|
+|type|tool-call-count|
+|type|token-count|
+|type|custom|
+
 ## SubscriptionPlanCreateRequest
 
 <a id="schemasubscriptionplancreaterequest"></a>
@@ -971,11 +1016,23 @@ Details of an API key
 {
   "planName": "Gold",
   "billingPlan": "COMMERCIAL",
-  "stopOnQuotaReach": true,
-  "throttleLimitCount": 1000,
-  "throttleLimitUnit": "Hour",
-  "expiryTime": "2026-12-31T23:59:59Z",
-  "status": "ACTIVE"
+  "status": "ACTIVE",
+  "conditions": [
+    {
+      "id": "requests",
+      "type": "request-count",
+      "params": {
+        "limits": [
+          {
+            "count": 1000,
+            "timeAmount": 1,
+            "timeUnit": "HOUR"
+          }
+        ],
+        "onExceed": "reject"
+      }
+    }
+  ]
 }
 
 ```
@@ -989,6 +1046,7 @@ Details of an API key
 |stopOnQuotaReach|boolean|false|none|none|
 |throttleLimitCount|integer|false|none|none|
 |throttleLimitUnit|string|false|none|none|
+|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions, enforced by the policies attached to an API. A plan has at most 20<br>conditions: at most one of each built-in type (request-count, tool-call-count, token-count),<br>and custom conditions for the rest. Send either conditions or the throttle limit fields, not both.|
 |expiryTime|string(date-time)|false|none|none|
 |status|string|false|none|none|
 
@@ -1012,27 +1070,41 @@ Details of an API key
 
 ```json
 {
-  "planName": "string",
-  "billingPlan": "string",
-  "stopOnQuotaReach": true,
-  "throttleLimitCount": 0,
-  "throttleLimitUnit": "Min",
-  "expiryTime": "2019-08-24T14:15:22Z",
-  "status": "ACTIVE"
+  "planName": "Gold",
+  "billingPlan": "COMMERCIAL",
+  "conditions": [
+    {
+      "id": "requests",
+      "type": "request-count",
+      "params": {
+        "limits": [
+          {
+            "count": 1000,
+            "timeAmount": 1,
+            "timeUnit": "HOUR"
+          }
+        ],
+        "onExceed": "reject"
+      }
+    }
+  ]
 }
 
 ```
+
+Partial update. Fields that are omitted are left unchanged.
 
 #### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|planName|string|false|none|none|
-|billingPlan|string|false|none|none|
+|planName|string|false|none|New plan name. Must not be empty or already used by another plan. APIs refer to plans<br>by name, so an API that lists the old name no longer accepts this plan after a rename.|
+|billingPlan|string¦null|false|none|Send an explicit null (or an empty string) to remove the billing plan.|
 |stopOnQuotaReach|boolean|false|none|none|
-|throttleLimitCount|integer|false|none|none|
-|throttleLimitUnit|string|false|none|none|
-|expiryTime|string(date-time)|false|none|none|
+|throttleLimitCount|integer¦null|false|none|Set together with throttleLimitUnit. Send an explicit null for both fields to remove the<br>request limit. On a plan with conditions this removes only its request-count condition;<br>other conditions, such as tool-call-count, stay. To remove every limit, send conditions: [].|
+|throttleLimitUnit|string¦null|false|none|Set together with throttleLimitCount. Send an explicit null for both fields to remove the<br>request limit (see throttleLimitCount).|
+|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions, enforced by the policies attached to an API. A plan has at most 20<br>conditions: at most one of each built-in type (request-count, tool-call-count, token-count),<br>and custom conditions for the rest. An omitted conditions leaves them unchanged and [] removes them all. Send either conditions or<br>the throttle limit fields, not both. The throttle limit fields alone change only the<br>request-count condition.|
+|expiryTime|string(date-time)¦null|false|none|Send an explicit null to remove the expiry time.|
 |status|string|false|none|none|
 
 ##### Enumerated Values
@@ -1061,6 +1133,22 @@ Details of an API key
   "stopOnQuotaReach": true,
   "throttleLimitCount": 0,
   "throttleLimitUnit": "string",
+  "conditions": [
+    {
+      "id": "requests",
+      "type": "request-count",
+      "params": {
+        "limits": [
+          {
+            "count": 100,
+            "timeAmount": 1,
+            "timeUnit": "MINUTE"
+          }
+        ],
+        "onExceed": "reject"
+      }
+    }
+  ],
   "expiryTime": "2019-08-24T14:15:22Z",
   "gatewayId": "string",
   "status": "ACTIVE",
@@ -1080,6 +1168,7 @@ Details of an API key
 |stopOnQuotaReach|boolean|false|none|none|
 |throttleLimitCount|integer|false|none|none|
 |throttleLimitUnit|string|false|none|none|
+|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions. A plan saved before conditions shows its throttle limit as a<br>request-count condition. The throttle limit fields are the plan's single limit, for<br>subscription-validation v1.|
 |expiryTime|string(date-time)|false|none|none|
 |gatewayId|string|false|none|none|
 |status|string|false|none|none|
@@ -1110,6 +1199,22 @@ Details of an API key
       "stopOnQuotaReach": true,
       "throttleLimitCount": 0,
       "throttleLimitUnit": "string",
+      "conditions": [
+        {
+          "id": "requests",
+          "type": "request-count",
+          "params": {
+            "limits": [
+              {
+                "count": 100,
+                "timeAmount": 1,
+                "timeUnit": "MINUTE"
+              }
+            ],
+            "onExceed": "reject"
+          }
+        }
+      ],
       "expiryTime": "2019-08-24T14:15:22Z",
       "gatewayId": "string",
       "status": "ACTIVE",
@@ -1138,6 +1243,7 @@ Details of an API key
 
 ```json
 {
+  "externalRefId": "apim-sub-7f1c2a9e",
   "apiId": "c9f2b6ae-1234-5678-9abc-def012345678",
   "subscriptionToken": "sub-token-abc123xyz",
   "applicationId": "string",
@@ -1153,6 +1259,7 @@ Details of an API key
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|externalRefId|string|false|none|Optional caller-supplied reference ID. When provided, it is used as the subscription ID<br>instead of a gateway-generated one. Must be unique within the gateway.|
 |apiId|string|true|none|API identifier (deployment ID or handle)|
 |subscriptionToken|string|true|none|Opaque subscription token for API invocation (required; stored as hash only)|
 |applicationId|string|false|none|Application identifier (from DevPortal/STS). Optional for token-based subscriptions.|
@@ -1178,16 +1285,22 @@ Details of an API key
 
 ```json
 {
-  "status": "ACTIVE"
+  "status": "ACTIVE",
+  "subscriptionPlanId": "string",
+  "subscriptionToken": "string"
 }
 
 ```
+
+Partial update. Fields that are omitted are left unchanged.
 
 #### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |status|string|false|none|none|
+|subscriptionPlanId|string¦null|false|none|Subscription plan UUID. The plan must exist, be ACTIVE and be enabled for the subscribed API.<br>Send an explicit null to remove the plan from the subscription.|
+|subscriptionToken|string|false|write-only|New opaque subscription token. Rotates the token in place.|
 
 ##### Enumerated Values
 
@@ -1207,6 +1320,7 @@ Details of an API key
 ```json
 {
   "id": "string",
+  "externalRefId": "string",
   "apiId": "string",
   "applicationId": "string",
   "subscriptionToken": "string",
@@ -1226,6 +1340,7 @@ Details of an API key
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |id|string|false|none|none|
+|externalRefId|string|false|none|Caller-facing reference ID of the subscription.|
 |apiId|string|false|none|none|
 |applicationId|string|false|none|none|
 |subscriptionToken|string|false|none|Opaque subscription token (returned only on create; use Platform-API to retrieve for existing subscriptions)|
@@ -1257,6 +1372,7 @@ Details of an API key
   "subscriptions": [
     {
       "id": "string",
+      "externalRefId": "string",
       "apiId": "string",
       "applicationId": "string",
       "subscriptionToken": "string",
@@ -1433,6 +1549,9 @@ and
       "params": {}
     }
   ],
+  "subscriptionPlans": [
+    "string"
+  ],
   "tools": [
     {
       "name": "string",
@@ -1506,6 +1625,7 @@ continued
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |policies|[[Policy](#schemapolicy)]|false|none|List of MCP Proxy level policies applied|
+|subscriptionPlans|[string]|false|none|Names of the subscription plans this MCP proxy offers. A subscription to the proxy that names a plan must name one of them; a subscription may also have no plan, and an update can remove its plan by sending subscriptionPlanId as null. When empty, any active plan can be used.|
 |tools|[[MCPTool](#schemamcptool)]|false|none|none|
 |resources|[[MCPResource](#schemamcpresource)]|false|none|none|
 |prompts|[[MCPPrompt](#schemamcpprompt)]|false|none|none|

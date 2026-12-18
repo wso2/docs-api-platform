@@ -50,7 +50,7 @@ Navigate to **Settings** and select **Subscription Plans** under **MANAGE**. Eac
 
     - Enter the count and its window, for example `100` per `1` **Minute**. Windows are in minutes, hours, days, or months.
     - Click **+ Add limit** for another window, for example `5000` per `1` **Day**. A condition has one to ten limits, and no two can cover the same length of time.
-    - Turn on **Block requests when quota is reached** to reject requests over the limit with `429`. Turn it off to let them through. The gateway counts tokens after each response, so the request that uses up a token quota succeeds, and later requests are rejected.
+    - Turn on **Block requests when quota is reached** to reject requests over the limit with `429`. Turn it off to let them through. The gateway counts tokens after each response, so the request that uses up a token quota succeeds, and later requests are rejected while blocking is on.
     - For a token count, choose **Tokens counted**: **Total tokens**, **Prompt tokens**, or **Completion tokens**.
 
 6. For a custom condition, enter the following:

@@ -56,14 +56,14 @@ You can choose only a free, current plan that the API offers. Paid and deprecate
 1. In the subscription's actions menu, select **Suspend**, or **Resume** for a suspended subscription.
 2. Click **Suspend** or **Resume** to confirm.
 
-A suspended subscription's token stops working at the gateways until you resume it. Nothing is deleted. The change reaches the gateways through the portal's webhook to the control plane. A delivery is attempted once, with no retry, so if it fails, the token keeps working at the gateways. Check the delivery history, see [Webhook Events](../rest-api/webhook-events.md). You can't suspend a paid subscription, because the billing provider keeps charging it. Unsubscribe it instead.
+A suspended subscription's token stops working at the gateways until you resume it. Nothing is deleted. The change reaches the gateways through the portal's webhook to the control plane. A delivery is attempted once, with no retry. If a suspension's delivery fails, the token keeps working at the gateways. If a resumption's delivery fails, the token stays blocked. Check the delivery history, see [Webhook Events](../rest-api/webhook-events.md). You can't suspend a paid subscription, because the billing provider keeps charging it. Unsubscribe it instead.
 
 ## Unsubscribe a subscription
 
 1. In the subscription's actions menu, select **Unsubscribe**.
 2. Click **Unsubscribe** to confirm.
 
-A free subscription is removed, and its token stops working at the gateways once the webhook delivery to the control plane succeeds. You can't undo this. A paid subscription is cancelled with the billing provider:
+A free subscription is removed. Its token stops working once the deletion reaches the gateways through the webhook to the control plane. If that delivery fails, the token keeps working at the gateways. You can't undo this. A paid subscription is cancelled with the billing provider:
 
 - On a plan charged a flat fee, it stays active, and its token keeps working, until the end of the period already paid for.
 - On a plan charged by usage, it ends right away.
