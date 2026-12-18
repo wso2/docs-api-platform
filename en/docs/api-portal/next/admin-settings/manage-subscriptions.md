@@ -56,14 +56,14 @@ You can choose only a free, current plan that the API offers. Paid and deprecate
 1. In the subscription's actions menu, select **Suspend**, or **Resume** for a suspended subscription.
 2. Click **Suspend** or **Resume** to confirm.
 
-A suspended subscription's token stops working once each gateway applies the change, and stays blocked until you resume it. Nothing is deleted. The change is sent to the API Control Plane once, without retrying. If it doesn't get through, the gateways keep the token's previous state: it keeps working after a failed suspension, and stays blocked after a failed resumption only if the earlier suspension got through. The delivery history in [Webhook Events](../rest-api/webhook-events.md) shows whether the change reached the API Control Plane. The gateways apply it after that. You can't suspend a paid subscription, because the billing provider keeps charging it. Unsubscribe it instead.
+A suspended subscription's token stops working once each gateway applies the change, and stays blocked until you resume it. Nothing is deleted. The change is sent to the API Control Plane once, without retrying. If it doesn't get through, the gateways keep the token's previous state, working or blocked. The delivery history in [Webhook Events](../rest-api/webhook-events.md) records the outcome of each attempt. A timed-out attempt is recorded as failed, but the change might still have reached the API Control Plane. You can't suspend a paid subscription, because the billing provider keeps charging it. Unsubscribe it instead.
 
 ## Unsubscribe a subscription
 
 1. In the subscription's actions menu, select **Unsubscribe**.
 2. Click **Unsubscribe** to confirm.
 
-A free subscription is removed, and its token stops working once each gateway applies the change. As with suspending, if the change doesn't get through to the API Control Plane, the token keeps working. You can't undo this. A paid subscription is cancelled with the billing provider:
+A free subscription is removed, and its token stops working once each gateway applies the change. As with suspending, if the change doesn't get through to the API Control Plane, the gateways keep the token's previous state, working or blocked. You can't undo this. A paid subscription is cancelled with the billing provider:
 
 - On a plan charged a flat fee, it stays active, and its token keeps working, until the end of the period already paid for.
 - On a plan charged by usage, it ends right away.
