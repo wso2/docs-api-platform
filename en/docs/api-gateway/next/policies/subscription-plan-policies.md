@@ -25,8 +25,6 @@ A subscription plan limits what each subscriber can use through its conditions. 
 
 `subscription-validation` v1 is unchanged: it checks the subscription and enforces the plan's single request limit itself.
 
-For how plans and conditions are defined, see [Subscription plans overview](../../../api-control-plane/next/subscription-plans/overview.md).
-
 ## Attach the policies
 
 Put `subscription-validation` v2 before the rate-limit policies. If the API uses an authentication policy that records the caller's application, such as an API key or JWT authentication policy, put that policy before `subscription-validation`. When no subscription token is sent, `subscription-validation` then uses that application. Each rate-limit policy enforces one kind of condition. It lets the request through when the subscriber's plan has no condition of its kind.
@@ -85,7 +83,7 @@ When no token is sent, the policy uses the application identity that an earlier 
 
 - Every limit of a condition applies, so the strictest window decides. A month is counted as 30 days.
 - Counters are kept per subscription and per condition, and are shared by all the API's operations.
-- When the limits a gateway holds for a plan change, the new limits apply at once, with fresh counters. For example, the limits change through the gateway's management API or the gateway operator. A plan managed in the control plane can't change its limits while a publication offers it or it has subscriptions. See [When changes take effect](../../../api-control-plane/next/subscription-plans/overview.md#when-changes-take-effect).
+- When the limits a gateway holds for a plan change, the new limits apply at once, with fresh counters. For example, the limits change through the gateway's management API or the gateway operator. A plan managed in the control plane can't change its limits while a publication offers it or it has subscriptions.
 - A plan with no conditions, or with no condition of a policy's kind, isn't limited by that policy. For a plan created before conditions, `subscription-validation` v2 records its throttle limit as a request count condition.
 
 | `onExceed` (**Block requests when quota is reached**) | Response |
@@ -209,7 +207,7 @@ To write the policy:
         To stay short, the example reads the zone from the client's `X-Zone` header, so a client could send any zone. In a real policy, take the zone from a source the client can't set. For example, use a header that a trusted proxy in front of the gateway removes from the request and sets itself.
 
 3. Build the policy into your gateway. See [Add the policies to the gateway build](#add-the-policies-to-the-gateway-build), and [Writing a Custom Policy](custom-policies/writing-a-custom-policy.md).
-4. Attach it to the API, after `subscription-validation` v2. See [Enforce a custom condition](../../../api-control-plane/next/subscription-plans/attach-plans-to-an-api.md#enforce-a-custom-condition).
+4. Attach it to the API, after `subscription-validation` v2.
 
 ## Configure counting
 
@@ -260,7 +258,7 @@ For more information, see [Building Gateway with Custom Policies](custom-policie
 
     If every plan on the API is unlimited, with no conditions and no throttle limit, v2 needs no rate-limit policy.
 
-1. Change `subscription-validation` to `version: v2`. Its parameters are the same as v1. In the API Control Plane console, follow [Move an API to `subscription-validation` v2](../../../api-control-plane/next/subscription-plans/attach-plans-to-an-api.md#move-an-api-to-subscription-validation-v2) instead.
+1. Change `subscription-validation` to `version: v2`. Its parameters are the same as v1.
 2. If the API's plans have request limits, add `subscription-request-ratelimit` v1 after it. This step is mandatory for those plans: under v2, it's what enforces their request limits.
 3. On MCP proxies whose plans limit tool calls, add `subscription-tool-ratelimit` v1. On LLM APIs whose plans limit tokens, add `subscription-token-ratelimit` v1.
 4. Redeploy the API.

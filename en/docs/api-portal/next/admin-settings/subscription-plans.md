@@ -116,7 +116,7 @@ Create the plan first, or correct the handle, and publish again. A rejected crea
 
 You can take a plan off an API even when it has subscriptions. Its subscribers keep the plan, and the API's page shows it to them as **No longer offered**. New subscriptions and plan changes use only the plans the API offers.
 
-APIs published from the API Control Plane bring the plans their publisher chose. See [Attach subscription plans to an API](../../../api-control-plane/next/subscription-plans/attach-plans-to-an-api.md).
+APIs published from the API Control Plane bring the plans their publisher chose.
 
 ## Plans created before conditions
 
@@ -129,4 +129,4 @@ Plans saved by earlier releases keep working after the upgrade:
 | Event or bandwidth limits | Not shown. Gateways didn't enforce them before the upgrade either. |
 
 !!! warning "PostgreSQL and SQL Server"
-    Before you start the upgraded portal, run its migration script for your database: `postgres.sql` or `sqlserver.sql`, under `portals/api-portal/migrations/storage/next/`. The script is safe to run again. Until the script has run, plans keep their request and total token limits. Other conditions, limits that let requests through, and plan deprecation are refused with `503`. For more information, see [Upgrade plans created before this version (conditions)](../../../api-control-plane/next/subscription-plans/upgrade-existing-plans.md).
+    Before you start the upgraded portal, run its migration script for your database: `postgres.sql` or `sqlserver.sql`, under `portals/api-portal/migrations/storage/next/`. The script is safe to run again. Until the script has run, plans keep their request and total token limits. Other conditions, limits that let requests through, and plan deprecation are refused with `503`.
