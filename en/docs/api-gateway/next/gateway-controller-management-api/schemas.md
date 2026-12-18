@@ -1170,6 +1170,60 @@ Details of an API key
 |status|string|true|none|none|
 |message|string|true|none|none|
 
+## SubscriptionPlanCondition
+
+<a id="schemasubscriptionplancondition"></a>
+<a id="schema_SubscriptionPlanCondition"></a>
+<a id="tocSsubscriptionplancondition"></a>
+<a id="tocssubscriptionplancondition"></a>
+
+```json
+{
+  "id": "requests",
+  "type": "request-count",
+  "params": {
+    "limits": [
+      {
+        "count": 100,
+        "timeAmount": 1,
+        "timeUnit": "MINUTE"
+      }
+    ],
+    "onExceed": "reject"
+  }
+}
+
+```
+
+One condition of a subscription plan. A built-in condition (`request-count`, `tool-call-count`,
+`token-count`) has the `id` its type fixes (`requests`, `tool-calls`, `tokens`). Its `params` hold its limits:
+
+- `limits`: a list of windows, each with `count`, `timeAmount` (default `1`), and `timeUnit`. `timeUnit` is one of `MINUTE`, `HOUR`, `DAY`, or `MONTH`.
+- `onExceed`: `reject` (the default) answers `429` once a window is used up. `allow` lets requests through and reports them as over quota.
+- `tokenType`, for `token-count` only: `total` (the default), `prompt`, or `completion`.
+
+For example: `{"limits": [{"count": 100, "timeAmount": 1, "timeUnit": "MINUTE"}], "onExceed": "reject"}`.
+Both `onExceed` values depend on the rate limiter. When it can't count, for example while its Redis store is unavailable
+with the default failure mode, requests pass uncounted and aren't reported as over quota.
+A custom condition has an `id` of its own and key-value pairs as `params`.
+
+#### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|false|none|none|
+|type|string|true|none|none|
+|params|object|true|none|none|
+
+##### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|request-count|
+|type|tool-call-count|
+|type|token-count|
+|type|custom|
+
 ## SubscriptionPlanCreateRequest
 
 <a id="schemasubscriptionplancreaterequest"></a>
@@ -1181,11 +1235,23 @@ Details of an API key
 {
   "planName": "Gold",
   "billingPlan": "COMMERCIAL",
-  "stopOnQuotaReach": true,
-  "throttleLimitCount": 1000,
-  "throttleLimitUnit": "Hour",
-  "expiryTime": "2026-12-31T23:59:59Z",
-  "status": "ACTIVE"
+  "status": "ACTIVE",
+  "conditions": [
+    {
+      "id": "requests",
+      "type": "request-count",
+      "params": {
+        "limits": [
+          {
+            "count": 1000,
+            "timeAmount": 1,
+            "timeUnit": "HOUR"
+          }
+        ],
+        "onExceed": "reject"
+      }
+    }
+  ]
 }
 
 ```
@@ -1199,6 +1265,7 @@ Details of an API key
 |stopOnQuotaReach|boolean|false|none|none|
 |throttleLimitCount|integer|false|none|none|
 |throttleLimitUnit|string|false|none|none|
+|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions, enforced by the policies attached to an API. A plan has at most 20<br>conditions: at most one of each built-in type (request-count, tool-call-count, token-count),<br>and custom conditions for the rest. Send either conditions or the throttle limit fields, not both. With conditions, don't send stopOnQuotaReach: set onExceed on the request-count condition instead.|
 |expiryTime|string(date-time)|false|none|none|
 |status|string|false|none|none|
 
@@ -1222,13 +1289,24 @@ Details of an API key
 
 ```json
 {
-  "planName": "string",
-  "billingPlan": "string",
-  "stopOnQuotaReach": true,
-  "throttleLimitCount": 0,
-  "throttleLimitUnit": "Min",
-  "expiryTime": "2019-08-24T14:15:22Z",
-  "status": "ACTIVE"
+  "planName": "Gold",
+  "billingPlan": "COMMERCIAL",
+  "conditions": [
+    {
+      "id": "requests",
+      "type": "request-count",
+      "params": {
+        "limits": [
+          {
+            "count": 1000,
+            "timeAmount": 1,
+            "timeUnit": "HOUR"
+          }
+        ],
+        "onExceed": "reject"
+      }
+    }
+  ]
 }
 
 ```
@@ -1242,6 +1320,7 @@ Details of an API key
 |stopOnQuotaReach|boolean|false|none|none|
 |throttleLimitCount|integer|false|none|none|
 |throttleLimitUnit|string|false|none|none|
+|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions, enforced by the policies attached to an API. A plan has at most 20<br>conditions: at most one of each built-in type (request-count, tool-call-count, token-count),<br>and custom conditions for the rest. An omitted conditions leaves them unchanged and [] removes them all. Send either conditions or<br>the throttle limit fields, not both. With conditions, don't send stopOnQuotaReach: set onExceed on the request-count condition instead. The throttle limit fields alone change only the<br>request-count condition.|
 |expiryTime|string(date-time)|false|none|none|
 |status|string|false|none|none|
 
@@ -1271,6 +1350,22 @@ Details of an API key
   "stopOnQuotaReach": true,
   "throttleLimitCount": 0,
   "throttleLimitUnit": "string",
+  "conditions": [
+    {
+      "id": "requests",
+      "type": "request-count",
+      "params": {
+        "limits": [
+          {
+            "count": 100,
+            "timeAmount": 1,
+            "timeUnit": "MINUTE"
+          }
+        ],
+        "onExceed": "reject"
+      }
+    }
+  ],
   "expiryTime": "2019-08-24T14:15:22Z",
   "gatewayId": "string",
   "status": "ACTIVE",
@@ -1290,6 +1385,7 @@ Details of an API key
 |stopOnQuotaReach|boolean|false|none|none|
 |throttleLimitCount|integer|false|none|none|
 |throttleLimitUnit|string|false|none|none|
+|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions. A plan saved before conditions shows its throttle limit as a<br>request-count condition. The throttle limit fields are the plan's single limit, for<br>subscription-validation v1.|
 |expiryTime|string(date-time)|false|none|none|
 |gatewayId|string|false|none|none|
 |status|string|false|none|none|
@@ -1320,6 +1416,22 @@ Details of an API key
       "stopOnQuotaReach": true,
       "throttleLimitCount": 0,
       "throttleLimitUnit": "string",
+      "conditions": [
+        {
+          "id": "requests",
+          "type": "request-count",
+          "params": {
+            "limits": [
+              {
+                "count": 100,
+                "timeAmount": 1,
+                "timeUnit": "MINUTE"
+              }
+            ],
+            "onExceed": "reject"
+          }
+        }
+      ],
       "expiryTime": "2019-08-24T14:15:22Z",
       "gatewayId": "string",
       "status": "ACTIVE",
@@ -1716,6 +1828,7 @@ continued
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |policies|[[Policy](#schemapolicy)]|false|none|List of MCP Proxy level policies applied|
+|subscriptionPlans|[string]|false|none|Names of the subscription plans this MCP proxy offers. A subscription to the proxy that names a plan must name one of them. A subscription can also have no plan. When empty, any active plan can be used.|
 |tools|[[MCPTool](#schemamcptool)]|false|none|none|
 |resources|[[MCPResource](#schemamcpresource)]|false|none|none|
 |prompts|[[MCPPrompt](#schemamcpprompt)]|false|none|none|
