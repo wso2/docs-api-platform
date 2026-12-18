@@ -20,6 +20,9 @@ The API exposes the following endpoints:
 * `http://localhost:9090/api/management/v0.9`
 * `http://gateway-controller:9090/api/management/v0.9`
 
+!!! note
+    Do not expose the management API to external or untrusted networks. See [Authentication](authentication.md) and [Management port exposure](../deployment/production-deployment/security-hardening.md#management-port-exposure).
+
 ## Table of Contents
 
 ### [Authentication](authentication.md)
