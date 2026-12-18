@@ -20,7 +20,7 @@ An API offers subscription plans in two places:
 | API > **Develop** > **Usage Plans** | Choose the plans the API offers, and attach the policies that enforce them. |
 | API > **Publish** > **Configure & Publish** > **Subscription Plans** | Choose which of those plans each API Portal lists. |
 
-**Usage Plans** is available for REST and GraphQL APIs. An MCP proxy has no **Usage Plans** page. Set the plans it offers in its `subscriptionPlans` field through the Platform API. Then add the policies that enforce them, as described in [Subscription plan policies](../../../api-gateway/next/policies/subscription-plan-policies.md). An LLM proxy doesn't take plans yet: neither the console nor the Platform API attaches a plan to one.
+**Usage Plans** is available for REST and GraphQL APIs. For an MCP proxy, set the plans it offers in its `subscriptionPlans` field through the Platform API. Then add the policies that enforce them, as described in [Subscription plan policies](../../../api-gateway/next/policies/subscription-plan-policies.md).
 
 ## Before you begin
 
