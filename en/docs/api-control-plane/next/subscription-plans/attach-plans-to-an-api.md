@@ -80,14 +80,18 @@ A policy that several plans need is attached once. Two major versions of the sam
 
 ### Move an API to `subscription-validation` v2
 
-The console keeps an API's `subscription-validation` v1. To replace it with v2, follow these steps:
+The console keeps an API's `subscription-validation` v1. These steps replace it with v2 at the API level, so every operation then requires a subscription. If v1 is on only some of the API's resources, or configured differently on them, don't use these steps. Instead, on **Develop** > **Policies**, remove v1 from each of those resources, and add v2 to the same resources, with `subscription-request-ratelimit` v1 after it. If the available policies don't list v2, make the change in the API's YAML, see [Migrate from subscription-validation v1](../../../api-gateway/next/policies/subscription-plan-policies.md#migrate-from-subscription-validation-v1).
 
-1. On **Develop** > **Policies**, remove `subscription-validation` from the API, and then select **Save changes**. Don't redeploy the API yet.
-2. Open **Develop** > **Usage Plans**. The warning under the heading lists `subscription-validation` `v2`. It also lists `subscription-request-ratelimit` `v1` if a plan has a request count condition.
+To replace v1 that applies to the whole API, follow these steps:
+
+1. On **Develop** > **Policies**, note the header or cookie that v1 reads, if it isn't the default `Subscription-Key` header. Remove `subscription-validation` from the API, and then select **Save changes**. Don't redeploy the API yet.
+2. Open **Develop** > **Usage Plans**. The warning under the heading lists `subscription-validation` `v2`. It also lists `subscription-request-ratelimit` `v1` if an attached plan has a request count condition.
 3. In the warning, select **Attach**, and then select **Attach policies**. The console places v2 before the policies that read what it records.
-4. Select **Save changes**, and then redeploy the API.
+4. Select **Save changes**. Don't redeploy the API yet.
+5. v2 is attached with the default `Subscription-Key` header. If v1 read another header or a cookie, set the same one on v2 on **Develop** > **Policies**, and then select **Save changes**.
+6. Redeploy the API.
 
-v2 enforces no limit itself, so `subscription-request-ratelimit` is mandatory for plans with request limits. Without it, those subscribers' requests aren't limited. v2 is attached with the default `Subscription-Key` header. If v1 used another header or a cookie, set it again on **Develop** > **Policies**. For the YAML form of this change, see [Migrate from subscription-validation v1](../../../api-gateway/next/policies/subscription-plan-policies.md#migrate-from-subscription-validation-v1).
+v2 enforces no limit itself, so `subscription-request-ratelimit` is mandatory for plans with request limits. Without it, those subscribers' requests aren't limited. The warning in step 2 looks only at the attached plans. A detached plan's subscribers keep using the API, so if a detached plan with subscriptions has a request limit, add `subscription-request-ratelimit` yourself before you redeploy. For the YAML form of this change, see [Migrate from subscription-validation v1](../../../api-gateway/next/policies/subscription-plan-policies.md#migrate-from-subscription-validation-v1).
 
 ### Enforce a custom condition
 

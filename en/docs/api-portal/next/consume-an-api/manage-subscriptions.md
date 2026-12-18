@@ -45,7 +45,7 @@ For an MCP server that offers plans, the client configuration on its page alread
 
 The subscription token is not a substitute for authentication. Most APIs also expect an API key or an OAuth2 access token, and you send both headers together. See [Consume an API](overview.md) for which credentials an API expects and how to tell.
 
-When you reach a limit of your plan, the gateway rejects further calls with `429`. Some plans let calls over the limit through instead.
+When you reach a limit of your plan, the gateway rejects further calls with `429`. Some plans let calls over the limit through instead. Tokens are counted after each response, so the call that uses up a token limit succeeds, and later calls are rejected.
 
 ## View and manage a subscription
 
@@ -79,7 +79,9 @@ If the API stops offering your plan, or the plan is deprecated, you keep it and 
 2. Click **Manage subscription** on the row you want to cancel.
 3. Click **Unsubscribe**, then confirm.
 
-Cancelling invalidates the subscription token. Anything calling the API with it stops working. You can subscribe again at any time, and you'll get a new token.
+Cancelling a free subscription invalidates its token. Anything calling the API with it stops working. You can subscribe again, and you'll get a new token.
+
+A paid subscription on a flat-fee plan stays active, and its token keeps working, until the end of the period already paid for. A paid subscription on a usage-based plan ends right away.
 
 ## APIs without plans
 
