@@ -1759,7 +1759,7 @@ nav:
         - Overview: api-control-plane/next/subscription-plans/overview.md
         - Create and Manage Plans: api-control-plane/next/subscription-plans/create-subscription-plans.md
         - Attach Plans to an API: api-control-plane/next/subscription-plans/attach-plans-to-an-api.md
-        - Upgrade Plans Created Before Conditions: api-control-plane/next/subscription-plans/upgrade-existing-plans.md
+        - Upgrade Plans Created Before This Version (Conditions): api-control-plane/next/subscription-plans/upgrade-existing-plans.md
   - Analytics:
     - Overview: analytics/overview.md
   - Monetization:

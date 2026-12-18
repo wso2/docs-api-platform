@@ -22,8 +22,8 @@ Plans are defined once for the organization. Each API then attaches the plans it
 | Step | Who | Where | What happens |
 |---|---|---|---|
 | 1. Create plans | Organization admin | **Manage** > **Subscription Plans** | Define each plan's conditions, and optionally its pricing and expiry. See [Create and manage subscription plans](create-subscription-plans.md). |
-| 2. Attach plans to an API | API developer | API > **Develop** > **Usage Plans** | Choose the plans the API offers. The console offers to attach the policies those plans need. This page is for REST and GraphQL APIs. An MCP proxy offers the plans in its `subscriptionPlans` field instead. See [Attach plans to an API](attach-plans-to-an-api.md). |
-| 3. Deploy | API developer | API > **Deploy** | The gateway receives the API with its policies, and its existing subscriptions, each with its plan. |
+| 2. Attach plans to an API | API developer | API > **Develop** > **Usage Plans** | Choose the plans the API offers. The console offers to attach the policies those plans need. This page is for REST and GraphQL APIs; for an MCP proxy, you set its plans through the Platform API. See [Attach plans to an API](attach-plans-to-an-api.md). |
+| 3. Deploy | API developer | API > **Deploy** | The API goes live on its gateways with its plans and the policies that enforce them. |
 | 4. Publish | API publisher | API > **Publish** > **Subscription Plans** | Choose which of the attached plans each API Portal lists. On a portal with nothing saved yet, the attached plans that are active, not deprecated, and not expired start selected. |
 | 5. Subscribe | API consumer | API Portal | The consumer picks a plan and gets a subscription token, sent in the `Subscription-Key` header. |
 | 6. Enforce | Gateway | Policies on the API | The subscription policies check the subscription and count usage against the plan's conditions. |
@@ -61,12 +61,12 @@ Each built-in condition has a **Block requests when quota is reached** setting:
 
 | Setting | Gateway behavior | Use it for |
 |---|---|---|
-| **On** (reject) | Requests over the limit get `429 Too Many Requests`, with `Retry-After` and rate-limit headers. Tokens are counted after each response, so the request that uses up a token quota still succeeds, and later requests get the `429`. A `429` sent because the limit couldn't be checked carries no rate-limit headers. This happens when the rate limiter's Redis store is unavailable and its `failure_mode` is `closed`. | Hard quotas. This is the default. |
+| **On** (reject) | Requests over the limit get `429 Too Many Requests`, with `Retry-After` and rate-limit headers. Tokens are counted after each response, so the request that uses up a token quota still succeeds, and later requests get the `429`. | Hard quotas. This is the default. |
 | **Off** (allow) | Requests over the limit go through. The gateway marks each of them as over quota in analytics. | Pay-as-you-go plans that charge overage separately. |
 
 ### Usage reported to analytics
 
-When the rate-limit policies count a request, they record in the request's analytics data whether it was within the plan's quota. Billing systems can use this to charge overage on plans that allow requests past their limit.
+Each request counted against a plan is marked in analytics as within or over the plan's quota. Use this to charge overage on plans that let requests past their limit.
 
 | Analytics key | Value |
 |---|---|
@@ -74,11 +74,11 @@ When the rate-limit policies count a request, they record in the request's analy
 | `x-wso2-subscription-quota-action-<condition>` | `allowed` or `rejected`. Present only when over the quota. |
 | `x-wso2-subscription-quota-limit-<condition>` | The window that was exceeded, for example `5 requests per 1 minute`. Present only when over the quota. |
 
-`<condition>` is the built-in condition's ID: `requests`, `tool-calls`, or `tokens`. If the rate limiter itself fails, for example when its Redis store is unavailable, the request is not recorded as over quota.
+`<condition>` is the built-in condition's ID: `requests`, `tool-calls`, or `tokens`.
 
 ### Custom conditions
 
-A custom condition has a name and any key-value pairs, up to 4 KB in all. The name uses lowercase letters, digits, and hyphens, starting with a letter, for example `region-limit`. The gateway passes the pairs to the policies on the API, so a policy you write can read and enforce them. You can also record the policy that enforces the condition, by name and version. The console then offers to attach that policy when the plan is attached to an API.
+A custom condition has a name and any key-value pairs, up to 4 KB in all. The name uses lowercase letters, digits, and hyphens, starting with a letter, for example `region-limit`. A policy you write reads the pairs and enforces them. You can also record the policy that enforces the condition, by name and version. The console then offers to attach that policy when the plan is attached to an API.
 
 ## Plans that are in use
 
@@ -91,21 +91,16 @@ Attaching a plan to an API locks nothing. A current plan's description and statu
 
 A plan you no longer offer is deprecated, and its subscribers keep it. Only a plan nothing uses can be deleted, through the REST API. See [Deprecate a plan](create-subscription-plans.md#deprecate-a-plan).
 
-## How plans reach the gateway
+## When changes take effect
 
-A gateway gets a plan with its subscriptions:
+- A subscription takes effect on the API's gateways as soon as it's made, with its plan.
+- Plans and policies you attach to an API take effect when you redeploy the API.
+- A change to a plan reaches the gateways that serve its subscribers. Once a plan has subscribers, its name, conditions, and expiry are locked, so the limits they enforce don't change.
 
-- each subscription is sent to the gateways of its API together with its plan;
-- deploying an API sends its existing subscriptions and their plans to that gateway;
-- a gateway that reconnects pulls the plans its subscriptions are on, deprecated plans included;
-- a changed plan is sent to the gateways that already hold it, those of APIs with subscriptions on it.
-
-Creating or deprecating a plan sends nothing, and neither does changing a plan no subscription is on yet. Once a plan has subscriptions, its name, conditions, and expiry are locked. A later change, such as to its status, reaches the gateways but doesn't change the limits they enforce.
-
-A gateway keeps one plan of each name, which is why plan names are unique in the organization, deprecated plans included.
+Plan names are unique in the organization, including the names of deprecated plans.
 
 On **Usage Plans**, you can detach any plan from an API, even one an API Portal lists. Detaching it takes it out of the API's drafts on every API Portal. A live listing keeps offering it until the API is published to that portal again. See [Detach plans](attach-plans-to-an-api.md#detach-plans).
 
 ## Plans created before conditions
 
-Plans saved before conditions were introduced had a single request limit. They keep working without any data migration: each one is read as a request-count condition with the same limit, window, and blocking behavior. Once a plan has conditions, it is managed with conditions; it doesn't go back to a single request limit. For what changes when such a plan is edited, and the database steps for an upgrade, see [Upgrade plans created before conditions](upgrade-existing-plans.md).
+Plans saved before conditions were introduced had a single request limit. They keep working after the upgrade: each one shows as a request-count condition with the same limit, window, and blocking behavior. Once a plan has conditions, it is managed with conditions; it doesn't go back to a single request limit. For the upgrade steps, see [Upgrade plans created before this version (conditions)](upgrade-existing-plans.md).

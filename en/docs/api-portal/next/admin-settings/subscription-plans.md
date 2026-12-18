@@ -35,7 +35,7 @@ Navigate to **Settings** and select **Subscription Plans** under **MANAGE**. Eac
     - **Handle**: optional. The identifier developers and API definitions use to refer to the plan, for example `gold`. Use letters, numbers, hyphens, and underscores, up to 40 characters. It fills in from the name as you type. Clear it before saving to get a generated UUID instead. You can't change it after the plan is created.
     - **Description**: optional. What subscribers get on this plan. Developers see it on the plan card.
 
-3. Optional: expand **Advanced** and enter the **External reference ID**. It's the handle of the matching plan in the API Control Plane, and it defaults to this plan's handle. If the portal is connected to the API Control Plane, subscription events carry this ID as the plan's handle, so it must match a plan there. Otherwise, the subscription never reaches the gateway, and calls with its token are refused.
+3. Optional: expand **Advanced** and enter the **External reference ID**. It's the handle of the matching plan in the API Control Plane, and it defaults to this plan's handle. If the portal is connected to the API Control Plane, it must match a plan there. Otherwise, subscriptions to this plan don't reach the gateway, and calls with their tokens are refused.
 
 4. Under **Conditions**, choose one of the following condition types. To add more, click **+ Add condition**.
 
@@ -67,10 +67,9 @@ Navigate to **Settings** and select **Subscription Plans** under **MANAGE**. Eac
 
 ### Identifiers
 
-A plan carries three separate identifiers:
+A plan carries two identifiers:
 
 - **Plan handle**: the id used in Management API paths and in the `subscriptionPlans` references on an API. Set it in the **Handle** field, or supply it as `id` when creating a plan through the [Management API](../rest-api/subscription-plans.md). A plan created without one gets a generated UUID as its handle.
-- **Database UUID**: the portal's own internal key. It's never exposed in the API.
 - **External reference ID**: the plan's handle in the API Control Plane, set under **Advanced** in the form. It defaults to the plan handle.
 
 ### Pricing
@@ -83,9 +82,9 @@ Pricing can't be changed once the plan is created. To create a paid plan, set up
 
 Click a plan's **Edit** icon (the pencil) to edit it, and then click **Save changes**. The **Handle** field and the pricing are read-only when you edit a plan. If you change the conditions, saving replaces all of the plan's conditions.
 
-Once a plan has subscriptions, only its description can change. Its subscribers keep the name, conditions, and external reference ID they subscribed to. The plan's other fields are read-only, and a request that changes them gets `409` with the code `PLAN_SUBSCRIBED`. To offer different limits, create a new plan and move subscribers to it.
+Once a plan has subscriptions, only its description can change. Its subscribers keep the name, conditions, and external reference ID they subscribed to. The plan's other fields are read-only. To offer different limits, create a new plan and move subscribers to it.
 
-The settings page doesn't delete plans. To stop offering a plan, click its **Deprecate** icon, and then click **Deprecate plan**. The page calls the REST API's `POST /subscription-plans/deprecate`.
+The settings page doesn't delete plans. To stop offering a plan, click its **Deprecate** icon, and then click **Deprecate plan**.
 
 You can delete only a plan that nothing uses: no API offers it, and it has no subscriptions. Delete it through the REST API's `DELETE /subscription-plans/{planId}`. See [Subscription Plans](../rest-api/subscription-plans.md).
 
@@ -96,7 +95,7 @@ A deprecated plan:
 - isn't offered on API pages, and can't be subscribed to, chosen in a plan change, or checked out. Its subscribers still see it on the API's page, marked **Deprecated**;
 - stays on the APIs that already offer it, but can't be added to another API.
 
-Deprecating can't be undone. When the portal is connected to the API Control Plane, it reports the deprecation there (`subscription_plan.deprecated`), and the control plane deprecates its copy of the plan too. A plan deleted through the REST API is reported as `subscription_plan.deleted`, and the control plane deletes its copy.
+Deprecating can't be undone. When the portal is connected to the API Control Plane, the plan is deprecated there too. A plan deleted through the REST API is deleted there too.
 
 ## Attach plans to an API
 
@@ -127,9 +126,7 @@ Plans saved by earlier releases keep working after the upgrade:
 |---|---|
 | Request limits | A **Request count** condition, with each limit as a window, shortest first |
 | A total token limit | A **Token count** condition counting total tokens |
-| Event or bandwidth limits | Not shown. They stay stored as they are. |
-
-Editing only a plan's name or description leaves it stored as it was. Saving its conditions or limits moves it to conditions, and keeps its event and bandwidth limits stored.
+| Event or bandwidth limits | Not shown. Gateways didn't enforce them before the upgrade either. |
 
 !!! warning "PostgreSQL and SQL Server"
-    Before you start the upgraded portal, run its migration script for your database: `postgres.sql` or `sqlserver.sql`, under `portals/api-portal/migrations/storage/next/`. The script is safe to run again, and the schema files don't update an existing database. Until the script has run, plans keep their request and total token limits. Other conditions, limits that let requests through, and plan deprecation are refused with `503`. For more information, see [Upgrade plans created before conditions](../../../api-control-plane/next/subscription-plans/upgrade-existing-plans.md).
+    Before you start the upgraded portal, run its migration script for your database: `postgres.sql` or `sqlserver.sql`, under `portals/api-portal/migrations/storage/next/`. The script is safe to run again. Until the script has run, plans keep their request and total token limits. Other conditions, limits that let requests through, and plan deprecation are refused with `503`. For more information, see [Upgrade plans created before this version (conditions)](../../../api-control-plane/next/subscription-plans/upgrade-existing-plans.md).

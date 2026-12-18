@@ -92,7 +92,7 @@ What you can change depends on where the plan is offered. Attaching a plan to an
 
 A locked field is read-only in the dialog, with the reason under it, for example **Offered in a portal draft or publication, or has subscriptions, so the name can't change.** To change a locked value, create a new plan, attach it, and move subscribers to it.
 
-A changed plan is sent to the gateways that already hold it, those of APIs with subscriptions on it. Other gateways get it with its subscriptions: when a subscription is made or changed, when an API is deployed, and when the gateway reconnects. See [How plans reach the gateway](overview.md#how-plans-reach-the-gateway). API Portals get the updated plan the next time an API that offers it is published to them.
+Your changes reach the gateways that serve the plan's subscribers. See [When changes take effect](overview.md#when-changes-take-effect). API Portals show the updated plan the next time an API that offers it is published to them.
 
 ## Activate or deactivate a plan
 
@@ -102,7 +102,7 @@ Use the switch in the **Actions** column. An inactive plan can't be attached to 
 
 The console doesn't delete plans. You deprecate a plan you no longer want to offer, and its current subscribers keep it.
 
-Through the REST API, `POST /subscription-plans/deprecate` with `{"id": "<plan id>"}` deprecates a plan. `DELETE /subscription-plans/{subscriptionPlanId}` deletes a plan only while nothing uses it. No API attaches it, no API Portal draft or publication offers it, and it has no subscriptions. Otherwise, the request fails with `409 SUBSCRIPTION_PLAN_IN_USE`.
+A plan that nothing uses can be deleted through the REST API: no API attaches it, no API Portal draft or publication offers it, and it has no subscriptions.
 
 1. Select the plan's **Deprecate** action. When APIs have the plan attached, the dialog says how many, for example **It is attached to 3 APIs, which can no longer publish it.**
 2. Type the plan name to confirm, and then select **Deprecate**.

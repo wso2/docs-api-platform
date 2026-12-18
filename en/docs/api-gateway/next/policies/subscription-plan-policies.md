@@ -85,7 +85,7 @@ When no token is sent, the policy uses the application identity that an earlier 
 
 - Every limit of a condition applies, so the strictest window decides. A month is counted as 30 days.
 - Counters are kept per subscription and per condition, and are shared by all the API's operations.
-- When the limits a gateway holds for a plan change, the new limits apply at once, with fresh counters. For example, the limits change through the gateway's management API or the gateway operator. A plan managed in the control plane can't change its limits while a publication offers it or it has subscriptions. See [How plans reach the gateway](../../../api-control-plane/next/subscription-plans/overview.md#how-plans-reach-the-gateway).
+- When the limits a gateway holds for a plan change, the new limits apply at once, with fresh counters. For example, the limits change through the gateway's management API or the gateway operator. A plan managed in the control plane can't change its limits while a publication offers it or it has subscriptions. See [When changes take effect](../../../api-control-plane/next/subscription-plans/overview.md#when-changes-take-effect).
 - A plan with no conditions, or with no condition of a policy's kind, isn't limited by that policy. For a plan created before conditions, `subscription-validation` v2 records its throttle limit as a request count condition.
 
 | `onExceed` (**Block requests when quota is reached**) | Response |
