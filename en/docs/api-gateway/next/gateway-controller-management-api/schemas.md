@@ -1196,13 +1196,15 @@ Details of an API key
 ```
 
 One condition of a subscription plan. A built-in condition (`request-count`, `tool-call-count`,
-`token-count`) has the `id` its type fixes (`requests`, `tool-calls`, `tokens`), and its limits in `params`:
-`limits` (a list of `count`, `timeAmount` and `timeUnit`), `onExceed` and, for `token-count` only, `tokenType`.
+`token-count`) has the `id` its type fixes (`requests`, `tool-calls`, `tokens`). Its `params` hold its limits:
+
+- `limits`: a list of windows, each with `count`, `timeAmount` (default `1`), and `timeUnit`. `timeUnit` is one of `MINUTE`, `HOUR`, `DAY`, or `MONTH`.
+- `onExceed`: `reject` (the default) answers `429` once a window is used up. `allow` lets requests through and reports them as over quota.
+- `tokenType`, for `token-count` only: `total` (the default), `prompt`, or `completion`.
+
 For example: `{"limits": [{"count": 100, "timeAmount": 1, "timeUnit": "MINUTE"}], "onExceed": "reject"}`.
-`timeUnit` is one of `MINUTE`, `HOUR`, `DAY` or `MONTH`. `onExceed` is `reject` (the default: `429` once a window is used up)
-or `allow` (let requests through and report them as over quota). Both depend on the rate limiter: when it can't count,
-for example while its Redis store is unavailable with the default failure mode, requests pass uncounted and aren't reported as over quota.
-`tokenType` is `total` (the default), `prompt` or `completion`.
+Both `onExceed` values depend on the rate limiter. When it can't count, for example while its Redis store is unavailable
+with the default failure mode, requests pass uncounted and aren't reported as over quota.
 A custom condition has an `id` of its own and key-value pairs as `params`.
 
 #### Properties
@@ -1263,7 +1265,7 @@ A custom condition has an `id` of its own and key-value pairs as `params`.
 |stopOnQuotaReach|boolean|false|none|none|
 |throttleLimitCount|integer|false|none|none|
 |throttleLimitUnit|string|false|none|none|
-|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions, enforced by the policies attached to an API. A plan has at most 20<br>conditions: at most one of each built-in type (request-count, tool-call-count, token-count),<br>and custom conditions for the rest. Send either conditions or the throttle limit fields, not both.|
+|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions, enforced by the policies attached to an API. A plan has at most 20<br>conditions: at most one of each built-in type (request-count, tool-call-count, token-count),<br>and custom conditions for the rest. Send either conditions or the throttle limit fields, not both. With conditions, don't send stopOnQuotaReach: set onExceed on the request-count condition instead.|
 |expiryTime|string(date-time)|false|none|none|
 |status|string|false|none|none|
 
@@ -1318,7 +1320,7 @@ A custom condition has an `id` of its own and key-value pairs as `params`.
 |stopOnQuotaReach|boolean|false|none|none|
 |throttleLimitCount|integer|false|none|none|
 |throttleLimitUnit|string|false|none|none|
-|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions, enforced by the policies attached to an API. A plan has at most 20<br>conditions: at most one of each built-in type (request-count, tool-call-count, token-count),<br>and custom conditions for the rest. An omitted conditions leaves them unchanged and [] removes them all. Send either conditions or<br>the throttle limit fields, not both. The throttle limit fields alone change only the<br>request-count condition.|
+|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions, enforced by the policies attached to an API. A plan has at most 20<br>conditions: at most one of each built-in type (request-count, tool-call-count, token-count),<br>and custom conditions for the rest. An omitted conditions leaves them unchanged and [] removes them all. Send either conditions or<br>the throttle limit fields, not both. With conditions, don't send stopOnQuotaReach: set onExceed on the request-count condition instead. The throttle limit fields alone change only the<br>request-count condition.|
 |expiryTime|string(date-time)|false|none|none|
 |status|string|false|none|none|
 
@@ -1826,7 +1828,7 @@ continued
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |policies|[[Policy](#schemapolicy)]|false|none|List of MCP Proxy level policies applied|
-|subscriptionPlans|[string]|false|none|Names of the subscription plans this MCP proxy offers. A subscription to the proxy must use one of them. When empty, any active plan can be used.|
+|subscriptionPlans|[string]|false|none|Names of the subscription plans this MCP proxy offers. A subscription to the proxy that names a plan must name one of them. A subscription can also have no plan. When empty, any active plan can be used.|
 |tools|[[MCPTool](#schemamcptool)]|false|none|none|
 |resources|[[MCPResource](#schemamcpresource)]|false|none|none|
 |prompts|[[MCPPrompt](#schemamcpprompt)]|false|none|none|

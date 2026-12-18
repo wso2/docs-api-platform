@@ -1,13 +1,13 @@
 ---
 title: "Create and manage subscription plans"
-description: "Create subscription plans with request, tool-call, token and custom conditions in the API Control Plane, and edit, deactivate or deprecate them."
+description: "Create subscription plans with request, tool-call, token, and custom conditions in the API Control Plane, and edit, deactivate, or deprecate them."
 canonical_url: https://wso2.com/api-platform/docs/api-control-plane/next/subscription-plans/create-subscription-plans/
 md_url: https://wso2.com/api-platform/docs/api-control-plane/next/subscription-plans/create-subscription-plans.md
 tags:
   - api-control-plane
   - subscription-plans
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-11-16
+last_updated: 2026-12-18
 content_type: "how-to"
 ---
 
@@ -26,10 +26,10 @@ Select **Manage** > **Subscription Plans**. The list shows each plan's:
 | Column | What it shows |
 |---|---|
 | **Name** | The plan name that subscribers see. |
-| **Conditions** | One chip for each limit, for example **Requests** `100 / min` or **Tokens** `50,000 / day`. Up to three chips are shown; hover over **+N** to see the rest. A plan with no conditions shows **Unlimited**. |
+| **Conditions** | One chip for each limit or custom condition, for example **Requests** `100 / min` or **Tokens** `50,000 / day`. Up to three chips are shown; hover over **+N** to see the rest. A plan with no conditions shows **Unlimited**. |
 | **Pricing** | Free, or the plan's price. |
 | **Status** | Whether the plan is active. Only active plans can be attached to APIs. A deprecated plan shows **Deprecated** and is listed after the current plans. |
-| **Actions** | Edit or deprecate the plan. A deprecated plan can only be viewed. |
+| **Actions** | A switch to activate or deactivate the plan, and actions to edit or deprecate it. A deprecated plan can only be viewed. |
 
 Use **Search plans** to filter the list by name.
 
@@ -38,34 +38,30 @@ Use **Search plans** to filter the list by name.
 1. Select **Manage** > **Subscription Plans**, and then select **Create plan**.
 2. Enter the plan details:
 
-    | Field | Description |
-    |---|---|
-    | **Plan name** | Required. Unique in the organization, for example `Gold`, including the names of deprecated plans. It can't be changed once an API Portal offers the plan or it has subscribers. |
-    | **Description** | Optional. What subscribers get on this plan, up to 1,023 characters. API Portals show it on the plan card. |
+    - **Plan name**: Required, for example `Gold`. It must be unique in the organization, including the names of deprecated plans. It can't be changed once an API Portal offers the plan or it has subscribers.
+    - **Description**: Optional. What subscribers get on this plan, up to 1,023 characters. API Portals show it on the plan card.
 
 3. Under **Conditions**, select **Add condition**, and then choose a condition type:
 
-    | Type | Description |
-    |---|---|
-    | **Request count** | Limits how many requests a subscriber makes. |
-    | **Tool-call count** | Limits how many MCP tools a subscriber calls. |
-    | **Token count** | Limits how many LLM tokens a subscriber uses. |
-    | **Custom** | Your own condition, read by a policy you write. |
+    - **Request count**: Limits how many requests a subscriber makes.
+    - **Tool-call count**: Limits how many MCP tools a subscriber calls.
+    - **Token count**: Limits how many LLM tokens a subscriber uses.
+    - **Custom**: Your own condition, read by a policy you write.
 
     A plan can have one condition of each built-in type. A type the plan already has is marked **Added** in the menu.
 
 4. For a built-in condition, set its limits:
 
-    1. Enter the **Count**, and then the **Window length** and **Window unit** (**Minute**, **Hour**, **Day** or **Month**). For example, `100` per `1` `Minute`.
+    1. Enter the **Count**, and then the **Window length** and **Window unit** (**Minute**, **Hour**, **Day**, or **Month**). For example, `100` per `1` `Minute`.
     2. To add another window, select **Add limit**. A condition can have up to ten limits, each of a different length.
     3. Set **Block requests when quota is reached**:
-        - **On**: reject requests that exceed the limit with `429`.
+        - **On**: reject requests that exceed the limit with `429`. For a token count, the request that uses up the quota still succeeds, and later requests are rejected.
         - **Off**: let them through and report them as over quota, so overage can be charged.
-    4. For a token count, choose **Tokens counted**: **Total tokens**, **Prompt tokens** or **Completion tokens**.
+    4. For a token count, choose **Tokens counted**: **Total tokens**, **Prompt tokens**, or **Completion tokens**.
 
 5. For a custom condition:
 
-    1. Enter the **Condition name**, using lowercase letters, digits and hyphens, for example `region-limit`.
+    1. Enter the **Condition name**, using lowercase letters, digits, and hyphens, starting with a letter, for example `region-limit`.
     2. Select **Add value** to add each key-value pair the policy reads, for example `zone` = `eu`.
     3. Optional: under **Custom policy (optional)**, enter the **Policy name** and **Policy version** of the policy that enforces the condition, for example `region-guard` `v1`. If you leave **Policy version** empty, `v1` is used.
         - With a policy named, the console offers to attach that policy whenever the plan is attached to an API, with the policy's `conditionName` parameter set to this condition's name.
@@ -100,11 +96,13 @@ A changed plan is sent to the gateways that already hold it, those of APIs with 
 
 ## Activate or deactivate a plan
 
-Use the switch in the **Status** column. An inactive plan can't be attached to more APIs or chosen by new subscribers. APIs that already offer it keep it listed on **Usage Plans** as **Inactive**. You can detach it at any time: it then leaves the API's drafts, and a live listing keeps it until the API is next published to that portal.
+Use the switch in the **Actions** column. An inactive plan can't be attached to more APIs or offered in a new API Portal publication. APIs that already offer it keep it listed on **Usage Plans** as **Inactive**. You can detach it at any time: it then leaves the API's drafts, and a live listing keeps it until the API is next published to that portal.
 
 ## Deprecate a plan
 
-The console doesn't delete plans. You deprecate a plan you no longer want to offer, and its current subscribers keep it. Through the REST API, `POST /subscription-plans/deprecate` with `{"id": "<plan id>"}` deprecates a plan, and `DELETE /subscription-plans/{subscriptionPlanId}` deletes one only while nothing uses it: no API attaches it, no API Portal draft or publication offers it, and it has no subscriptions (otherwise `409 SUBSCRIPTION_PLAN_IN_USE`).
+The console doesn't delete plans. You deprecate a plan you no longer want to offer, and its current subscribers keep it.
+
+Through the REST API, `POST /subscription-plans/deprecate` with `{"id": "<plan id>"}` deprecates a plan. `DELETE /subscription-plans/{subscriptionPlanId}` deletes a plan only while nothing uses it. No API attaches it, no API Portal draft or publication offers it, and it has no subscriptions. Otherwise, the request fails with `409 SUBSCRIPTION_PLAN_IN_USE`.
 
 1. Select the plan's **Deprecate** action. When APIs have the plan attached, the dialog says how many, for example **It is attached to 3 APIs, which can no longer publish it.**
 2. Type the plan name to confirm, and then select **Deprecate**.
@@ -112,7 +110,7 @@ The console doesn't delete plans. You deprecate a plan you no longer want to off
 A deprecated plan:
 
 - keeps working for its current subscribers, on every gateway;
-- can't be changed, attached to more APIs, offered in a new publication or subscribed to;
+- can't be changed, attached to more APIs, offered in a new publication, or subscribed to;
 - stays on the APIs and API Portal listings that already offer it, marked **Deprecated**, until you remove it there. Once removed, it can't be added again;
 - keeps its name, so no other plan in the organization can take it.
 

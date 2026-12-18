@@ -18,7 +18,7 @@ As an administrator, you can see every subscription in your organization and act
 
 ## Before you begin
 
-You need the admin role. It grants the `dp:subscription:admin` scope, which lets you read and change subscriptions you don't own. A subscription's token is shown only to its owner, and only its owner can regenerate it.
+You need the portal administrator role, which opens **Settings**. A subscription's token is shown only to its owner, and only its owner can regenerate it.
 
 ## View the subscriptions
 
@@ -28,41 +28,46 @@ In **Settings**, under **MANAGE**, select **Subscriptions**. The table lists eve
 |---|---|
 | **Subscriber** | The developer who owns the subscription. |
 | **Name** | The API or MCP server subscribed to. |
-| **Type** | API or MCP server. |
-| **Plan** | The subscription's plan. A paid plan is marked **Paid**. |
-| **Status** | Active or Suspended. |
+| **Type** | The API type, such as **REST** or **MCP**. |
+| **Plan** | The subscription's plan. A paid plan is marked **Paid**, and a deprecated plan is marked **Deprecated**. |
+| **Status** | **Active**, **Suspended**, or the date a cancelled paid subscription ends. |
 | **Subscribed at** | When the subscription was made. |
 
 To narrow the list:
 
-- Type in the search box to match a subscriber, an API or a plan.
-- Choose **APIs** or **MCP servers** in the type filter.
-- Choose a plan in the plan filter. It lists every plan of the organization; a deprecated plan is marked **(deprecated)**.
+- Type in the search box to match a subscriber, an API, or a plan.
+- Choose a type, such as **REST** or **MCP**, in the type filter. It lists the types the subscriptions have.
+- Choose a plan in the plan filter. It lists every plan of the organization, and a deprecated plan is marked **(deprecated)**.
 - Choose **Active** or **Suspended** in the status filter.
+
+Each row's actions are in its **Subscription actions** menu (the three dots).
 
 ## Change a subscription's plan
 
-1. On the subscription's row, select **Change plan**.
-2. Choose the new plan, and then select **Change plan**.
+1. In the subscription's actions menu, select **Switch plan**.
+2. In the **Change plan** dialog, choose the new plan, and then click **Change plan**.
 
-The subscription token stays the same. The new plan's limits apply once the change reaches the gateways, usually within seconds.
+The subscription token stays the same. The new plan's limits apply once the change reaches the gateways.
 
-Only free plans that the API offers are listed, and a paid subscription can't be moved. To move to or from a paid plan, the subscriber unsubscribes and then subscribes again, through checkout for a paid plan. See [Switch to a different plan](../consume-an-api/manage-subscriptions.md#switch-to-a-different-plan).
+You can choose only a free, current plan that the API offers. Paid and deprecated plans are listed but can't be chosen. You can't switch a paid subscription. To move to or from a paid plan, the subscriber unsubscribes and then subscribes again, through checkout for a paid plan. See [Switch to a different plan](../consume-an-api/manage-subscriptions.md#switch-to-a-different-plan).
 
 ## Suspend or resume a subscription
 
-1. On the subscription's row, select **Suspend** (or **Resume** for a suspended subscription).
-2. Confirm.
+1. In the subscription's actions menu, select **Suspend**, or **Resume** for a suspended subscription.
+2. Click **Suspend** or **Resume** to confirm.
 
-A suspended subscription's token stops working at the gateways until you resume it. Nothing is deleted. A paid subscription can't be suspended, because the billing provider keeps charging it: unsubscribe it instead.
+A suspended subscription's token stops working at the gateways until you resume it. Nothing is deleted. You can't suspend a paid subscription, because the billing provider keeps charging it. Unsubscribe it instead.
 
 ## Unsubscribe a subscription
 
-1. On the subscription's row, select **Unsubscribe**.
-2. Confirm.
+1. In the subscription's actions menu, select **Unsubscribe**.
+2. Click **Unsubscribe** to confirm.
 
-A free subscription is removed, and its token stops working at the gateways. This can't be undone. A paid subscription is cancelled with the billing provider: on a plan charged a flat fee it stays active, and its token keeps working, until the end of the period already paid for; on a plan charged by usage it ends right away.
+A free subscription is removed, and its token stops working at the gateways. You can't undo this. A paid subscription is cancelled with the billing provider:
+
+- On a plan charged a flat fee, it stays active, and its token keeps working, until the end of the period already paid for.
+- On a plan charged by usage, it ends right away.
 
 ## Use the REST API
 
-The subscription endpoints that developers use act on any subscription in the organization when the token has `dp:subscription:admin`. See [Subscriptions](../rest-api/subscriptions.md).
+The subscription endpoints that developers use act on any subscription in the organization when the token has `dp:organization_subscription:read` (list and read) or `dp:organization_subscription:manage` (also update, change the plan, and delete). The `dp_admin` role grants `dp:organization_subscription:manage`. See [Subscriptions](../rest-api/subscriptions.md).

@@ -613,7 +613,13 @@ Fields are returned at the root of ApiMetadataResponse / ApiMetadataCreateRespon
 }
 ```
 
-One condition of a subscription plan. A built-in condition (`request-count`, `tool-call-count`, `token-count`) has the `id` its type fixes (`requests`, `tool-calls`, `tokens`) and its windows in `params`: `limits` (a list of `count`, `timeAmount` and `timeUnit`), `onExceed` and `tokenType`, as in the example above, with `timeUnit` one of `MINUTE`, `HOUR`, `DAY` or `MONTH`, `onExceed` `reject` (default) or `allow`, and `tokenType` `total` (default), `prompt` or `completion` for a token-count condition only. A built-in condition has 1 to 10 windows, and no two can cover the same length of time. A custom condition has an `id` of its own (lowercase letters, digits and hyphens) and key-value pairs as `params`, at most 4 KB.
+One condition of a subscription plan. A built-in condition (`request-count`, `tool-call-count`, or `token-count`) has the `id` its type fixes: `requests`, `tool-calls`, or `tokens`. Its `params` hold the following, as in the example above:
+
+- `limits`: 1 to 10 windows, each with a `count`, a `timeAmount` (default `1`), and a `timeUnit` of `MINUTE`, `HOUR`, `DAY`, or `MONTH`. No two windows can cover the same length of time.
+- `onExceed`: `reject` (default) or `allow`.
+- `tokenType`: `total` (default), `prompt`, or `completion`, for a token-count condition only.
+
+A custom condition has an `id` of its own and key-value pairs as `params`, at most 4 KB. The `id` uses lowercase letters, digits, and hyphens, starts with a letter, and has at most 63 characters.
 
 ### Condition properties
 
@@ -669,8 +675,8 @@ One condition of a subscription plan. A built-in condition (`request-count`, `to
 |id|string|false|none|The plan's handle (unique per org). Not the internal database uuid.|
 |displayName|string|false|none|none|
 |description|string|false|none|none|
-|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions. A plan saved before conditions shows its REQUEST_COUNT limits as its request-count condition and its TOTAL_TOKEN_COUNT limits as a token-count condition. Empty when the plan is unlimited.|
-|limits|[object]|false|none|The windows of the plan's request-count condition as REQUEST_COUNT limits, kept for older clients. Empty when the plan has no request-count condition.|
+|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions. A plan saved before conditions shows its `REQUEST_COUNT` limits as its request-count condition, and its `TOTAL_TOKEN_COUNT` limits as a token-count condition. Empty when the plan is unlimited.|
+|limits|[object]|false|none|The windows of the plan's request-count condition as `REQUEST_COUNT` limits, kept for earlier clients. Empty when the plan has no request-count condition.|
 |» limitType|string|false|none|none|
 |» limitCount|any|false|none|Returned as a string when the stored count exceeds the safe integer range, otherwise a number. Unlimited plans have no limit entries — the `limits` array is empty.|
 
@@ -944,8 +950,8 @@ OAuth client ID mapping entry attached to an application.
 |refId|string|false|none|Platform API subscription plan UUID to associate with this plan.|
 |displayName|string|true|none|none|
 |description|string|false|none|none|
-|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions: at most one of each built-in type (request-count, tool-call-count, token-count) and any number of custom conditions, up to 20. Replaces all of them on update, and [] removes them all; omit it to keep them.|
-|limits|[object]|false|none|Deprecated: use `conditions`. Sent without `conditions`, the REQUEST_COUNT limits that have a timeUnit set the plan's request-count condition, and its other conditions are kept; with no such limits the request-count condition is removed. Unlimited (-1) limits and other limit types are not kept. Ignored when `conditions` is sent.|
+|conditions|[[SubscriptionPlanCondition](#schemasubscriptionplancondition)]|false|none|The plan's conditions: at most one of each built-in type (`request-count`, `tool-call-count`, or `token-count`) and any number of custom conditions, up to 20. On update, it replaces all of them, and `[]` removes them all. Omit both `conditions` and `limits` to keep them.|
+|limits|[object]|false|none|Deprecated: use `conditions`. Ignored when `conditions` is sent. Sent alone, its `REQUEST_COUNT` limits set the plan's request-count condition, and the plan's other conditions are kept. With no such limits, as in `limits: []`, the request-count condition is removed. A `REQUEST_COUNT` limit needs a `timeUnit` unless its `limitCount` is `-1`, or the request gets `400`. Unlimited (`-1`) limits and other limit types aren't kept.|
 |» limitType|string|false|none|none|
 |» limitCount|integer|true|none|Use -1 for unlimited, otherwise a positive number.|
 |» timeUnit|string¦null|false|none|Omit for a limit with no time window.|
