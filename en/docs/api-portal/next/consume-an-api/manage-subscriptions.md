@@ -49,7 +49,7 @@ When you reach a limit of your plan, the gateway rejects further calls with `429
 
 ## View and manage a subscription
 
-Every subscription you hold is listed under **Subscriptions** in the sidebar. The table shows each API or MCP server with its type and version, your plan, the subscription type, billing, the status, and the date you subscribed. Click the **Manage subscription** button on a row to open the manage dialog. The same dialog opens from **View subscription** in the API's header.
+Every subscription you hold is listed under **Subscriptions** in the sidebar. The table shows each API or MCP server, its type and version, and your plan. It also shows the subscription type, billing, status, and the date you subscribed. Click the **Manage subscription** button on a row to open the manage dialog. The same dialog opens from **View subscription** in the API's header.
 
 From the dialog you can:
 
