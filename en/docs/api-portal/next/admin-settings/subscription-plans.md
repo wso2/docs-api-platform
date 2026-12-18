@@ -95,7 +95,7 @@ A deprecated plan:
 - isn't offered on API pages, and can't be subscribed to, chosen in a plan change, or checked out. Its subscribers still see it on the API's page, marked **Deprecated**;
 - stays on the APIs that already offer it, but can't be added to another API.
 
-Deprecating can't be undone. When the portal is connected to the API Control Plane, the plan is deprecated there too. A plan deleted through the REST API is deleted there too.
+Deprecating can't be undone. When the portal is connected to the API Control Plane, it sends the deprecation there, and a deletion through the REST API too. The change is sent once, without retrying. If it doesn't get through, the API Control Plane keeps the plan as it was. Check the delivery history in [Webhook Events](../rest-api/webhook-events.md).
 
 ## Attach plans to an API
 
