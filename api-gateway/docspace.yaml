@@ -7,7 +7,7 @@ in: api-management
 home: api-management
 owners:
   team: api-management-docs
-repo: hevayo/docs-api-platform
+repo: wso2/docs-api-platform
 editLinks: true
 issues:
   repo: wso2/docs-api-platform
