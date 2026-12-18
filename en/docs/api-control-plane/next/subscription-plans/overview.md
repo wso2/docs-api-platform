@@ -37,7 +37,7 @@ A plan holds up to 20 conditions. There are three built-in condition types, and 
 
 | Condition | What it counts | Applies to | Enforced by |
 |---|---|---|---|
-| **Request count** | Each request to the API | REST, GraphQL, MCP, and LLM APIs | `subscription-validation` v1 (one window), or `subscription-request-ratelimit` (every window) |
+| **Request count** | Each request to the API | REST and GraphQL APIs, and MCP proxies, where every MCP message counts, not only tool calls. LLM proxies don't take plans yet. | `subscription-validation` v1 (one window), or `subscription-request-ratelimit` (every window) |
 | **Tool-call count** | Each MCP `tools/call` request | MCP proxies | `subscription-tool-ratelimit` |
 | **Token count** | LLM tokens in each response: total, prompt, or completion tokens | LLM proxies, once plans can be attached to them. LLM proxies don't take plans yet: neither the console nor the Platform API attaches a plan to one. | `subscription-token-ratelimit` |
 | **Custom** | Anything you define, as key-value pairs | Any API | A policy you write, which reads the condition |
