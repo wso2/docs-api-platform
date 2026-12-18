@@ -1375,6 +1375,10 @@ nav:
             - Overview: api-portal/next/mcp-servers/overview.md
             - Browse MCP Servers: api-portal/next/mcp-servers/browse-mcp-servers.md
             - Connect to an MCP Server: api-portal/next/mcp-servers/connect-to-an-mcp-server.md
+        - Discover Agents:
+            - Overview: api-portal/next/agents/overview.md
+            - Browse Agents: api-portal/next/agents/browse-agents.md
+            - Connect to an Agent: api-portal/next/agents/connect-to-an-agent.md
         - API Workflows: api-portal/next/api-workflows.md
         - AI Agent Discovery: api-portal/next/ai-agent-discovery.md
         - MCP Registry API: api-portal/next/mcp-registry.md
@@ -1395,6 +1399,7 @@ nav:
             - Content:
                 - Manage APIs: api-portal/next/admin-settings/manage-apis.md
                 - Manage MCP Servers: api-portal/next/admin-settings/manage-mcp-servers.md
+                - Manage Agents: api-portal/next/admin-settings/manage-agents.md
                 - Manage API Workflows: api-portal/next/admin-settings/manage-api-workflows.md
                 - API Content: api-portal/next/admin-settings/api-content.md
                 - LLM Instructions: api-portal/next/admin-settings/llm-instructions.md
@@ -1403,6 +1408,7 @@ nav:
                     - Key Managers: api-portal/next/admin-settings/key-manager-integration.md
                     - Set Up ThunderID as a Key Manager: api-portal/next/admin-settings/key-manager-thunder.md
                     - Set Up Any DCR-Compatible Key Manager: api-portal/next/admin-settings/key-manager-custom-dcr.md
+                - Access Keys: api-portal/next/admin-settings/access-keys.md
                 - Webhook Integration: api-portal/next/admin-settings/webhook-integration.md
             - Appearance:
                 - Theming: api-portal/next/admin-settings/theming.md
@@ -1441,12 +1447,15 @@ nav:
                 - MCP Servers: api-portal/next/rest-api/mcp-servers.md
                 - MCP Server Content: api-portal/next/rest-api/mcp-server-content.md
                 - MCP Server Keys: api-portal/next/rest-api/mcp-server-keys.md
+                - Agents: api-portal/next/rest-api/agents.md
+                - Agent Content: api-portal/next/rest-api/agent-content.md
                 - Applications: api-portal/next/rest-api/applications.md
                 - Application Keys: api-portal/next/rest-api/application-keys.md
                 - Subscriptions: api-portal/next/rest-api/subscriptions.md
                 - API Workflows: api-portal/next/rest-api/api-workflows.md
                 - Webhook Subscribers: api-portal/next/rest-api/webhook-subscribers.md
                 - Webhook Events: api-portal/next/rest-api/webhook-events.md
+                - Access Keys: api-portal/next/rest-api/access-keys.md
                 - Schemas: api-portal/next/rest-api/schemas.md
             - Webhook Event Catalog: api-portal/next/references/webhook-event-catalog.md
             - Get a Bearer Token via curl: api-portal/next/references/get-a-bearer-token-via-curl.md
