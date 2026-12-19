@@ -296,10 +296,10 @@ spec:
     identifier: $.usage.totalTokens
   requestModel:
     location: pathParam
-    identifier: model/(.+)$
+    identifier: model/([A-Za-z0-9.:-]+)/
   responseModel:
     location: pathParam
-    identifier: model/(.+)$
+    identifier: model/([A-Za-z0-9.:-]+)/
 ```
 
 ### Azure AI Foundry
