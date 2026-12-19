@@ -61,8 +61,8 @@ If you select **Start from Existing Proxy**, you will get the following view. He
 
 ![Create an MCP Server form with name Books MCP, identifier, version, description, base path, API Proxy dropdown showing Reading List API, and API Proxy Version v1.0 dropdown](../../assets/img/introduction/mcp/mcp-create-from-proxy.png)
 
-!!!important
-    Although the MCP Server is associated with the API Proxy, their lifecycles are not tightly coupled. As a result, unpublishing or undeploying the API Proxy can disrupt the MCP Server created using it, so it’s important to manage these actions carefully.
+!!! important
+    The MCP Server and the API Proxy have separate lifecycle management. However, an MCP Server created from an existing API Proxy depends on that proxy being available to serve requests. Unpublishing or undeploying the API Proxy can therefore disrupt the MCP Server. Before changing the API Proxy's lifecycle state, assess the impact on any MCP Servers created from it.
 
 !!!info
     The MCP Servers created in API Platform currently support  **2025-03-16** specification.
