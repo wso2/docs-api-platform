@@ -1,6 +1,6 @@
 ---
 title: "Artifact types"
-description: "Choose which artifact types—APIs, Model Context Protocol (MCP) servers, and API workflows—the API Portal & AI Hub serves, via the api_portal.artifacts table in config.toml."
+description: "Choose which artifact types—APIs, Model Context Protocol (MCP) servers, API workflows, and agents—the API Portal & AI Hub serves, via the api_portal.artifacts table in config.toml."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/setting-up/artifact-types/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/setting-up/artifact-types.md
 tags:
@@ -8,13 +8,13 @@ tags:
   - api-portal
   - configuration
 author: Choreo API Management Documentation Team
-last_updated: 2026-07-31
+last_updated: 2026-12-17
 content_type: "concept"
 ---
 
 # Artifact types
 
-The API Portal & AI Hub can serve three artifact types—**APIs**, **Model Context Protocol (MCP) servers**, and **API workflows**. Which of them a portal serves is set by the operator in `configs/config.toml`, under the `[api_portal.artifacts]` table:
+The API Portal & AI Hub can serve four artifact types—**APIs**, **Model Context Protocol (MCP) servers**, **API workflows**, and **agents**. Which of them a portal serves is set by the operator in `configs/config.toml`, under the `[api_portal.artifacts]` table:
 
 ```toml
 [api_portal.artifacts]
@@ -28,8 +28,12 @@ enabled_types = ["apis", "mcp-servers", "api-workflows"]
 | `apis` | REST, WebSocket, GraphQL, WebSub, and SOAP APIs |
 | `mcp-servers` | MCP servers |
 | `api-workflows` | API workflows |
+| `agents` | AI agents. See [Agents](../agents/overview.md) |
 
-Any combination is valid. Omit the `[api_portal.artifacts]` section entirely to serve all three—that is the default.
+Any combination is valid. Omit the `[api_portal.artifacts]` section entirely to serve APIs, MCP servers, and API workflows—that is the default.
+
+!!! note
+    Agents are opt-in: the default doesn't include them. To serve agents, list `agents` explicitly, together with every other type you want to keep.
 
 ## How it behaves
 
@@ -51,6 +55,13 @@ An MCP-only hub:
 ```toml
 [api_portal.artifacts]
 enabled_types = ["mcp-servers"]
+```
+
+APIs, MCP servers, and agents, without workflows:
+
+```toml
+[api_portal.artifacts]
+enabled_types = ["apis", "mcp-servers", "agents"]
 ```
 
 APIs and MCP servers, without workflows:
