@@ -61,7 +61,7 @@ It bundles platform components into a versioned release; for example, API Manage
 
 **Best for:** enterprises with strict data residency requirements, government agencies, regulated industries, air-gapped environments, and organizations that need complete control of their infrastructure.
 
-**What's included:** a self-hosted control plane (Publisher and API Portal and AI Hub) and self-hosted API Gateways. You can federate third-party gateways under the API Manager control plane.
+**What's included:** a self-hosted control plane (API Control Plane and Developer Portal) and self-hosted API Gateways. You can federate third-party gateways under the API Manager control plane.
 
 See [API Manager documentation](https://docs.choreolabs.com/documentation/api-management/self-hosted/api-manager/overview/).
 
@@ -73,7 +73,7 @@ See [API Manager documentation](https://docs.choreolabs.com/documentation/api-ma
 | Gateways | Managed by Choreo Labs | Managed by you | Managed by you |
 | API traffic stays in your infrastructure | No | Yes | Yes |
 | Web UI for managing APIs | Yes | Yes | Yes |
-| API Portal and AI Hub | Included | Included | Included |
+| Developer portal | API Portal and AI Hub | API Portal and AI Hub | Developer Portal (built in) |
 | Air-gapped or fully offline | No | No | Yes |
 
 All three options use the same gateway runtime.
