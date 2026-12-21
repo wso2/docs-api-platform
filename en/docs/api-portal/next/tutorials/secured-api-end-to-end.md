@@ -254,7 +254,7 @@ curl -sk -X PUT https://localhost:9543/api-portal/api/v0.9/subscription-plans \
                      \"timeUnit\":\"HOUR\",\"timeAmount\":1}]}"
 ```
 
-You can set the same `refId` from the portal UI instead: **Settings > Subscription Plans**, under **ORGANIZATION**, in the **External reference ID** field when adding or editing the plan. See [Subscription plans](../admin-settings/subscription-plans.md).
+You can set the same `refId` from the portal UI instead: **Settings > Subscription Plans**, under **MANAGE**, in the **External reference ID** field under **Advanced** when adding or editing the plan. See [Subscription plans](../admin-settings/subscription-plans.md).
 
 Then publish the API to the portal with `referenceId` set to the Platform API handle, and its specification attached. Adding an API is also possible from **Settings > APIs**, under **CONTENT**, with **+ Add API**—see [Manage APIs](../admin-settings/manage-apis.md)—but that wizard has no field for `referenceId`, so this particular linkage still needs the manifest and the Management API. Create the manifest, setting `referenceId` to the value of `$API_ID` and listing `$PLAN` under `subscriptionPlans`:
 

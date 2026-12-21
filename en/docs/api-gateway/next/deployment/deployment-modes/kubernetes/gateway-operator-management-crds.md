@@ -584,6 +584,74 @@ curl --request GET \
   -k
 ```
 
+### Define a plan with conditions
+
+Instead of a single throttle limit, a `SubscriptionPlan` can list conditions. Each condition is one kind of usage the plan limits. A built-in condition (`request-count`, `tool-call-count`, `token-count`) has one or more time windows; a custom condition has the key-value pairs its policy reads:
+
+| Type | Fixed `id` | Counts | Enforced by |
+|---|---|---|---|
+| `request-count` | `requests` | API requests | `subscription-request-ratelimit` (every window), or `subscription-validation` v1 (one window) |
+| `tool-call-count` | `tool-calls` | MCP `tools/call` requests | `subscription-tool-ratelimit` |
+| `token-count` | `tokens` | LLM tokens (`total`, `prompt`, or `completion`) | `subscription-token-ratelimit` |
+| `custom` | your own | Anything a policy you write reads | Your policy |
+
+The rate-limit policies, and a custom condition's policy, read what `subscription-validation` v2 records. So the API needs `subscription-validation` v2 before them in its policy chain. With v1, the API gets only v1's single request window. See [Subscription plan policies](../../../policies/subscription-plan-policies.md#attach-the-policies).
+
+```yaml
+apiVersion: gateway.api-platform.wso2.com/v1
+kind: SubscriptionPlan
+metadata:
+  name: gold-plan
+  labels:
+    gateway.api-platform.wso2.com/restapi-target: wso2-crd
+spec:
+  planName: Gold
+  status: ACTIVE
+  conditions:
+    - id: requests
+      type: request-count
+      params:
+        limits:
+          - count: 1000
+            timeAmount: 1
+            timeUnit: HOUR
+          - count: 10000
+            timeAmount: 1
+            timeUnit: DAY
+        onExceed: reject
+    - id: tokens
+      type: token-count
+      params:
+        limits:
+          - count: 50000
+            timeUnit: DAY
+        tokenType: total
+    - id: region
+      type: custom
+      params:
+        zone: eu
+```
+
+The `region` condition is enforced by a custom policy that reads `zone`. Attach that policy to the API separately, with its `conditionName` set to `region`. See [Write a policy for a custom condition](../../../policies/subscription-plan-policies.md#write-a-policy-for-a-custom-condition).
+
+- A window is `count` per `timeAmount` (default `1`) `timeUnit` (`MINUTE`, `HOUR`, `DAY`, or `MONTH`). A built-in condition has 1 to 10 windows, and no two can cover the same length of time. A custom condition has no windows.
+- `onExceed: reject` (the default) answers `429 Too Many Requests` once a window is used up. `onExceed: allow` lets requests through and reports them to analytics as over the quota, so overage can be charged. Both depend on the rate limiter. When its Redis store is unavailable, the default `failure_mode` lets requests through uncounted. They're neither rejected nor reported as overage. See [Configure counting](../../../policies/subscription-plan-policies.md#configure-counting).
+- A plan with no conditions and no `throttleLimitCount` is unlimited.
+- At `kubectl apply`, the API server refuses an unknown `type`, more than 20 conditions, and a custom condition without an `id`. It also refuses `conditions` together with `throttleLimitCount`, `throttleLimitUnit`, or `stopOnQuotaReach`. With `conditions`, set `onExceed` on the `request-count` condition instead of `stopOnQuotaReach`. The gateway checks the rest, for example one condition of each built-in type and the window rules. The operator reports the gateway's error on the resource.
+- Updating a plan to leave out `conditions` and the throttle fields removes its conditions from the gateway.
+- `throttleLimitCount` and `throttleLimitUnit` are kept for plans created before conditions. Use `conditions` when you create a plan. A plan that has conditions can't change back to the throttle fields, and the API server refuses that update at `kubectl apply`. A plan that uses the throttle fields can move to `conditions` at any time.
+
+!!! note "Gateways without plan conditions"
+    A gateway release that predates plan conditions ignores `conditions`. The operator notices that the gateway didn't keep them, and doesn't mark the plan **Programmed**. It reports that the plan needs a gateway release that supports subscription plan conditions. Plans that use `throttleLimitCount` and `throttleLimitUnit` keep working on every gateway release.
+
+!!! warning "Upgrading the operator with Helm"
+    `helm upgrade` does not update the CRDs in the chart's `crds/` directory. Apply the `SubscriptionPlan` CRD of the chart version you install to the cluster before you use `conditions`. Download the chart version you install, and apply the CRD from it:
+
+    ```sh
+    helm pull oci://ghcr.io/wso2/api-platform/helm-charts/gateway-operator --version <chart-version> --untar
+    kubectl apply -f gateway-operator/crds/gateway.api-platform.wso2.com_subscriptionplans.yaml
+    ```
+
 ## Deploy REST API with Mutual TLS Certificates
 
 `Certificate` CRs upload certificates to the gateway for TLS with backends and mutual TLS (mTLS) with API callers. For what each `usage` and `role` means and the rules the gateway applies, see [Certificate Management](../../../gateway-controller-management-api/certificate-management.md).
@@ -853,6 +921,7 @@ For how the gateway uses each role, see [Authenticate API callers with mutual TL
 ## Validation Notes
 
 - `Subscription.spec.subscriptionPlanId` can be a literal ID or a `SubscriptionPlan` CR name.
+- `SubscriptionPlan.spec.conditions` and `SubscriptionPlan.spec.throttleLimitCount`/`throttleLimitUnit`/`stopOnQuotaReach` are mutually exclusive (CEL validation rejects them together).
 - `ApiKey.spec.parentRef.kind` supports `RestApi`, `LlmProvider`, and `LlmProxy`.
 - `ApiKey.spec.expiresAt` and `ApiKey.spec.expiresIn` are mutually exclusive (CEL validation rejects both together).
 - `Certificate.spec.usage`, `spec.role`, and `spec.match` can't change. To change them, delete and recreate the `Certificate`.

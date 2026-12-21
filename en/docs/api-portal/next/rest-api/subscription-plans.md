@@ -1,6 +1,6 @@
 ---
 title: "Subscription Plans"
-description: "List, create, upsert, get, and delete subscription plans via the API Portal REST API."
+description: "List, create, upsert, get, delete and deprecate subscription plans via the API Portal REST API."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/rest-api/subscription-plans/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/rest-api/subscription-plans.md
 tags:
@@ -8,11 +8,31 @@ tags:
   - api-portal
   - rest-api
 author: Choreo API Management Documentation Team
-last_updated: 2026-07-24
+last_updated: 2026-11-16
 content_type: "reference"
 ---
 
 # Subscription Plans
+
+A plan's limits are its conditions: request count, tool-call count, token count, and custom conditions. Each built-in condition has 1 to 10 time windows. Send them in `conditions`:
+
+```json
+{
+  "id": "gold",
+  "displayName": "Gold",
+  "description": "For production workloads",
+  "conditions": [
+    {"type": "request-count", "params": {"limits": [{"count": 100, "timeUnit": "MINUTE"}, {"count": 5000, "timeUnit": "DAY"}], "onExceed": "reject"}},
+    {"type": "token-count", "params": {"limits": [{"count": 1000000, "timeUnit": "MONTH"}], "tokenType": "total"}},
+    {"id": "region-limit", "type": "custom", "params": {"zone": "eu"}}
+  ]
+}
+```
+
+- Built-in conditions get their fixed `id`: `requests`, `tool-calls`, or `tokens`. `timeAmount` defaults to `1`, `onExceed` to `reject`, and `tokenType` to `total`.
+- On update, `conditions` replaces all of the plan's conditions, and `[]` removes them. Leaving out both `conditions` and `limits` keeps them.
+- `limits` is deprecated but still works. Sent alone, its `REQUEST_COUNT` limits replace only the request-count condition, and `limits: []` removes that condition. Responses still carry `limits`, built from the request-count condition.
+- An invalid condition is refused with `400` and the reason, for example `conditions[0].params.limits[0]: count must be at least 1`. See [`SubscriptionPlanCondition`](schemas.md#schemasubscriptionplancondition) for the rules.
 
 ## List subscription plans
 
@@ -126,7 +146,8 @@ Status Code **200**
 |»» id|string|false|none|The plan's handle (unique per org). Not the internal database uuid.|
 |»» displayName|string|false|none|none|
 |»» description|string|false|none|none|
-|»» limits|[object]|false|none|Rate/quota limits enforced for this plan. Empty when the plan is unlimited.|
+|»» conditions|[[SubscriptionPlanCondition](schemas.md#schemasubscriptionplancondition)]|false|none|The plan's conditions. Empty when the plan is unlimited.|
+|»» limits|[object]|false|none|The windows of the plan's request-count condition as `REQUEST_COUNT` limits, kept for earlier clients.|
 |»»» limitType|string|false|none|none|
 |»»» limitCount|any|false|none|Returned as a string when the stored count exceeds the safe integer range, otherwise a number. Unlimited plans have no limit entries — the `limits` array is empty.|
 
@@ -245,7 +266,7 @@ Required scopes (the token must carry at least one of): `dp:subscription_plan:cr
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|any|true|Subscription plan payload. Send a single object for single create/upsert, or a non-empty array for bulk create/upsert; each object carries its rate/quota rules in `limits`. Alternatively, upload a YAML file in the `subscriptionPlan` multipart field; use `kind: SubscriptionPlan` for a single plan or `kind: SubscriptionPlanList` with an `items` array for bulk operations. YAML uploads may also use the shorthand `type: requestcount` or `type: eventcount` shorthand, which is converted into `limits` before storage.|
+|body|body|any|true|Subscription plan payload. Send a single object for single create/upsert, or a non-empty array for bulk create/upsert; each object carries its rules in `conditions` (the deprecated `limits` sets only the request-count condition). Alternatively, upload a YAML file in the `subscriptionPlan` multipart field; use `kind: SubscriptionPlan` for a single plan or `kind: SubscriptionPlanList` with an `items` array for bulk operations. YAML uploads may also use the `type: requestcount` shorthand, which is converted into a per-minute request-count condition. `type: eventcount` is accepted, but its `eventCount` isn't read, so the event limit is dropped. Describe the plan's limits in `conditions` instead. No built-in condition counts events: to limit events, use a custom condition with a gateway policy that enforces it.|
 
 > Example responses
 >
@@ -390,7 +411,7 @@ Required scopes (the token must carry at least one of): `dp:subscription_plan:up
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|any|true|Subscription plan payload. Send a single object for single create/upsert, or a non-empty array for bulk create/upsert; each object carries its rate/quota rules in `limits`. Alternatively, upload a YAML file in the `subscriptionPlan` multipart field; use `kind: SubscriptionPlan` for a single plan or `kind: SubscriptionPlanList` with an `items` array for bulk operations. YAML uploads may also use the shorthand `type: requestcount` or `type: eventcount` shorthand, which is converted into `limits` before storage.|
+|body|body|any|true|Subscription plan payload. Send a single object for single create/upsert, or a non-empty array for bulk create/upsert; each object carries its rules in `conditions` (the deprecated `limits` sets only the request-count condition). Alternatively, upload a YAML file in the `subscriptionPlan` multipart field; use `kind: SubscriptionPlan` for a single plan or `kind: SubscriptionPlanList` with an `items` array for bulk operations. YAML uploads may also use the `type: requestcount` shorthand, which is converted into a per-minute request-count condition. `type: eventcount` is accepted, but its `eventCount` isn't read, so the event limit is dropped. Describe the plan's limits in `conditions` instead. No built-in condition counts events: to limit events, use a custom condition with a gateway policy that enforces it.|
 
 > Example responses
 >
@@ -639,7 +660,7 @@ curl -X DELETE https://localhost:9543/api-portal/api/v0.9/subscription-plans/{pl
 
 ```
 
-Deletes a subscription plan by `planId`.
+Deletes a subscription plan by `planId`, only while nothing uses it: no API offers it, and it has no subscriptions. Otherwise, the plan is kept, and the request is refused with `409` and code `PLAN_IN_USE`. Deprecate such a plan instead. See [Deprecate a subscription plan](#deprecate-a-subscription-plan). A deletion is reported with a `subscription_plan.deleted` webhook event.
 
 ### Authentication
 
@@ -701,6 +722,7 @@ Required scopes (the token must carry at least one of): `dp:subscription_plan:de
 |204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Subscription plan deleted successfully.|None|
 |400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request. Validation and other bad-request errors are returned as a standard error object (field-level details, when present, are carried in its `errors` array); some legacy handlers return a message-only object.|Inline|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Resource not found.|[ErrorResponse](schemas.md#schemaerrorresponse)|
+|409|[Conflict](https://tools.ietf.org/html/rfc7231#section-6.5.8)|The plan is offered by an API or has subscriptions, so it is kept (`PLAN_IN_USE`).|[ErrorResponse](schemas.md#schemaerrorresponse)|
 |500|[Internal Server Error](https://tools.ietf.org/html/rfc7231#section-6.6.1)|Internal server error.|[ErrorResponse](schemas.md#schemaerrorresponse)|
 
 <h3 id="delete-a-subscription-plan-responseschema">Response schema</h3>
@@ -710,3 +732,47 @@ Required scopes (the token must carry at least one of): `dp:subscription_plan:de
 |Property|Value|
 |---|---|
 |status|error|
+
+## Deprecate a subscription plan
+
+<a id="opIddeprecateSubscriptionPlan"></a>
+
+`POST /subscription-plans/deprecate`
+
+> Code samples
+
+```shell
+
+curl -X POST https://localhost:9543/api-portal/api/v0.9/subscription-plans/deprecate \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer {access_token}' \
+  -d '{"id": "gold"}'
+
+```
+
+Deprecates the subscription plan named by `id` in the body: the `planId` that [Get](#get-a-subscription-plan) and [Delete](#delete-a-subscription-plan) take. A deprecated plan is kept with its conditions, pricing, API offers, and subscriptions, which keep working. It can't be edited (`409` with code `PLAN_DEPRECATED`), subscribed to, or added to another API. It's listed after the current plans with `deprecated: true`. Deprecating a deprecated plan changes nothing, and a deprecation is reported with a `subscription_plan.deprecated` webhook event.
+
+### Authentication
+
+<aside class="warning">
+This operation requires a <strong>Bearer JWT</strong> access token in the <code>Authorization</code> header.
+
+Required scopes (the token must carry at least one of): `dp:subscription_plan:delete`, `dp:subscription_plan:manage`
+
+</aside>
+
+### Request body
+
+|Name|Type|Required|Description|
+|---|---|---|---|
+|id|string|true|The plan's id (handle), as in `GET` and `DELETE /subscription-plans/{planId}`.|
+
+### Responses
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|Subscription plan deprecated, or already deprecated.|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|The body has no `id`.|[ErrorResponse](schemas.md#schemaerrorresponse)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|No plan has that id.|[ErrorResponse](schemas.md#schemaerrorresponse)|
+|500|[Internal Server Error](https://tools.ietf.org/html/rfc7231#section-6.6.1)|Internal server error.|[ErrorResponse](schemas.md#schemaerrorresponse)|
+|503|[Service Unavailable](https://tools.ietf.org/html/rfc9110#section-15.6.4)|The database has no `subscription_plans.deprecated_at` column yet: run this release's database migration script.|[ErrorResponse](schemas.md#schemaerrorresponse)|
