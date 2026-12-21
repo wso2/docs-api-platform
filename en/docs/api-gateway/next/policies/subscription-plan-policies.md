@@ -7,7 +7,7 @@ tags:
   - api-gateway
   - policies
   - subscription-plans
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-12-04
 content_type: "reference"
 ---

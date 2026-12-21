@@ -1,5 +1,5 @@
 ---
-title: "Manage every subscription in the API Portal & MCP Hub"
+title: "Manage every subscription in the API Portal & AI Hub"
 description: "See every subscription in your organization, and change a subscription's plan, suspend or resume it, or unsubscribe it."
 canonical_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/manage-subscriptions/
 md_url: https://wso2.com/api-platform/docs/api-portal/next/admin-settings/manage-subscriptions.md
@@ -7,7 +7,7 @@ tags:
   - cloud
   - api-portal
   - subscriptions
-author: WSO2 API Platform Documentation Team
+author: Choreo API Management Documentation Team
 last_updated: 2026-12-10
 content_type: "how-to"
 ---
