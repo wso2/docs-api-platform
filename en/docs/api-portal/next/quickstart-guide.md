@@ -42,13 +42,13 @@ Before going through this quick start guide, complete the following prerequisite
 
 ### Step 1: Download API Portal & AI Hub
 
-The following commands use version `1.0.0`. Substitute the API Portal & AI Hub release version you want to run in the download URL, the archive name, and the directory name.
+The following commands use version `1.1.0-alpha`. Substitute the API Portal & AI Hub release version you want to run in the download URL, the archive name, and the directory name.
 
 Run this command in your terminal to download and unzip the standalone API Portal distribution:
 
 ```bash
-curl -sLO https://github.com/wso2/api-platform/releases/download/api-portal%2Fv1.0.0/wso2apip-api-portal-1.0.0.zip && \
-unzip wso2apip-api-portal-1.0.0.zip
+curl -sLO https://github.com/wso2/api-platform/releases/download/api-portal%2Fv1.1.0-alpha/wso2apip-api-portal-1.1.0-alpha.zip && \
+unzip wso2apip-api-portal-1.1.0-alpha.zip
 ```
 
 ### Step 2: Run the setup script
@@ -56,7 +56,7 @@ unzip wso2apip-api-portal-1.0.0.zip
 Navigate to the API Portal directory:
 
 ```bash
-cd wso2apip-api-portal-1.0.0
+cd wso2apip-api-portal-1.1.0-alpha
 ```
 
 Run this command to set up the API Portal:
