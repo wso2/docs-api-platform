@@ -10,7 +10,7 @@ Choreo API Management is offered three ways: as SaaS on Choreo Cloud, as a hybri
 
 This page explains what Choreo API Management offers and helps you choose the right path. To govern LLM, MCP, or agent traffic, see [Agent Management](https://docs.choreolabs.com/documentation/agent-management/).
 
-![Choreo Cloud and API Manager control planes deploy APIs and policies to the same gateway runtime, which runs as a managed API Gateway or a self-hosted API Gateway, with one Policy Hub catalog for all of them](/img/cloud/overview/apim-overview.svg)
+![Choreo Cloud deploys to managed or self-hosted API Gateways. API Manager deploys to self-hosted API Gateways or its own gateways and federates others](/img/cloud/overview/apim-overview.svg)
 
 Choreo Labs manages the Choreo Cloud control plane and the managed API Gateway. Whichever control plane you choose, it deploys APIs and policies to the same gateway runtime.
 
@@ -25,7 +25,7 @@ There are two starting points:
 
 Choreo Labs hosts everything on Choreo Cloud.
 
-![Choreo Cloud, managed by Choreo Labs, contains the control plane and the API Gateway. The control plane deploys APIs and policies to the gateway, which receives traffic from API consumers and routes it to your backends](/img/cloud/overview/cloud-option.svg)
+![Choreo Cloud runs the control plane, where developers and admins manage APIs, and the API Gateway that routes consumer traffic to your backends](/img/cloud/overview/cloud-option.svg)
 
 This is the fastest way to get started. Choreo Labs manages the control plane, where you design and manage APIs, and the data plane, where gateways process traffic. Sign up and start creating APIs within minutes, with no infrastructure to manage.
 
@@ -39,7 +39,7 @@ This is the fastest way to get started. Choreo Labs manages the control plane, w
 
 Choreo Labs hosts the control plane; you host the gateways.
 
-![The control plane on Choreo Cloud deploys APIs and policies to a self-hosted API Gateway in your data center or cloud account, which receives traffic from API consumers and routes it to your backends](/img/cloud/overview/hybrid-option.svg)
+![Developers and admins manage APIs in the Choreo Cloud control plane, which deploys them to a self-hosted API Gateway in your data center or cloud](/img/cloud/overview/hybrid-option.svg)
 
 You get a cloud-managed control plane, the UI where you design and govern APIs, while the gateways run in your own data center or cloud account. API traffic never leaves infrastructure you manage. The control plane still runs on Choreo Cloud.
 
@@ -53,7 +53,7 @@ See [Set up hybrid deployment](./api-gateway/self-hosted-gateways/quickstart-gui
 
 You host everything.
 
-![The API Manager control plane and the API Gateway both run on your own infrastructure. The control plane deploys APIs and policies to the gateway, which receives traffic from API consumers and routes it to your backends](/img/cloud/overview/self-managed-option.svg)
+![On your infrastructure, API Manager deploys APIs to the API Gateway or its Classic, Kubernetes, and Immutable Gateways, and federates third-party gateways](/img/cloud/overview/self-managed-option.svg)
 
 With API Manager, you download and run the entire stack on your own infrastructure: control plane, gateways, portal, and everything else. You have full control over where your software and data reside, on an open source foundation built for customization.
 
