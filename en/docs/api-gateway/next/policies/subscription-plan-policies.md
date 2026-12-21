@@ -258,7 +258,7 @@ For more information, see [Building Gateway with Custom Policies](custom-policie
 
     If every plan on the API is unlimited, with no conditions and no throttle limit, v2 needs no rate-limit policy.
 
-1. Change `subscription-validation` to `version: v2`. Its parameters are the same as v1: keep any custom `subscriptionKeyHeader` and `subscriptionKeyCookie` values. If you add v2 as a new entry instead, copy them from v1, or subscribers who send their token in that header or cookie get `403`.
+1. Change `subscription-validation` to `version: v2`. Its parameters are the same as v1: keep any custom `subscriptionKeyHeader` and `subscriptionKeyCookie` values. If you add v2 as a new entry instead, copy them from v1, or subscribers who send their token in that header or cookie get `403`. Then remove the v1 entry, which otherwise keeps enforcing its single request limit.
 2. If the API's plans have request limits, add `subscription-request-ratelimit` v1 after it. This step is mandatory for those plans: under v2, it's what enforces their request limits. Check plans the API no longer offers, too: if such a plan has a request limit and still has subscribers, or an API Portal still lists it, add the policy for it.
 3. On MCP proxies whose plans limit tool calls, add `subscription-tool-ratelimit` v1. On LLM APIs whose plans limit tokens, add `subscription-token-ratelimit` v1.
 4. Redeploy the API.
