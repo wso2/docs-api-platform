@@ -17,7 +17,7 @@
     - The Dynamic Endpoint policy's `targetUpstream` parameter can name a Backend. On a GraphQL API, and on an Agent with no upstream definitions, the gateway ignores `targetUpstream`.
     - You can change a Backend without redeploying the APIs that route to it. An API whose upstream names a Backend that doesn't exist is refused with `400`, so create the Backend first. On Kubernetes, the operator deploys such a `RestApi` once its `Backend` is programmed.
     - If a deployed API names a Backend as its upstream or in `targetUpstream`, deleting that Backend returns `409` until you change and redeploy the API. An API with its own upstream definition of the same name doesn't block the delete, because the name selects that upstream definition. For more information, see [Delete a Backend](backends/global-backends.md#delete-a-backend).
-    - A templated Backend has a placeholder in its endpoint host, such as `{env}`, and reaches the host that a custom policy's key fills it with. For more information, see [Templated Backends (custom policies)](backends/global-backends.md#templated-backends-custom-policies).
+    - A templated Backend has a placeholder in its endpoint host, such as `{env}`. For each request, a custom policy supplies a key that fills the placeholder. For more information, see [Templated Backends (custom policies)](backends/global-backends.md#templated-backends-custom-policies).
     - **Upgrade note for Kubernetes:** The `helm upgrade` command doesn't install the `Backend` custom resource definition (CRD). Before you upgrade the Gateway Operator chart, pull the chart version that you're upgrading to and apply the CRD from it:
 
         ```bash

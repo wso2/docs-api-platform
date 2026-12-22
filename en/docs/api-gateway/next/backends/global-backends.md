@@ -9,7 +9,7 @@ tags:
   - routing
   - dynamic-endpoint
 author: Choreo API Management Documentation Team
-last_updated: 2026-12-15
+last_updated: 2026-12-22
 content_type: "how-to"
 ---
 
@@ -159,6 +159,29 @@ spec:
       path: /orders
 ```
 
+Save the definition as `orders-api.yaml` and deploy it in the same way as the Backend:
+
+=== "CLI"
+
+    ```bash
+    ap gateway apply -f orders-api.yaml
+    ```
+
+=== "Management API"
+
+    ```bash
+    curl -X POST http://localhost:9090/api/management/v1/rest-apis \
+      -u "$ADMIN_USERNAME:$ADMIN_PASSWORD" \
+      -H 'Content-Type: application/yaml' \
+      --data-binary @orders-api.yaml
+    ```
+
+=== "Kubernetes"
+
+    ```bash
+    kubectl apply -f orders-api.yaml
+    ```
+
 A request to `/orders/v1.0/orders` goes to an endpoint of the `tenant-b` Backend, with the Backend's base path in front of `/orders`, for example `http://orders-tenant-b:9080/v1/orders`. When you update the Backend, the API uses the updated Backend without a redeploy.
 
 - **The API's own upstream definitions come first.** The `ref` field names a Backend only when the API has no upstream definition of that name.
@@ -243,7 +266,7 @@ You can't delete a certificate while a Backend's `tls` block names it.
 
 Edit the definition file and apply it again, for example with `ap gateway apply -f tenant-b.yaml`, or send it with `PUT /backends/{id}`. The `metadata.name` in the file must match the Backend ID. You don't redeploy the APIs that route to the Backend. The router and the policy engine each apply the change when they receive it. The gateway doesn't guarantee a completion time.
 
-An update doesn't affect a request that the gateway has already sent to an endpoint. A request that the gateway is still matching or routing when the update takes effect can get `503 Service Unavailable`. For the causes, see [Errors](#errors). The gateway keeps the previous endpoints in service only until the policy engine routes by the updated Backend, and then removes them. A request never combines one version's base path with another version's endpoints.
+An update doesn't affect a request that the gateway has already sent to an endpoint. The gateway adds the updated endpoints, switches the policy engine to the updated Backend, and then removes the previous endpoints. It doesn't wait for the router or the policy engine to apply one step before it sends the next, so a request that the gateway is still matching or routing when the update takes effect can get `503 Service Unavailable`. For the causes, see [Errors](#errors). A request never combines one version's base path with another version's endpoints.
 
 If an update gives the endpoint host a placeholder, the Backend becomes a templated Backend. The gateway doesn't refuse the update while deployed REST APIs use the Backend as their own upstream. The response carries a `BACKEND_TEMPLATED` warning in `status.warnings` for each such API. The requests that use that upstream get `503 Service Unavailable`, unless a custom policy routes them to the Backend with a valid key.
 
