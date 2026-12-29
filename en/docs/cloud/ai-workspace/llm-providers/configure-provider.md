@@ -8,7 +8,7 @@ tags:
   - ai-workspace
   - llm-providers
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-10-23
+last_updated: 2026-12-29
 content_type: "how-to"
 ---
 
@@ -21,7 +21,7 @@ An LLM provider connects an AI service platform such as OpenAI or Anthropic to A
 
 ## Prerequisites
 
-- An organization member with the **Admin** role. Admins can add and edit providers, deploy them to a gateway, choose the target gateway, and let AI Workspace store the upstream API key as an encrypted [secret](../secrets-management.md) on your behalf. To grant someone this role, see [Inviting users](../../administer/inviting-members.md).
+- An organization member with the **Admin** role. Admins can add and edit providers, deploy them to a gateway, choose the target gateway, and let AI Workspace store the upstream API key securely on your behalf. To grant someone this role, see [Inviting users](../../administer/inviting-members.md).
 
 - At least one [AI Gateway created and set up](../ai-gateways/setting-up.md).
 - API credentials for your LLM provider, such as an API key or an access token.
@@ -96,7 +96,7 @@ The authentication fields vary depending on the provider you selected:
         Bedrock's endpoint isn't pre-configured, because the runtime host is region-specific. Use the region your model access lives in. If you use a short-term Bedrock API key, it's scoped to the region that issued it and doesn't work against another region's endpoint. A long-term key, which is backed by service-specific Identity and Access Management (IAM) credentials, isn't tied to a single region.
 
 !!! info "How the API key is stored"
-    AI Workspace stores the upstream API key as an encrypted secret and keeps only a {% raw %}`{{ secret "handle" }}`{% endraw %} reference in the provider configuration. The plaintext key never lands in the provider configuration or in an API response. See [Secrets management](../secrets-management.md).
+    AI Workspace encrypts the upstream API key. The plaintext key never appears in the provider configuration or in an API response.
 
 !!! note "Custom provider templates"
     If you're adding a provider from a custom [LLM provider template](overview.md#connect-a-custom-provider) (**Settings > LLM Provider Templates**), the **Authentication Type** can also be set to **other** (no credentials stored — use a policy to handle upstream auth) or **none** (no upstream authentication sent), in addition to **api-key**.

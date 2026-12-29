@@ -8,7 +8,7 @@ tags:
   - ai-workspace
   - llm-proxies
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-11-05
+last_updated: 2026-12-29
 content_type: "how-to"
 ---
 
@@ -23,7 +23,7 @@ This guide walks you through creating an App LLM proxy, optionally attaching gua
 ## Prerequisites
 
 !!! info "Before you begin"
-    - An organization member with the **Admin** role. Admins can create and edit proxies, deploy them, choose the provider behind a proxy, and store a proxy-specific upstream credential as a [secret](../secrets-management.md). To grant someone this role, see [Inviting users](../../administer/inviting-members.md).
+    - An organization member with the **Admin** role. Admins can create and edit proxies, deploy them, choose the provider behind a proxy, and store a proxy-specific upstream credential securely. To grant someone this role, see [Inviting users](../../administer/inviting-members.md).
 
     - At least one [configured and deployed LLM provider](../llm-providers/configure-provider.md).
 

@@ -240,11 +240,11 @@ nav:
         - GenAI Applications: cloud/ai-workspace/genai-applications.md
         - Configure Inbound Auth: cloud/ai-workspace/configure-inbound-auth.md
         - Invoke via SDKs: cloud/ai-workspace/using-sdks.md
-        - Secrets Management: cloud/ai-workspace/secrets-management.md
         - Manage Gateway-deployed AI Artifacts: cloud/ai-workspace/sync-gateway-created-artifacts.md
         - Insights: cloud/ai-workspace/insights.md
         - Policies:
             - Overview: cloud/ai-workspace/policies/overview.md
+            - Use Secrets in Policies: cloud/ai-workspace/use-secrets-in-policies.md
             - Guardrails:
                 - Overview: cloud/ai-workspace/policies/guardrails/overview.md
   #              - Semantic Prompt Guard: cloud/ai-workspace/policies/guardrails/semantic-prompt-guard.md
@@ -1890,6 +1890,8 @@ plugins:
         api-gateway/next/observability/custom-traffic-log-format.md: api-gateway/next/observability/traffic-logging/custom-log-format.md
         # Cloud AI Workspace: Getting Started merged into the quick start guide
         cloud/ai-workspace/getting-started.md: cloud/ai-workspace/quickstart.md
+        # Cloud AI Workspace: Secrets Management replaced by the guide on gateway secrets
+        cloud/ai-workspace/secrets-management.md: cloud/ai-workspace/use-secrets-in-policies.md
         # API Portal: Getting Started merged into the quick start guide
         api-portal/1.0.0/getting-started.md: api-portal/1.0.0/quickstart-guide.md
         api-portal/next/getting-started.md: api-portal/next/quickstart-guide.md

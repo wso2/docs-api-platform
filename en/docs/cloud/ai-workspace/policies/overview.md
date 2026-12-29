@@ -9,7 +9,7 @@ tags:
   - policies
   - rate-limit
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-10-23
+last_updated: 2026-12-29
 content_type: "overview"
 ---
 
@@ -29,6 +29,10 @@ Policies are configured through the management tabs of your LLM providers and Ap
 - **App LLM proxy** — guardrails configured on a proxy specialize the behavior for one GenAI application or agent.
 
 When both provider-level and proxy-level policies are active, both are enforced. Provider-level policies act as a baseline, and proxy-level policies add to it.
+
+## Secrets in policies
+
+If a policy needs a password, key, or token, reference a secret instead of entering the value. See [Use secrets in policies](../use-secrets-in-policies.md).
 
 ## Policy scope: global or per resource
 
