@@ -154,7 +154,7 @@
 - [GenAI Applications](https://wso2.com/api-platform/docs/cloud/ai-workspace/genai-applications.md): Register and track GenAI applications that consume LLM and MCP resources through AI Workspace
 - [Configure Inbound Auth](https://wso2.com/api-platform/docs/cloud/ai-workspace/configure-inbound-auth.md): Configure how client applications authenticate to AI Workspace LLM and MCP proxies
 - [Invoke via SDKs](https://wso2.com/api-platform/docs/cloud/ai-workspace/using-sdks.md): Use OpenAI-compatible SDKs to call LLM proxies managed by AI Workspace
-- [Secrets Management](https://wso2.com/api-platform/docs/cloud/ai-workspace/secrets-management.md): Store credentials as encrypted secrets and reference them from AI artifact configurations
+- [Use Secrets in Policies](https://wso2.com/api-platform/docs/cloud/ai-workspace/use-secrets-in-policies.md): Add a secret to your self-hosted gateway and reference it in a policy
 - [Manage Gateway-deployed AI Artifacts](https://wso2.com/api-platform/docs/cloud/ai-workspace/sync-gateway-created-artifacts.md): Bring artifacts a gateway created back into AI Workspace and keep them in sync
 - [Insights](https://wso2.com/api-platform/docs/cloud/ai-workspace/insights.md): Built-in dashboard for traffic, token usage, latency, cost, and guardrail activity across your AI Gateways
 - [AI Policies Overview](https://wso2.com/api-platform/docs/cloud/ai-workspace/policies/overview.md): Overview of AI Workspace policies: guardrails, rate limits, prompt management, and semantic caching

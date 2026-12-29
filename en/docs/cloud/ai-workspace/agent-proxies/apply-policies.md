@@ -10,7 +10,7 @@ tags:
   - a2a
   - policies
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-10-19
+last_updated: 2026-12-29
 content_type: "how-to"
 ---
 
@@ -45,7 +45,7 @@ Use **Global Operation Policies** for anything every request needs, such as auth
 
     The list starts filtered to the **AI** category. If you don't see the policy you want, change the **Categories** selection, or clear it to show every category. You can also search by name.
 
-5. Fill in the policy's parameters, and click **Add**.
+5. Fill in the policy's parameters, and click **Add**. For a password, key, or token, [reference a secret](../use-secrets-in-policies.md) instead of entering the value.
 6. Click **Save**.
 7. [Deploy the proxy again](configure-proxy.md#deploy-the-proxy-to-a-gateway), so the gateway applies the change.
 

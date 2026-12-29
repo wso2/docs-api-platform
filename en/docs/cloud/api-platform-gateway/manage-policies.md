@@ -9,7 +9,7 @@ tags:
   - self-hosted
   - policies
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-06-22
+last_updated: 2026-12-29
 content_type: "how-to"
 ---
 
@@ -47,6 +47,12 @@ To add policies to an API deployed on your Self-Hosted Gateway:
 8. Click **Add** to apply the policy.
 9. Then **Save** the API.
 10. Deploy the API changes to the Gateway.
+
+## Using Secrets in Policies
+
+If a policy needs a password, key, or token, don't enter the value directly. Add the value to your gateway as a secret, then enter {% raw %}`{{ secret "key" }}`{% endraw %} in the policy field, where `key` is the name of your secret.
+
+To add a secret, follow [Step 1 of Use secrets in policies](../ai-workspace/use-secrets-in-policies.md#step-1-add-the-secret-to-your-gateway). Add the secret before you deploy the API to the gateway.
 
 ## Available Policy Types
 

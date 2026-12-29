@@ -8,7 +8,7 @@ tags:
   - ai-workspace
   - overview
 author: WSO2 API Platform Documentation Team
-last_updated: 2026-11-05
+last_updated: 2026-12-29
 content_type: "overview"
 ---
 
@@ -106,9 +106,9 @@ To see what you can attach and where it takes effect, see [Policies](policies/ov
 
 ### Secrets
 
-Store credentials securely and reference them from your AI artifacts, so credential values never appear in application or gateway configuration.
+Add passwords, keys, and tokens to your gateway as secrets, and reference them in your policies instead of entering the values.
 
-To store and reference a credential, see [Secrets management](secrets-management.md).
+To add and reference a secret, see [Use secrets in policies](use-secrets-in-policies.md).
 
 ## Control plane and data plane
 
@@ -159,5 +159,5 @@ Otherwise, choose the path that matches what you want to do:
 - Connect an MCP server: [MCP proxies](mcp-proxies/overview.md)
 - Expose an AI agent: [Agent proxies](agent-proxies/quick-start-guide.md)
 - Control AI traffic: [Policies](policies/overview.md)
-- Manage credentials: [Secrets management](secrets-management.md)
+- Keep credentials out of policies: [Use secrets in policies](use-secrets-in-policies.md)
 - Call AI services from an application: [Invoke providers and proxies via SDKs](using-sdks.md)
