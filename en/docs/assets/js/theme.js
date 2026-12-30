@@ -865,10 +865,20 @@ onEachPage(function () {
       (versions.indexOf(stored) !== -1 ? stored : null) ||
       (versions.indexOf(defaultVersion) !== -1 ? defaultVersion : versions[0]);
 
+    var overviewLinks = document.querySelectorAll('a[data-md-versioned-overview="' + slug + '"]');
+
     function showVersion(version) {
       groups.forEach(function (g) {
         g.classList.toggle('is-active', g.getAttribute('data-md-version') === version);
       });
+      if (overviewLinks.length > 0) {
+        var overview = groupForVersion(version).querySelector('a[href]');
+        if (overview) {
+          overviewLinks.forEach(function (link) {
+            link.href = overview.href;
+          });
+        }
+      }
       // A version can be active without being offered in the dropdown (e.g.
       // "next" exists in the nav but is reachable only by URL). Append it
       // under its own group so the select reflects the active version

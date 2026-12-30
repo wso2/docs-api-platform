@@ -115,7 +115,7 @@ There are two standalone gateways:
 
 * **API Gateway**
     For traditional API traffic including REST, WebSocket, and GraphQL. Apply authentication, rate limiting, request and response transformations, and custom policies. Everything is configured through YAML files and CLI commands.
-    * [API Gateway documentation](api-gateway/1.1.0/overview.md)
+    * [API Gateway documentation](api-gateway/1.2.0/overview.md){ data-md-versioned-overview="api-gateway" }
 
 * **AI Gateway**
     For AI traffic. The AI Gateway provides two capabilities:
@@ -152,7 +152,7 @@ The following is a complete view of all components and where to find their docum
 ### Gateway components
 | Component | What it does | Docs |
 | :--- | :--- | :--- |
-| **API Gateway** | High-performance, Go-based gateway for API traffic. Handles authentication, rate limiting, transformations, and custom policies. | <ul><li>[Standalone docs](api-gateway/1.1.0/overview.md)</li><li>[Cloud-integrated docs](cloud/api-platform-gateway/getting-started.md)</li></ul> |
+| **API Gateway** | High-performance, Go-based gateway for API traffic. Handles authentication, rate limiting, transformations, and custom policies. | <ul><li>[Standalone docs](api-gateway/1.2.0/overview.md){ data-md-versioned-overview="api-gateway" }</li><li>[Cloud-integrated docs](cloud/api-platform-gateway/getting-started.md)</li></ul> |
 | **AI Gateway** | Route, secure, and govern outbound LLM traffic. Includes guardrails (PII masking, prompt injection, content safety), multi-provider load balancing, failover, semantic caching, and cost governance (via LLM proxies).<br><br>Govern inbound MCP traffic from AI agents. Generate MCP tools from REST APIs, aggregate tools, and enforce access control and authorization (via MCP proxies). | <ul><li>[Standalone docs](ai-gateway/1.1.0/overview.md)</li><li>[Cloud-integrated docs](cloud/ai-gateway/overview.md)</li></ul> |
 | **Third-Party Gateways** | Federate existing gateways (AWS, Azure, Kong, and Envoy) into the WSO2 platform without replacing them. Discover and catalog APIs running on these gateways alongside your WSO2 managed APIs in a single developer portal. Gain unified observability across all gateway environments, and for supported gateways, publish and deploy API configurations directly from the control plane.|<ul><li>[Federation docs](cloud/federation/overview.md)</li></ul> |
 | **Policy Hub** | API policies and AI guardrails are distributed through the Policy Hub, an open source repository powered by [github.com/wso2/gateway-controllers](https://github.com/wso2/gateway-controllers). The Policy Hub is integrated into Cloud, API Manager (4.7 and above), and the standalone gateways. When a new policy or guardrail is released, it becomes instantly available to all users. |<ul><li>[Policy Hub docs](policy-hub/overview.md)</li></ul> |
@@ -164,7 +164,7 @@ The following is a complete view of all components and where to find their docum
 | Get up and running fast with a managed cloud platform | [Cloud](cloud/introduction/what-is-bijira.md) |
 | Use a cloud control plane but keep API traffic in my infrastructure | [Hybrid setup](cloud/api-platform-gateway/getting-started.md) |
 | Run everything on my own infrastructure with a UI | [API Manager](api-manager/overview.md) |
-| Run a lightweight API gateway with no UI | [API Gateway](api-gateway/1.1.0/overview.md) |
+| Run a lightweight API gateway with no UI | [API Gateway](api-gateway/1.2.0/overview.md){ data-md-versioned-overview="api-gateway" } |
 | Govern LLM traffic (rate limits, guardrails, cost control) | [AI Gateway LLM Proxy](ai-gateway/1.1.0/llm-proxy/quick-start-guide.md) |
 | Expose my APIs as MCP tools for AI agents | [AI Gateway MCP Proxy](ai-gateway/1.1.0/mcp-proxy/quick-start-guide.md) |
 | Govern MCP traffic (inbound + outbound) | [AI Gateway MCP Proxy](ai-gateway/1.1.0/mcp-proxy/quick-start-guide.md) |
