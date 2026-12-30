@@ -147,7 +147,7 @@ The following is a complete view of all components and where to find their docum
 | **API Control Plane** | Design, publish, version, and govern APIs through the web UI and configuration files. Enforce policies across all connected gateways. | Part of [Cloud](cloud/introduction/what-is-bijira.md) and [API Manager](api-manager/overview.md) |
 | **AI Workspace** | The enterprise control plane for AI. Manage LLM providers, MCP servers, and generative AI (GenAI) applications. Configure cost and token-based rate limits, enforce guardrails, and view AI consumption insights at the organizational level. Connected to one or more AI Gateways. Available in Cloud and as a self-hosted control plane. | <ul><li>[Cloud AI Workspace docs](cloud/ai-workspace/overview.md)</li><li>[Self-hosted AI Workspace docs](ai-workspace/1.0.0/overview.md)</li></ul> |
 | **API Portal and MCP Hub** | Developer-facing portal for API discovery, subscription management, software development kit (SDK) generation, and theming. Includes agentic consumption capabilities for AI agents, such as the `llms.txt` endpoint, MCP registry, and Arazzo workflow support. Available in Cloud and as a self-hosted portal. | <ul><li>[Cloud API Portal docs](cloud/devportal/theming-devportal-with-ai.md)</li><li>[Self-hosted API Portal docs](api-portal/1.0.0/overview.md)</li></ul> |
-| **Analytics and Monetization** | Traffic monitoring, runtime and audit logs, usage tracking, and API monetization with usage-based billing. Powered by Moesif. | [Analytics docs](analytics-and-monetization/overview.md) |
+| **Analytics and Monetization** | Traffic monitoring, runtime and audit logs, usage tracking, and API monetization with usage-based billing. Powered by Moesif. | [Analytics docs](analytics/overview.md) |
 
 ### Gateway components
 | Component | What it does | Docs |
@@ -172,7 +172,7 @@ The following is a complete view of all components and where to find their docum
 | Run a self-hosted control plane for AI gateways, LLM providers, and AI policies | [Self-hosted AI Workspace](ai-workspace/1.0.0/overview.md) |
 | Set up a developer portal for API discovery | [API Portal](cloud/devportal/theming-devportal-with-ai.md) |
 | Run a self-hosted developer portal | [Self-hosted API Portal](api-portal/1.0.0/overview.md) |
-| Monitor traffic and monetize my APIs | [Analytics and Monetization](analytics-and-monetization/overview.md) |
+| Monitor traffic and monetize my APIs | [Analytics and Monetization](analytics/overview.md) |
 | Follow end-to-end scenario walkthroughs | [Guides](guides/overview.md) |
 
 ## Key concepts
