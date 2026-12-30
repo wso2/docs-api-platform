@@ -311,5 +311,5 @@ After making API calls, check your usage, upcoming charges, and invoices from th
 ## Next steps
 
 - [Attach and manage policies](../../cloud/develop-api-proxy/policy/attach-and-manage-policies.md) — pair your subscription plans with rate limiting and other policies to protect your backend from overuse.
-- [Manage paid subscription plans](../../cloud/api-monetization/manage-paid-subscription-plans.md) — edit, version, or deactivate your plans as your pricing evolves.
+- [Manage paid subscription plans](../../monetization/manage-paid-subscription-plans.md) — edit, version, or deactivate your plans as your pricing evolves.
 - [Insights](../../cloud/monitoring-and-insights/insights.md) — track request volume, error rates, and latency per plan in the API Platform Console.

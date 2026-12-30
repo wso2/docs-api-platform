@@ -276,7 +276,7 @@ Connect Moesif to Stripe so metered usage is converted into invoices and payment
 **Expected result:** Moesif reports metered MCP tool usage to Stripe, which issues invoices and collects payment from subscribed consumers. WSO2 API Platform never stores payment details.
 
 !!! note
-    Moesif also integrates with Recurly, Chargebee, and Zuora. The same metered usage data drives billing regardless of the provider you choose. See the [Analytics and Monetization overview](../../analytics-and-monetization/overview.md) for the full list of capabilities.
+    Moesif also integrates with Recurly, Chargebee, and Zuora. The same metered usage data drives billing regardless of the provider you choose. See the [Analytics and Monetization overview](../../monetization/overview.md) for the full list of capabilities.
 
 ---
 
@@ -323,6 +323,6 @@ Connect Moesif to Stripe so metered usage is converted into invoices and payment
 
 - [MCP Authentication](../../ai-gateway/1.1.0/mcp-proxy/policies/mcp-authentication.md) — configure key managers, scopes, and audiences to control which consumers can call your tools.
 - [Configure Moesif Analytics](../../api-gateway/1.1.0/analytics/moesif-analytics.md) — tune publish intervals, batching, and the gRPC event server for production traffic.
-- [Analytics and Monetization with Moesif](../../analytics-and-monetization/overview.md) — explore quotas, prepaid credits, behavioral alerts, and embedded metrics.
+- [Analytics and Monetization with Moesif](../../monetization/overview.md) — explore quotas, prepaid credits, behavioral alerts, and embedded metrics.
 - [Monetize a REST API with Stripe](api-monetization.md) — compare the cloud gateway monetization flow for REST APIs.
 
