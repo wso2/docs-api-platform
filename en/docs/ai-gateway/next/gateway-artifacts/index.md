@@ -48,6 +48,44 @@ A limit set on the provider applies to every proxy that consumes it, so it caps 
 
 For the phase-by-phase order, and how the two chains reverse on the response path, see [Guardrail execution order](../guardrails/execution-order.md).
 
+## Error responses
+
+When a request to an LLM provider or LLM proxy fails at the gateway, for example because a policy rejects it or the gateway can't reach the upstream service, the client receives the error in the OpenAI error format. OpenAI SDKs read errors only in this format:
+
+```json
+{"error":{"message":"Invalid API key","type":"authentication_error","param":null,"code":"900901"}}
+```
+
+The gateway keeps the status code and sets `type` from it: `authentication_error` for `401`, `permission_error` for `403`, `rate_limit_error` for `429`, `invalid_request_error` for `400`, `404`, `405`, `409`, `413`, `415`, and `422`, and `server_error` for any other status. `code` is the fault code of the failure, or `null`, and `param` is always `null`. When a guardrail blocks a request or response, an `error.guardrail` block names the guardrail (`interveningGuardrail`) and says whether it blocked the request or the response (`direction`).
+
+Some errors keep their own body:
+
+- An error the upstream service returns passes through unchanged.
+- A body written by one of the API's [fault policies](../../../api-gateway/next/policies/fault-policies.md) is sent as written.
+- MCP proxies and agents keep their own error formats.
+
+### Turn off the OpenAI error format
+
+If your clients parse the error bodies that policies write themselves, for example a guardrail's `{"type":"WORD_COUNT_GUARDRAIL","message":{...}}` body, turn the OpenAI error format off. The setting applies to every LLM provider and LLM proxy on the gateway. Fault policies still run when the format is off.
+
+Set `enable_openai_format` to `false` in the gateway configuration (`config.toml`):
+
+```toml
+[policy_engine.llm_errors]
+enable_openai_format = false
+```
+
+With Helm, add the same block to `gateway.config_toml` in your values file:
+
+```yaml
+gateway:
+  config_toml: |
+    [policy_engine.llm_errors]
+    enable_openai_format = false
+```
+
+To apply the change, run `docker compose restart` in the directory that holds your `docker-compose.yaml`, or run `helm upgrade` with your values file. For how the gateway loads `config.toml`, see [Gateway configuration and environment interpolation](../setup-and-deployment/configuration.md).
+
 ## In this section
 
 | Page | What it covers |
