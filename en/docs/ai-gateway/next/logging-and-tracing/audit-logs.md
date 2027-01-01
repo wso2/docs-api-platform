@@ -10,7 +10,7 @@ tags:
   - audit
   - security
 author: Choreo AI & Agent Management Documentation Team
-last_updated: 2026-11-12
+last_updated: 2027-01-01
 content_type: "concept"
 ---
 
@@ -27,6 +27,7 @@ Changes to these resources are recorded:
 - LLM providers, LLM proxies, and LLM provider templates
 - MCP proxies
 - Agents
+- Models and model endpoints
 - REST and GraphQL APIs
 - API keys, subscriptions, and subscription plans
 - Certificates

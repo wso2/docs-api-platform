@@ -769,6 +769,13 @@ nav:
             - Routing Policies:
                 - Load Balancing and Failover: ai-gateway/next/routing/routing-policies/load-balancing-and-failover.md
                 - LLM Header Routing: ai-gateway/next/routing/routing-policies/llm-header-routing.md
+        - Models:
+            - ai-gateway/next/models/index.md
+            - Quick Start Guide: ai-gateway/next/models/quick-start-guide.md
+            - Define a Model: ai-gateway/next/models/define-a-model.md
+            - Configure Model Endpoints: ai-gateway/next/models/model-endpoints.md
+            - Authenticate Clients: ai-gateway/next/models/authenticate-clients.md
+            - Manage Models on Kubernetes: ai-gateway/next/models/kubernetes.md
         - Prompt Management: ai-gateway/next/prompt-management.md
         - MCP Governance: ai-gateway/next/mcp-governance.md
         - Agent Governance:
@@ -872,6 +879,8 @@ nav:
                 - LLM Proxy Management: ai-gateway/next/reference/management-api/llm-proxy-management.md
                 - MCP Proxy Management: ai-gateway/next/reference/management-api/mcp-proxy-management.md
                 - Agent Management: ai-gateway/next/reference/management-api/agent-management.md
+                - Model Management: ai-gateway/next/reference/management-api/model-management.md
+                - Model Endpoint Management: ai-gateway/next/reference/management-api/model-endpoint-management.md
                 - Certificate Management: ai-gateway/next/reference/management-api/certificate-management.md
                 - Secrets Management: ai-gateway/next/reference/management-api/secrets-management.md
                 - Schemas: ai-gateway/next/reference/management-api/schemas.md
