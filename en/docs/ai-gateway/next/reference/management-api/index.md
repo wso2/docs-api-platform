@@ -92,6 +92,32 @@ Base URLs:
 - [Update an API key for an Agent](agent-management.md#update-an-api-key-for-an-agent)
 - [Revoke an API key for an Agent](agent-management.md#revoke-an-api-key-for-an-agent)
 
+### [Model Management](model-management.md)
+
+- [Create a new Model](model-management.md#create-a-new-model)
+- [List all Models](model-management.md#list-all-models)
+- [Get Model by unique identifier](model-management.md#get-model-by-unique-identifier)
+- [Update an existing Model](model-management.md#update-an-existing-model)
+- [Delete a Model](model-management.md#delete-a-model)
+- [Create a new API key for a Model](model-management.md#create-a-new-api-key-for-a-model)
+- [List the API keys of a Model](model-management.md#list-the-api-keys-of-a-model)
+- [Regenerate an API key of a Model](model-management.md#regenerate-an-api-key-of-a-model)
+- [Update an API key of a Model](model-management.md#update-an-api-key-of-a-model)
+- [Revoke an API key of a Model](model-management.md#revoke-an-api-key-of-a-model)
+
+### [Model Endpoint Management](model-endpoint-management.md)
+
+- [Create a new model endpoint](model-endpoint-management.md#create-a-new-model-endpoint)
+- [List all model endpoints](model-endpoint-management.md#list-all-model-endpoints)
+- [Get a model endpoint by handle](model-endpoint-management.md#get-a-model-endpoint-by-handle)
+- [Update an existing model endpoint](model-endpoint-management.md#update-an-existing-model-endpoint)
+- [Delete a model endpoint](model-endpoint-management.md#delete-a-model-endpoint)
+- [Create a new API key for a model endpoint](model-endpoint-management.md#create-a-new-api-key-for-a-model-endpoint)
+- [List the API keys of a model endpoint](model-endpoint-management.md#list-the-api-keys-of-a-model-endpoint)
+- [Regenerate an API key of a model endpoint](model-endpoint-management.md#regenerate-an-api-key-of-a-model-endpoint)
+- [Update an API key of a model endpoint](model-endpoint-management.md#update-an-api-key-of-a-model-endpoint)
+- [Revoke an API key of a model endpoint](model-endpoint-management.md#revoke-an-api-key-of-a-model-endpoint)
+
 ### [Secrets Management](secrets-management.md)
 
 - [List all secrets](secrets-management.md#list-all-secrets)

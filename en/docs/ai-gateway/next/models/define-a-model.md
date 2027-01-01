@@ -272,5 +272,6 @@ A request to a provider reached through its route is reported once, by the model
 
 - [Configure model endpoints](model-endpoints.md): the endpoints that serve Models, and the transformers they need.
 - [Authenticate clients](authenticate-clients.md): issue keys that reach one Model or every Model on an endpoint.
+- [Model management](../reference/management-api/model-management.md): the management API operations for Models and their keys.
 - [Authenticate backends](../authenticate-backends.md): store a provider's upstream credential as a gateway secret.
 - [Token-based rate limiting](../token-based-rate-limiting.md): the rate limit policies you can attach to a Model.

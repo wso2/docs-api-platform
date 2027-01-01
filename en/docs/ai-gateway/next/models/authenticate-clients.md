@@ -106,6 +106,8 @@ The management API exposes the same five key operations on Models and model endp
 
 Deleting a Model revokes its Model keys, and deleting a model endpoint revokes its endpoint keys.
 
+For the full request and response reference, see [Model management](../reference/management-api/model-management.md) and [Model endpoint management](../reference/management-api/model-endpoint-management.md).
+
 Use a separate key for each client and each environment, so revoking one key doesn't interrupt the others. Regenerate a key when you rotate credentials, and revoke it immediately if you believe it's exposed.
 
 ## Related topics

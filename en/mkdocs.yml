@@ -879,6 +879,8 @@ nav:
                 - LLM Proxy Management: ai-gateway/next/reference/management-api/llm-proxy-management.md
                 - MCP Proxy Management: ai-gateway/next/reference/management-api/mcp-proxy-management.md
                 - Agent Management: ai-gateway/next/reference/management-api/agent-management.md
+                - Model Management: ai-gateway/next/reference/management-api/model-management.md
+                - Model Endpoint Management: ai-gateway/next/reference/management-api/model-endpoint-management.md
                 - Certificate Management: ai-gateway/next/reference/management-api/certificate-management.md
                 - Secrets Management: ai-gateway/next/reference/management-api/secrets-management.md
                 - Schemas: ai-gateway/next/reference/management-api/schemas.md

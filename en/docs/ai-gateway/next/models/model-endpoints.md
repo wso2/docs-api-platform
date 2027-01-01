@@ -228,5 +228,6 @@ Other kinds of artifact don't check model endpoints. An API created later at a m
 
 - [Define a Model](define-a-model.md): the Models an endpoint serves, and how each provider is reached.
 - [Authenticate clients](authenticate-clients.md): endpoint keys and Model keys.
+- [Model endpoint management](../reference/management-api/model-endpoint-management.md): the management API operations for model endpoints and their keys.
 - [Transform requests and responses](../transform-requests-and-responses.md): the transformer policies that convert between provider formats.
 - [Provider templates](../reference/llm-templates.md): the template names that `inboundTemplate` and transformer entries refer to.
