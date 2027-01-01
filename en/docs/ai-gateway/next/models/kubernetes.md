@@ -112,7 +112,7 @@ spec:
 
 Replace *`<openai-api-key>`* with your OpenAI API key. Replace *`<a-key-of-at-least-36-characters>`* with the key value you give the client. The gateway stores only a hash of that value.
 
-Apply the manifest, then wait for the operator to deploy each resource:
+Save the manifest as `models.yaml`. Then apply it and wait for the operator to deploy each resource:
 
 ```bash
 kubectl apply -f models.yaml
@@ -166,7 +166,14 @@ A value in a policy's, routing policy's, or transformer's `params` can also come
 
 The operator resolves these values and sends the gateway only the result. The resource stored in Kubernetes keeps the reference, not the value.
 
-When a Secret or ConfigMap that a deployed resource reads changes, the operator redeploys the resource with the new value. If a deployment fails because a Secret, ConfigMap, or key is missing, adding it afterward doesn't redeploy the resource. Change the resource's `spec` or re-create it.
+When a Secret or ConfigMap that a deployed resource reads changes, the operator redeploys the resource with the new value.
+
+A deployment fails when a Secret, ConfigMap, or key it reads is missing. What happens next depends on what reads it:
+
+- **A value in `params`:** the operator retries, following its `reconciliation` settings. If you add what's missing before the retries run out, a later retry deploys the resource.
+- **A credential:** a target's `auth` value, an `LlmProvider` upstream credential, or an `ApiKey` value. The operator doesn't retry, and the resource fails at once.
+
+After a resource has failed, adding what was missing doesn't redeploy it. Change the resource's `spec` or re-create it.
 
 ## Delete resources
 

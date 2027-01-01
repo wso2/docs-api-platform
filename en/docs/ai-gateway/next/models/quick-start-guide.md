@@ -33,10 +33,13 @@ The gateway provisions the `openai` model endpoint on startup, unless its config
 
 ```bash
 curl -s http://localhost:9090/api/management/v1/model-endpoints/openai \
-  -u "$ADMIN_USERNAME:$ADMIN_PASSWORD" | jq '{context: .spec.context, state: .status.state}'
+  -u "$ADMIN_USERNAME:$ADMIN_PASSWORD" \
+  | jq 'if .kind == "ModelEndpoint" then {context: .spec.context, state: .status.state} else . end'
 ```
 
-The response shows the context `/openai/v1` by default. If the request returns `404`, the gateway didn't provision the endpoint. For the reasons and the settings, see [The default model endpoint](model-endpoints.md#the-default-model-endpoint).
+The command prints the endpoint's context, `/openai/v1` by default, and its state. If the context is different, use it in place of `/openai/v1` in the commands on this page.
+
+If the command prints an error instead, the gateway didn't provision the endpoint. For the reasons and the settings, see [The default model endpoint](model-endpoints.md#the-default-model-endpoint).
 
 ## Create a provider for Models
 

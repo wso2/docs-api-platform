@@ -1,6 +1,6 @@
 ---
 title: "Gateway artifacts"
-description: "The three resources you deploy on the AI Gateway: what an LLM provider holds, what an LLM proxy adds on top of it, and how an MCP proxy differs."
+description: "The resources you deploy on the AI Gateway: what an LLM provider holds, what an LLM proxy adds, how an MCP proxy differs, and where agents and Models fit."
 canonical_url: https://wso2.com/api-platform/docs/ai-gateway/next/gateway-artifacts/
 md_url: https://wso2.com/api-platform/docs/ai-gateway/next/gateway-artifacts.md
 tags:

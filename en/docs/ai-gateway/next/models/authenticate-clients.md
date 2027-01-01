@@ -82,6 +82,8 @@ curl -s -k https://localhost:8443/openai/v1/chat/completions \
   -d '{"model": "gpt-4o", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
+Set the request's `model` to the Model's `modelName`, which can differ from the Model name in the key's path. To send an endpoint key, use `$ENDPOINT_KEY` in place of `$MODEL_KEY`.
+
 An OpenAI client library takes the endpoint's URL as its base URL and the key as its API key. For example, set `base_url` to `https://<gateway-host>:8443/openai/v1` in the OpenAI Python library.
 
 ## What a key can't reach

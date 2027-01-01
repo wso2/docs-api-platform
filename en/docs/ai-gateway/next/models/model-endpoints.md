@@ -99,13 +99,13 @@ spec:
   transformers:
     - template: anthropic
       type: openai-to-anthropic-transformer
-      version: v1
+      version: v0
       params:
         anthropicVersion: "{apiVersion:2023-06-01}"
       upstreamPaths: [/v1/messages]
 ```
 
-Post it to the management API:
+Save it as `partners.yaml`, then post the file to the management API:
 
 ```bash
 curl -X POST http://localhost:9090/api/management/v1/model-endpoints \

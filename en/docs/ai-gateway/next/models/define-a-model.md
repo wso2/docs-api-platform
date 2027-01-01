@@ -60,7 +60,7 @@ A Model's `spec` takes the following fields:
 
 ## Deploy, update, and delete a Model
 
-Deploy a Model by posting its definition to the management API:
+Save the definition as `gpt-4o.yaml`, then deploy the Model by posting the file to the management API:
 
 ```bash
 curl -X POST http://localhost:9090/api/management/v1/models \
@@ -234,7 +234,7 @@ A Model's `faultPolicies` run when a request for the Model fails, before the end
 
 ## Errors clients see
 
-The model endpoint answers some requests itself, without reaching a provider. It answers in its own format, and always after authentication, so an unauthenticated client can't discover which Models exist.
+The model endpoint answers some requests itself, without reaching a provider. It answers in its own format, and only after its own policies have run. On an endpoint that authenticates clients, which is the default, an unauthenticated client therefore can't discover which Models exist. An endpoint with `policies: []` doesn't authenticate clients, so any caller can discover its Models. See [Authentication](model-endpoints.md#authentication).
 
 On an OpenAI endpoint, the error `code` names the reason:
 
